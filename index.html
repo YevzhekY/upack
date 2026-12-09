@@ -3507,7 +3507,7 @@ L204 | биговка | X13 | Y1 | X2+1.5 - SQRT(1.5*1.5 - (Y1-Y2)*(Y1-Y2)) | Y1
 # при SKRUG_V=0 концы возвращаются ровно в угол
 L205 | рез | XS1 | Y11 | XS1 | Y12+SKRUG_V
 L206 | рез | XS1+SKRUG_V | Y12 | XS2-SKRUG_V*TAIL_D | Y12
-L207 | рез | X575 | Y12 | X576 | Y12 | 1-TAIL_D
+L207 | рез | XS2-SKRUG_V*TAIL_D | Y12 | XS3+SKRUG_V*TAIL_D| Y12 | 1-TAIL_D
 L208 | рез | XS3+SKRUG_V*TAIL_D | Y12 | XS4-SKRUG_V | Y12
 L209 | рез | XS4 | Y12+SKRUG_V | XS4 | Y11
 L210 | рез | XS2 | Y11 | XS2 | Y12+SKRUG_V | TAIL_D
