@@ -29,7 +29,12 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки v33 — SYNTX</title>
+<title>Расчёт упаковки v35 — SYNTX</title>
+<!-- ---------- фавикон: встроен в файл, внешних зависимостей нет ---------- -->
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgc2hhcGUtcmVuZGVyaW5nPSJjcmlzcEVkZ2VzIj48ZyBmaWxsPSIjMDAwIj48cmVjdCB4PSI2IiB5PSIyIiB3aWR0aD0iNCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iNSIgeT0iMyIgd2lkdGg9IjEiIGhlaWdodD0iMiIvPjxyZWN0IHg9IjEwIiB5PSIzIiB3aWR0aD0iMSIgaGVpZ2h0PSIyIi8+PHJlY3QgeD0iNCIgeT0iNSIgd2lkdGg9IjgiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjYiIHdpZHRoPSI0IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxMSIgeT0iNiIgd2lkdGg9IjQiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjEiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSI3IiB3aWR0aD0iMSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjciIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIxNCIgeT0iNyIgd2lkdGg9IjEiIGhlaWdodD0iMSIvPjxyZWN0IHg9IjAiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSI0IiB5PSI4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTUiIHk9IjgiIHdpZHRoPSIxIiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSI5IiB3aWR0aD0iNSIgaGVpZ2h0PSIxIi8+PHJlY3QgeD0iMTEiIHk9IjkiIHdpZHRoPSI1IiBoZWlnaHQ9IjEiLz48cmVjdCB4PSIwIiB5PSIxMCIgd2lkdGg9IjEiIGhlaWdodD0iNCIvPjxyZWN0IHg9IjQiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSI2Ii8+PHJlY3QgeD0iMTEiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSI2Ii8+PHJlY3QgeD0iMTUiIHk9IjEwIiB3aWR0aD0iMSIgaGVpZ2h0PSI0Ii8+PC9nPjwvc3ZnPg==">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAeUlEQVR4nO1XQQ7AIAiri///Mjtumi2rhAUS26OBWgokCgi7ozlyLJLzcAhIg+G7+pU4AAUckABmYul+eu4o5UDofrN86Q70h7O50ugZGPjSHWi4FL31+K8tMKCYA0zsCijedAfuW7DnDEiABEhAh+9vEIEa7wEJOAGPpxE0zDV2bgAAAABJRU5ErkJggg==">
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAA4UlEQVR4nO2b0Q6CMBDADsP//7K+ClnQ5G505NpnhdrccBiMEBERka5sN5zjnXz/VMfXzIM/AQPQAjQz1td5zWfPUX28A+0nwAC0AI0BaAEaA9ACNBXfqdm9fpbUZ2g/AQagBWhG62fp+/co9ms/AQagBWj2P17za02vvg+49Gs/AQagBWi2yP/mtvo14MzBt/0EGIAWoBldAyqOOZNS3/YTYABagGZ0L+A+oBMGoAVoDEAL0BiAFqAxAC1AYwBagMYAtACNAWgBmj3u+c/ASvh8wDcGoAVoDEAL0BiAFqD5ALQlD3EiuAU/AAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
 :root {
   --bg: #f6f7f9;
@@ -411,7 +416,7 @@ input[type="number"]:disabled { background: var(--bg); color: var(--ink-3); }
   <div class="brand">
     <span class="logo" aria-hidden="true"></span>
     <div>
-      <h1>Расчёт упаковки <span style="font-size:12px;font-weight:400;color:#9ca3af;vertical-align:middle">v33</span></h1>
+      <h1>Расчёт упаковки <span style="font-size:12px;font-weight:400;color:#9ca3af;vertical-align:middle">v35</span></h1>
       <p class="sub">Параметрическая развёртка, биговка и вырубка</p>
     </div>
   </div>
@@ -2690,6 +2695,16 @@ X14=X11+0.5
 
 X21 = X2+1
 
+# --- X22: вторая точка на линии Y11 (клапан/боковина) ---
+#     расчётное положение = X2-B/2-E; дальше три правила:
+#       1) расчётное <= X4      -> X22 = X4        (L801 не строим, в X4 уже есть L21)
+#       2) X4 < расчётное <= X4+4 -> X22 = X4+4    (минимальный отступ, чтобы не легло на L21)
+#       3) расчётное > X4+4      -> X22 = X2-B/2-E (оставляем как есть)
+X22_BASE = X2-B/2-E
+ZK8  = MIN(1,MAX(0,CEIL((X22_BASE-X4-0.0005)*1000)))     # 1 — расчётная точка правее X4  (L801 строим)
+ZK8B = MIN(1,MAX(0,CEIL((X22_BASE-X4-4.0005)*1000)))     # 1 — отступ от X4 больше 4
+X22  = X4 + ZK8*(1-ZK8B)*4 + ZK8*ZK8B*(X22_BASE-X4)
+
 
 # --- оси Y ---
 Y0 = 0
@@ -2762,7 +2777,10 @@ L12 | рез | X11 | Y3 | X11 | Y3+1
 L13 | рез | X11 | Y3 | X1 | Y2
 L14 | рез | X1 | Y2 | X1 | Y11
 L15 | рез | X2 | Y11 | X21 | Y12
-L16 | рез | X2 | Y11 | X5 | Y11
+L16 | рез | X4 | Y11 | X5 | Y11
+# --- клапан на Y11: до X22; от X22 вниз на Y13 только если X22 правее X4 ---
+L800 | рез | X2 | Y11 | X22 | Y11
+L801 | рез | X22 | Y11 | X22 | Y13 | ZK8
 L17 | рез | X5 | Y11 | X5 | Y0
 L18 | рез | X21 | Y12 | X21 | Y67+ZK7*(YT-Y67)-ZK3*(Y67-Y2)
 L190 | рез | X21 | Y67 | X13 | Y67 | ZK1
@@ -3439,7 +3457,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "v33 · 02122026";   // подставляется сборщиком
+const BUILD = "v35 · 02122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
