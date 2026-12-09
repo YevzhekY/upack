@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки v9 — SYNTX</title>
+<title>Расчёт упаковки v33 — SYNTX</title>
 <style>
 :root {
   --bg: #f6f7f9;
@@ -411,7 +411,7 @@ input[type="number"]:disabled { background: var(--bg); color: var(--ink-3); }
   <div class="brand">
     <span class="logo" aria-hidden="true"></span>
     <div>
-      <h1>Расчёт упаковки <span style="font-size:12px;font-weight:400;color:#9ca3af;vertical-align:middle">v9</span></h1>
+      <h1>Расчёт упаковки <span style="font-size:12px;font-weight:400;color:#9ca3af;vertical-align:middle">v33</span></h1>
       <p class="sub">Параметрическая развёртка, биговка и вырубка</p>
     </div>
   </div>
@@ -789,6 +789,12 @@ input[type="number"]:disabled { background: var(--bg); color: var(--ink-3); }
           <label class="lbl" for="pnWLenta">Ширина ленты <span class="unit">WLENTA, мм</span></label>
           <input id="pnWLenta" type="number" inputmode="decimal" min="15" step="1" value="20">
           <p class="hint">Не меньше 15 мм</p>
+        </div>
+
+        <div class="field" id="pnRFField">
+          <label class="lbl" for="pnRF">Радиус бокового клапана <span class="unit">R3, мм</span></label>
+          <input id="pnRF" type="number" inputmode="decimal" min="4" step="1" value="4">
+          <p class="hint" id="pnRFHint">Не меньше 4 мм</p>
         </div>
       </div>
 
@@ -2714,7 +2720,7 @@ PX = X1-(Y67-Y2)
 ZKP = MIN(1,MAX(0,CEIL((PX-X21-10+0.0005)*1000)))
 ZK5 = ZK4*ZKP
 ZK7 = ZK4*(1-ZKP)
-RF = MAX(4,CEIL((Y2+X1-X21-Y67)*0.70710678))
+RF = ?    # =4   ; радиус бокового клапана (R3), не меньше 4
 YT = Y2+X1-X21-2.41421356*RF
 XT2 = X21+RF+0.70710678*RF
 YT2 = YT+0.70710678*RF
@@ -2736,7 +2742,7 @@ Y2=Y0+A+2*E+2*SHUB
 Y3=Y2-5
 Y4 = Y2-6
 Y5 = Y0+6
-Y6 = Y0-H-2
+Y6 = Y0-H+3
 # центры отверстий задаёте сами
 HX1 = X0
 HY1 = Y0
@@ -3433,7 +3439,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "v31 · 09112026";   // подставляется сборщиком
+const BUILD = "v33 · 02122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -3639,6 +3645,28 @@ function buildPenalSwitches() {
   }
 }
 
+/* Радиус бокового клапана R3 нужен только когда клапан выходит за габарит: в модели это
+   условие ZK7 = ZK4*(1-ZKP). Повторяем его здесь, чтобы показать поле ввода. */
+function penalRfShown() {
+  const g = (id) => {
+    const raw = String($(id).value).replace(",", ".").trim();
+    const v = Number(raw);
+    return raw === "" || !Number.isFinite(v) ? NaN : v;
+  };
+  const A = g("pnA"), B = g("pnB"), H = g("pnH"), E = g("pnE");
+  if (![A, B, H, E].every(Number.isFinite)) return false;
+  const Y1 = A / 2 + E;
+  const Y2 = Y1 + H + 1;
+  const Y67 = (Y1 - 0.5) + (B / 2 + E) - 1;
+  const X1 = -B / 2 - E;
+  const X21 = (X1 - H - 0.5) + 1;
+  const PX = X1 - (Y67 - Y2);
+  const cl = (v) => Math.min(1, Math.max(0, Math.ceil(v * 1000)));
+  const ZK4 = cl(Y67 - Y2 - E);
+  const ZKP = cl(PX - X21 - 10 + 0.0005);
+  return ZK4 * (1 - ZKP) > 0;
+}
+
 function syncPenalFields() {
   const penal = state.pnKind === "penal";
   if (!penal) state.pnLenta = 0;   // в обечайке ленты нет
@@ -3646,6 +3674,12 @@ function syncPenalFields() {
   document.querySelectorAll("#penalFields [data-pn-obech]").forEach((el) => { el.hidden = penal; });
   const wl = $("pnWLentaField");
   if (wl) wl.hidden = !(penal && state.pnLenta === 1);
+  const rfF = $("pnRFField");
+  if (rfF) rfF.hidden = !penal;                      // в пенале поле R3 доступно всегда
+  const rfH = $("pnRFHint");
+  if (rfH) rfH.textContent = penalRfShown()
+    ? "Не меньше 4 мм"
+    : "Боковой клапан в этой комбинации A/B/H/E не образуется — R3 сейчас не используется";
   const holesOn = !penal && state.pnShub === 1;
   if (!holesOn) { state.pnHoles = 0; state.pnExtra = 0; }
   const hf = $("pnHolesField");
@@ -3705,7 +3739,7 @@ function applyPenalLimits() {
     return raw === "" || !Number.isFinite(v) ? null : v;
   };
   const put = (id, v) => { if (num(id) !== v) $(id).value = fmt2(v); };
-  const min = { pnA: 30, pnB: 20, pnH: 12, pnE: 8, pnRot: 8 };
+  const min = { pnA: 30, pnB: 20, pnH: 12, pnE: 8, pnRot: 8, pnRF: 4 };
   for (const id of Object.keys(min)) {
     const v = num(id);
     if (v !== null && v < min[id]) put(id, min[id]);
@@ -4067,6 +4101,7 @@ function readParams() {
       LENTA: penal ? state.pnLenta : 0,
       LENTA_MID: penal ? state.pnMid : 1,
       WLENTA: num("pnWLenta") || 20,
+      RF: num("pnRF") || 4,
     };
   }
   if (state.typeId === "krysha") {
@@ -4201,7 +4236,7 @@ function calc() {
   clampAll();
   if (state.typeId === "pachkaLH") { lhClampLockParams(); lhAutoTail(); }
   if (state.typeId === "krysha") applyKryshaLimits();
-  if (state.typeId === "penal") applyPenalLimits();                       // значения ниже минимума подтягиваем к минимуму
+  if (state.typeId === "penal") { applyPenalLimits(); syncPenalFields(); }                       // значения ниже минимума подтягиваем к минимуму
   const type = currentType();
   const params = readParams();
 
@@ -5012,6 +5047,7 @@ const LIMITS = {
   pnH: 12,   // пенал: высота дна, минимум
   pnE: 8,    // пенал: борт, минимум
   pnWLenta: 15, // пенал: ширина ленты
+  pnRF: 4,   // пенал: радиус бокового клапана R3, минимум
   pZp: 0,    // усиление замков — ноль допустим
   pHDV: 1,
   pHDN: 1,
@@ -5042,7 +5078,7 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "pZ", "pZp", "pKL", "pZF", "pHDV", "pHDN",
                     "lhA", "lhD", "lhB", "lhE", "lhH", "lhKL", "lhZ", "lhZF",
                     "lhKD", "lhKDR", "lhHDV", "lhSKR", "lhWL", "lhZL", "lhRWZ",
-                    "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot"];
+                    "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
 function hasEmptyField() {
