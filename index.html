@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки v38 — SYNTX</title>
+<title>Расчёт упаковки v42 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
@@ -423,13 +423,35 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
 .tog input { accent-color: var(--accent); margin: 0; }
 
 /* ---------- поле чертежа ---------- */
-.preview {
-  padding: 14px 20px;
-  min-height: clamp(340px, 46vh, 620px);
+/* Квадрат — вся карточка «Развёртка»: шапка, поле чертежа и панель инструментов вместе.
+   Ширина строго как у соседних карточек (метрики, предупреждения): карточки в .results
+   тянутся по ширине колонки, поэтому своего max-width и центрирования здесь быть не должно.
+   Сторона квадрата = этой ширине. */
+#previewCard {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: auto;
+  flex-direction: column;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  aspect-ratio: 1 / 1;
+}
+#previewCard > .card-head,
+#previewCard > .preview-tools,
+#previewCard > #dimNote { flex: 0 0 auto; }
+
+/* Поле чертежа занимает всё, что осталось внутри квадрата. */
+.preview {
+  position: relative;
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  display: block;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   background-color: var(--paper);
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--accent) 8%, transparent) 1px, transparent 1px),
@@ -437,24 +459,45 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   background-size: 24px 24px;
   background-position: -1px -1px;
 }
-.preview svg {
+.preview.is-drag { cursor: grabbing; }
+/* слой, который двигается и масштабируется: размер = ширина окна */
+/* Слой держит чертёж. Масштаб задаётся не transform, а настоящей шириной в px:
+   браузер перерисовывает SVG вектором под каждый размер, поэтому при увеличении
+   линии остаются резкими. transform здесь — только перенос, он растр не размывает.
+   will-change намеренно НЕ ставим: именно он заставляет браузер один раз
+   растеризовать слой и потом растягивать картинку. */
+.preview-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform-origin: 0 0;
+}
+.preview-stage svg {
   width: 100%;
   height: auto;
-  max-width: 100%;
+  max-width: none;
   display: block;
   background: #fff;
   border-radius: 2px;
   box-shadow: 0 1px 2px rgba(38, 37, 30, .10), 0 12px 32px -16px rgba(38, 37, 30, .22);
+  pointer-events: none;
 }
 .empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: .02em;
   color: var(--ink-3);
   text-align: center;
-  max-width: 34ch;
 }
-.empty p { margin: 0; }
+.empty p { margin: 0; max-width: 34ch; }
+.empty[hidden] { display: none; }
 
 /* полоса инструментов под чертежом */
 .preview-tools {
@@ -602,7 +645,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
     max-height: none;
     overflow: visible;
   }
-  .preview { min-height: clamp(300px, 40vh, 480px); }
+  /* ширина карточки развёртки всегда равна ширине колонки — как у метрик */
 }
 @media (max-width: 639px) {
   .topbar { padding: 10px 14px; }
@@ -612,7 +655,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   .layout { padding: 12px 12px 32px; gap: 12px; }
   .panel { padding: 14px 12px; }
   .grid2 { gap: 8px; }
-  .preview { padding: 12px; min-height: 280px; background-size: 16px 16px; }
+  .preview { background-size: 16px 16px; }
   .card-head { padding: 10px 12px; flex-wrap: wrap; }
   .metrics { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   .metric { padding: 10px 12px 12px; }
@@ -643,7 +686,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Расчёт упаковки <span class="ver">v38</span></h1>
+      <h1>Расчёт упаковки <span class="ver">v42</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1073,7 +1116,8 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
       <div class="card-head">
         <h2>Развёртка</h2>
       </div>
-      <div class="preview" id="preview">
+      <div class="preview" id="preview" title="Колесо мыши — масштаб, зажать ЛКМ — перетащить">
+        <div class="preview-stage" id="previewStage"></div>
         <div class="empty" id="emptyState">
           <p>Задай размеры — развёртка пересчитается сама</p>
         </div>
@@ -3507,7 +3551,7 @@ L204 | биговка | X13 | Y1 | X2+1.5 - SQRT(1.5*1.5 - (Y1-Y2)*(Y1-Y2)) | Y1
 # при SKRUG_V=0 концы возвращаются ровно в угол
 L205 | рез | XS1 | Y11 | XS1 | Y12+SKRUG_V
 L206 | рез | XS1+SKRUG_V | Y12 | XS2-SKRUG_V*TAIL_D | Y12
-L207 | рез | XS2-SKRUG_V*TAIL_D | Y12 | XS3+SKRUG_V*TAIL_D| Y12 | 1-TAIL_D
+L207 | рез | XS2-SKRUG_V*TAIL_D | Y12 | XS3+SKRUG_V*TAIL_D | Y12 | 1-TAIL_D
 L208 | рез | XS3+SKRUG_V*TAIL_D | Y12 | XS4-SKRUG_V | Y12
 L209 | рез | XS4 | Y12+SKRUG_V | XS4 | Y11
 L210 | рез | XS2 | Y11 | XS2 | Y12+SKRUG_V | TAIL_D
@@ -3683,7 +3727,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "v38 · 09122026";   // подставляется сборщиком
+const BUILD = "v42 · 09122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -3721,7 +3765,10 @@ const state = {
   lastSvg: null,
   showDims: false,
   showIds: false,
-  zoom: 0.5,
+  zoom: 0.5,   // масштаб чертежа
+  panX: 0,     // сдвиг чертежа по X, px
+  panY: 0,     // сдвиг чертежа по Y, px
+  stageAspect: 0, // высота/ширина чертежа — замеряется один раз на отрисовку
   lastFileName: null,
   result: null,
 };
@@ -4578,7 +4625,9 @@ function renderPreview(d) {
     }
   }
   if (state.showIds) svg = svg.replace("</svg>", idsMarkup(d, m) + "</svg>");
-  $("preview").innerHTML = svg;
+  $("previewStage").innerHTML = svg;
+  $("emptyState").hidden = true;
+  measureStageAspect();
   const note = $("dimNote");
   note.hidden = !errs.length;
   note.textContent = errs.length ? "Не измерено: " + errs.join("; ") : "";
@@ -4586,10 +4635,67 @@ function renderPreview(d) {
   updateDimToggle();
 }
 
+/* Масштаб и сдвиг: чертёж лежит в слое .preview-stage, слой трансформируется.
+   Слой по layout всегда шириной с окно, поэтому его размер не зависит от transform. */
 function applyZoom() {
-  const el = $("preview").querySelector("svg");
-  if (el) el.style.width = (state.zoom * 100) + "%";
-  $("zoomLabel").textContent = Math.round(state.zoom * 100) + "%";
+  const vp = $("preview"), st = $("previewStage");
+  if (!vp || !st) return;
+
+  const W = vp.clientWidth, H = vp.clientHeight;
+  if (W <= 0) return;
+  const z = state.zoom;
+
+  /* Настоящая ширина чертежа в пикселях. SVG получает новый размер и
+     перерисовывается векторно — никакого растягивания растра. */
+  const w = Math.max(1, W * z);
+  const h = state.stageAspect > 0
+    ? w * state.stageAspect
+    : (st.offsetHeight || 0);
+  st.style.width = w + "px";
+
+  // перенос: только translate, он чёткости не портит
+  const x = (W - w) / 2 + state.panX;
+  const y = (H - h) / 2 + state.panY;
+  st.style.transform = "translate(" + x + "px, " + y + "px)";
+
+  $("zoomLabel").textContent = Math.round(z * 100) + "%";
+  syncCardSquare();
+}
+
+/* Пропорция чертежа. Меряем один раз на отрисовку, при ширине ровно в окно,
+   чтобы дальше считать высоту без обращений к раскладке на каждый тик колеса. */
+function measureStageAspect() {
+  const vp = $("preview"), st = $("previewStage");
+  if (!vp || !st) return;
+  const W = vp.clientWidth;
+  if (W <= 0) { state.stageAspect = 0; return; }
+  st.style.width = W + "px";
+  st.style.transform = "none";
+  const h = st.offsetHeight;
+  state.stageAspect = h > 0 ? h / W : 0;
+}
+
+/* Квадрат карточки: высота = ширина. Ширину задаёт колонка .results, она же —
+   у карточки метрик, поэтому низ развёртки и низ метрик встают по одной линии.
+   CSS делает то же через aspect-ratio; здесь — точная доводка и страховка
+   для браузеров без aspect-ratio. Петли нет: ширина от высоты не зависит. */
+function syncCardSquare() {
+  const card = $("previewCard");
+  if (!card) return;
+  const w = Math.round(card.getBoundingClientRect().width);
+  if (w <= 0) return;                          // карточка скрыта/не отрисована
+  const h = Math.round(card.getBoundingClientRect().height);
+  if (Math.abs(h - w) > 1) card.style.height = w + "px";
+}
+
+/* Размер слоя в координатах «как нарисовано» (не зависит от масштаба). */
+function stageBox() {
+  const vp = $("preview");
+  const W = vp ? vp.clientWidth : 0;
+  const H = vp ? vp.clientHeight : 0;
+  const w = Math.max(1, W * state.zoom);          // ширина уже с масштабом
+  const h = state.stageAspect > 0 ? w * state.stageAspect : 0;
+  return { W, H, w, h };
 }
 
 /* Тестовая разметка: номер линии возле каждой линии/дуги, для записи нумерации.
@@ -4970,8 +5076,10 @@ function renderWarnings(report) {
 function showError(msg) {
   $("errtext").textContent = msg;
   show("errCard");
-  $("preview").innerHTML =
-    '<div class="empty"><p>Развёртка не построена</p></div>';
+  $("previewStage").innerHTML = "";
+  state.stageAspect = 0;
+  $("emptyState").hidden = false;
+  $("emptyState").querySelector("p").textContent = "Развёртка не построена";
   state.result = null;
   state.lastSvg = null;
   updateDimToggle();
@@ -5253,13 +5361,87 @@ $("dimToggle").addEventListener("click", () => {
   if (state.result) renderPreview(state.result);
   updateDimToggle();
 });
-function setZoom(z) {
-  state.zoom = Math.min(4, Math.max(0.25, Math.round(z * 100) / 100));
+/* Масштаб без ограничений сверху и снизу: держим только физический предел,
+   чтобы не получить 0 или бесконечность. */
+const Z_MIN = 1e-3, Z_MAX = 1e4;
+
+/* z — новый масштаб; ax, ay — точка-якорь в координатах окна (по умолчанию центр).
+   Точка под якорем остаётся на месте. */
+function setZoom(z, ax, ay) {
+  if (!Number.isFinite(z) || z <= 0) return;
+  const nz = Math.min(Z_MAX, Math.max(Z_MIN, z));
+  const vp = $("preview");
+  const { W, H, w, h } = stageBox();
+  if (ax === undefined) { ax = W / 2; ay = H / 2; }
+
+  const z0 = state.zoom || 1;
+  const w1 = Math.max(1, W * nz);
+  const h1 = h > 0 ? h * (nz / z0) : 0;
+  const x0 = (W - w) / 2 + state.panX;
+  const y0 = (H - h) / 2 + state.panY;
+  const cx = (ax - x0) / z0;            // точка чертежа под курсором, в единицах 100%
+  const cy = (ay - y0) / z0;
+  const x1 = ax - cx * nz;              // куда должен встать левый верхний угол
+  const y1 = ay - cy * nz;
+
+  state.zoom = nz;
+  state.panX = x1 - (W - w1) / 2;
+  state.panY = y1 - (H - h1) / 2;
   applyZoom();
 }
 $("zoomIn").addEventListener("click", () => setZoom(state.zoom * 1.25));
 $("zoomOut").addEventListener("click", () => setZoom(state.zoom / 1.25));
-$("zoomReset").addEventListener("click", () => setZoom(1));
+$("zoomReset").addEventListener("click", () => { state.panX = 0; state.panY = 0; setZoom(1); });
+
+/* ---------------------------------------------------------- навигация в окне */
+(function initPreviewNav() {
+  const vp = $("preview");
+  if (!vp) return;
+
+  // колесо: масштаб к курсору, без ступеней и без ограничений
+  vp.addEventListener("wheel", (e) => {
+    if (!state.result) return;
+    e.preventDefault();
+    const r = vp.getBoundingClientRect();
+    const ax = e.clientX - r.left;
+    const ay = e.clientY - r.top;
+    const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * vp.clientHeight : e.deltaY;
+    setZoom(state.zoom * Math.exp(-dy * 0.0022), ax, ay);
+  }, { passive: false });
+
+  // ЛКМ: перетаскивание чертежа
+  let drag = null;
+  vp.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || !state.result) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, px: state.panX, py: state.panY };
+    try { vp.setPointerCapture(e.pointerId); } catch (_) { /* старые браузеры */ }
+    vp.classList.add("is-drag");
+    e.preventDefault();
+  });
+  vp.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    state.panX = drag.px + (e.clientX - drag.x);
+    state.panY = drag.py + (e.clientY - drag.y);
+    applyZoom();
+  });
+  const endDrag = (e) => {
+    if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.id)) return;
+    try { vp.releasePointerCapture(drag.id); } catch (_) { /* нечего отпускать */ }
+    drag = null;
+    vp.classList.remove("is-drag");
+  };
+  vp.addEventListener("pointerup", endDrag);
+  vp.addEventListener("pointercancel", endDrag);
+  // при прокрутке страницы колесом над окном курсор не должен «залипать»
+  vp.addEventListener("pointerleave", (e) => { if (drag && e.pointerType === "mouse" && !e.buttons) endDrag(e); });
+
+  // окно меняет размер — пересчитать положение
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => applyZoom()).observe(vp);
+  } else {
+    window.addEventListener("resize", applyZoom);
+  }
+})();
 $("idToggle").addEventListener("click", () => {
   state.showIds = !state.showIds;
   if (state.result) renderPreview(state.result);
