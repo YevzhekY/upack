@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки v42 — SYNTX</title>
+<title>Расчёт упаковки v44 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
@@ -386,7 +386,8 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
 }
 .btn.sm { height: 29px; padding: 0 9px; font-size: 12.5px; }
 #zoomOut, #zoomIn { min-width: 30px; padding: 0 7px; font-size: 15px; }
-.dl-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.dl-group { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.btn.on { background: color-mix(in oklab, var(--accent) 10%, var(--card)); border-color: color-mix(in oklab, var(--accent) 35%, var(--line)); color: var(--accent); }
 .btn-ico { font-size: 15px; line-height: 1; }
 
 /* ---------- результаты ---------- */
@@ -436,7 +437,6 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   aspect-ratio: 1 / 1;
 }
 #previewCard > .card-head,
-#previewCard > .preview-tools,
 #previewCard > #dimNote { flex: 0 0 auto; }
 
 /* Поле чертежа занимает всё, что осталось внутри квадрата. */
@@ -460,6 +460,42 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   background-position: -1px -1px;
 }
 .preview.is-drag { cursor: grabbing; }
+
+/* подпись под курсором: номер линии и её длина */
+.tip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: translate(12px, -50%);
+  box-shadow: 0 2px 10px rgba(38, 37, 30, .22);
+}
+.tip b { font-weight: 700; }
+.tip .sep { opacity: .45; padding: 0 1px; }
+
+/* координаты курсора в миллиметрах */
+.coords {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 2;
+  pointer-events: none;
+  padding: 3px 7px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .02em;
+  color: var(--ink-2);
+  background: color-mix(in oklab, var(--card) 86%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+}
 /* слой, который двигается и масштабируется: размер = ширина окна */
 /* Слой держит чертёж. Масштаб задаётся не transform, а настоящей шириной в px:
    браузер перерисовывает SVG вектором под каждый размер, поэтому при увеличении
@@ -499,21 +535,16 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
 .empty p { margin: 0; max-width: 34ch; }
 .empty[hidden] { display: none; }
 
-/* полоса инструментов под чертежом */
-.preview-tools {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: wrap;
-  padding: 6px 10px;
-  border-top: 1px solid var(--line);
-  background: color-mix(in oklab, var(--ink) 2%, var(--card));
-}
+/* инструменты развёртки живут в шапке карточки — как кнопки скачивания в «Показателях» */
+#previewCard .card-head { flex-wrap: wrap; row-gap: 6px; }
+#previewCard .card-head h2 { flex: 0 0 auto; }
 .zoom-group {
-  margin-left: auto;
   display: flex;
   align-items: center;
   gap: 2px;
+  margin-left: 4px;
+  padding-left: 6px;
+  border-left: 1px solid var(--line);
 }
 .zoom-label {
   min-width: 46px;
@@ -660,10 +691,8 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   .metrics { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); }
   .metric { padding: 10px 12px 12px; }
   .metric .v { font-size: 17px; }
-  .preview-tools { padding: 6px 8px; }
   .btn.sm { height: 34px; padding: 0 10px; font-size: 12.5px; }
   #zoomOut, #zoomIn { min-width: 34px; }
-  .preview-tools { gap: 8px; }
   .zoom-group { gap: 4px; }
   .metrics .metric:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .dl-group { justify-content: flex-start; gap: 6px; }
@@ -686,7 +715,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Расчёт упаковки <span class="ver">v42</span></h1>
+      <h1>Расчёт упаковки <span class="ver">v44</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1115,22 +1144,25 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
     <div class="card" id="previewCard">
       <div class="card-head">
         <h2>Развёртка</h2>
+        <div class="dl-group">
+          <button class="btn ghost sm" id="dimToggle" disabled title="Показать размеры на чертеже">Размеры</button>
+          <button class="btn ghost sm" id="idToggle" disabled title="Показать номера линий (тест)">Номера линий</button>
+          <span class="zoom-group">
+            <button class="btn ghost sm" id="fitBtn" title="Вписать чертёж в окно">⛶ Вписать</button>
+            <button class="btn ghost sm" id="zoomOut" title="Уменьшить">−</button>
+            <span id="zoomLabel" class="zoom-label">50%</span>
+            <button class="btn ghost sm" id="zoomReset" title="Сбросить масштаб">100%</button>
+            <button class="btn ghost sm" id="zoomIn" title="Увеличить">+</button>
+          </span>
+        </div>
       </div>
       <div class="preview" id="preview" title="Колесо мыши — масштаб, зажать ЛКМ — перетащить">
         <div class="preview-stage" id="previewStage"></div>
+        <div class="tip" id="hoverTip" hidden></div>
+        <div class="coords" id="hoverCoords" hidden></div>
         <div class="empty" id="emptyState">
           <p>Задай размеры — развёртка пересчитается сама</p>
         </div>
-      </div>
-      <div class="preview-tools">
-        <button class="btn ghost sm" id="dimToggle" disabled>Показать размеры</button>
-        <button class="btn ghost sm" id="idToggle" disabled>Номера линий (тест)</button>
-        <span class="zoom-group">
-          <button class="btn ghost sm" id="zoomOut" title="Уменьшить">−</button>
-          <span id="zoomLabel" class="zoom-label">50%</span>
-          <button class="btn ghost sm" id="zoomReset" title="Сбросить масштаб">100%</button>
-          <button class="btn ghost sm" id="zoomIn" title="Увеличить">+</button>
-        </span>
       </div>
       <div id="dimNote" class="hint dim-note" hidden></div>
     </div>
@@ -3727,7 +3759,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "v42 · 09122026";   // подставляется сборщиком
+const BUILD = "v44 · 09122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -3769,6 +3801,7 @@ const state = {
   panX: 0,     // сдвиг чертежа по X, px
   panY: 0,     // сдвиг чертежа по Y, px
   stageAspect: 0, // высота/ширина чертежа — замеряется один раз на отрисовку
+  previewMargin: 10, // поля вокруг чертежа в координатах SVG, мм
   lastFileName: null,
   result: null,
 };
@@ -4626,6 +4659,7 @@ function renderPreview(d) {
   }
   if (state.showIds) svg = svg.replace("</svg>", idsMarkup(d, m) + "</svg>");
   $("previewStage").innerHTML = svg;
+  state.previewMargin = m;
   $("emptyState").hidden = true;
   measureStageAspect();
   const note = $("dimNote");
@@ -4660,6 +4694,23 @@ function applyZoom() {
 
   $("zoomLabel").textContent = Math.round(z * 100) + "%";
   syncCardSquare();
+}
+
+/* Вписать весь чертёж в окно: масштаб под габарит, сдвиг в центр.
+   pad — поля в пикселях, чтобы край не лип к рамке. */
+function fitToView(pad) {
+  const vp = $("preview");
+  if (!vp) return;
+  const W = vp.clientWidth, H = vp.clientHeight;
+  const ar = state.stageAspect;
+  if (W <= 0 || H <= 0 || !(ar > 0)) { state.zoom = 1; state.panX = 0; state.panY = 0; applyZoom(); return; }
+  const P = pad === undefined ? 12 : pad;
+  // сторона чертежа при 100% равна ширине окна, высота — W*ar
+  const z = Math.min((W - 2 * P) / W, (H - 2 * P) / (W * ar));
+  state.zoom = Math.min(Z_MAX, Math.max(Z_MIN, z));
+  state.panX = 0;
+  state.panY = 0;
+  applyZoom();
 }
 
 /* Пропорция чертежа. Меряем один раз на отрисовку, при ширине ровно в окно,
@@ -4697,6 +4748,160 @@ function stageBox() {
   const h = state.stageAspect > 0 ? w * state.stageAspect : 0;
   return { W, H, w, h };
 }
+
+/* ------------------------------------------------------------ под курсором
+   Попадание считаем в координатах модели, а не по пикселям DOM: SVG масштабируется
+   шириной элемента, поэтому экран → модель переводим через ту же формулу, что и
+   при отрисовке (x − x0 + m, y1 − y + m). Иначе подсветка уезжает при зуме. */
+
+const TYPE_RU = { cut: "рез", crease: "биговка", perf: "перфорация", perfo: "перфорация" };
+
+function distToLine(p, a, b) {
+  const vx = b[0] - a[0], vy = b[1] - a[1];
+  const L2 = vx * vx + vy * vy;
+  if (L2 < 1e-12) return Math.hypot(p[0] - a[0], p[1] - a[1]);
+  let t = ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / L2;
+  t = t < 0 ? 0 : t > 1 ? 1 : t;
+  return Math.hypot(p[0] - (a[0] + t * vx), p[1] - (a[1] + t * vy));
+}
+
+function distToSeg(p, sg) {
+  if (sg.kind === "line") return distToLine(p, sg.a, sg.b);
+  const dx = p[0] - sg.c[0], dy = p[1] - sg.c[1];
+  const dd = Math.hypot(dx, dy);
+  const ang = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+  if (sg.full || angleIn(ang, sg.start, sg.span)) return Math.abs(dd - sg.r);
+  return Math.min(
+    Math.hypot(p[0] - sg.a[0], p[1] - sg.a[1]),
+    Math.hypot(p[0] - sg.b[0], p[1] - sg.b[1])
+  );
+}
+
+const num2 = (x) =>
+  (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2)).replace(".", ",");
+const num1 = (x) =>
+  (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(1)).replace(".", ",");
+
+/* Экран → координаты модели. Возвращает null, если чертёж не отрисован. */
+function modelFromEvent(e, d, m) {
+  const svg = $("previewStage") && $("previewStage").querySelector("svg");
+  if (!svg) return null;
+  const r = svg.getBoundingClientRect();
+  if (!(r.width > 0) || !(r.height > 0)) return null;
+  const [, , , y1] = d.bbox;
+  const U = d.w + 2 * m, V = d.h + 2 * m;
+  const ux = (e.clientX - r.left) * (U / r.width);
+  const uy = (e.clientY - r.top) * (V / r.height);
+  return {
+    x: ux - m + d.bbox[0],
+    y: y1 - (uy - m),
+    pxPerUnit: r.width / U,
+    rect: r,
+  };
+}
+
+/* Подсветка найденной линии: отдельный путь поверх чертежа, в единицах SVG. */
+function highlightSeg(sg, d, m, pxPerUnit) {
+  const svg = $("previewStage") && $("previewStage").querySelector("svg");
+  if (!svg) return;
+  let hl = svg.querySelector("#hoverHl");
+  if (!hl) {
+    hl = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    hl.setAttribute("id", "hoverHl");
+    hl.setAttribute("fill", "none");
+    hl.setAttribute("stroke-linecap", "round");
+    hl.setAttribute("pointer-events", "none");
+    svg.appendChild(hl);
+  }
+  if (!sg || !(pxPerUnit > 0)) { hl.setAttribute("d", ""); return; }
+  const [, , , y1] = d.bbox;
+  const T = (q) => [q[0] - d.bbox[0] + m, y1 - q[1] + m];
+  let path;
+  if (sg.kind === "line") {
+    const a = T(sg.a), b = T(sg.b);
+    path = "M " + f3(a[0]) + " " + f3(a[1]) + " L " + f3(b[0]) + " " + f3(b[1]);
+  } else {
+    const a = T(sg.a), b = T(sg.b);
+    const large = sg.span > 180 ? 1 : 0;
+    path = "M " + f3(a[0]) + " " + f3(a[1]) + " A " + f3(sg.r) + " " + f3(sg.r) + " 0 " + large + " 0 " + f3(b[0]) + " " + f3(b[1]);
+  }
+  hl.setAttribute("d", path);
+  hl.setAttribute("stroke", "#e11d48");
+  hl.setAttribute("stroke-width", (2.4 / pxPerUnit).toFixed(4));   // ~2.4 px на экране при любом зуме
+}
+
+/* Подпись у курсора: номер, тип и длина найденной линии. */
+function showTip(e, sg, near) {
+  const tip = $("hoverTip"), box = $("preview");
+  if (!tip || !box) return;
+  if (!sg) { tip.hidden = true; return; }
+  const name = /^\d+$/.test(String(sg.id)) ? "L" + sg.id : String(sg.id);
+  const kind = TYPE_RU[sg.type] || sg.type || "";
+  let extra = "";
+  if (sg.kind === "arc") {
+    extra = ' <span class="sep">·</span> радиус ' + num2(sg.r) +
+            ' <span class="sep">·</span> ' + num1(sg.span) + "°";
+  }
+  tip.innerHTML = "<b>" + name + "</b> <span class=\"sep\">·</span> " + num2(sg.len) + " мм" +
+    (kind ? ' <span class="sep">·</span> ' + kind : "") + extra;
+  tip.hidden = false;
+
+  const r = box.getBoundingClientRect();
+  let left = e.clientX - r.left + 14;
+  const top = e.clientY - r.top;
+  const w = tip.offsetWidth || 120;
+  if (left + w > box.clientWidth - 6) left = e.clientX - r.left - w - 14;   // не вылезать за край
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+
+function showCoords(mp) {
+  const el = $("hoverCoords");
+  if (!el) return;
+  if (!mp) { el.hidden = true; return; }
+  el.textContent = "x " + num2(mp.x) + " · y " + num2(mp.y) + " мм";
+  el.hidden = false;
+}
+
+(function initHoverInspect() {
+  const vp = $("preview");
+  if (!vp) return;
+
+  const clear = () => {
+    $("hoverTip").hidden = true;
+    $("hoverCoords").hidden = true;
+    const st = $("previewStage");
+    const hl = st && st.querySelector("#hoverHl");
+    if (hl) hl.setAttribute("d", "");
+  };
+
+  vp.addEventListener("pointermove", (e) => {
+    if (!state.result || vp.classList.contains("is-drag")) { clear(); return; }
+    const d = state.result, m = state.previewMargin;
+    const mp = modelFromEvent(e, d, m);
+    if (!mp) { clear(); return; }
+
+    // порог попадания — 9 экранных пикселей, переводим в миллиметры чертежа
+    const tol = mp.pxPerUnit > 0 ? 9 / mp.pxPerUnit : 1;
+    let best = null, bestD = Infinity;
+    for (const sg of d.segments) {
+      const dist = distToSeg([mp.x, mp.y], sg);
+      if (dist < bestD) { bestD = dist; best = sg; }
+    }
+    if (best && bestD <= tol) {
+      highlightSeg(best, d, m, mp.pxPerUnit);
+      showTip(e, best, bestD);
+    } else {
+      highlightSeg(null, d, m, mp.pxPerUnit);
+      showTip(e, null);
+    }
+    showCoords(mp);
+  });
+
+  vp.addEventListener("pointerleave", clear);
+  // при зуме и пересчёте чертёж перерисовывается — подпись могла устареть
+  vp.addEventListener("wheel", clear, { passive: true });
+})();
 
 /* Тестовая разметка: номер линии возле каждой линии/дуги, для записи нумерации.
    Только в превью, в экспорт SVG/DXF не попадает. */
@@ -4865,10 +5070,14 @@ function pairsMarkup(d, m, key) {
 function updateDimToggle() {
   const b = $("dimToggle");
   b.disabled = !state.result;
-  b.textContent = state.showDims ? "Скрыть размеры" : "Показать размеры";
+  b.textContent = state.showDims ? "Скрыть размеры" : "Размеры";
+  b.setAttribute("aria-pressed", String(!!state.showDims));
+  b.classList.toggle("on", !!state.showDims);
   const t = $("idToggle");
   t.disabled = !state.result;
-  t.textContent = state.showIds ? "Скрыть номера линий" : "Номера линий (тест)";
+  t.textContent = state.showIds ? "Скрыть номера" : "Номера линий";
+  t.setAttribute("aria-pressed", String(!!state.showIds));
+  t.classList.toggle("on", !!state.showIds);
 }
 
 /* Длина реза раскладывается на две части:
@@ -5078,6 +5287,7 @@ function showError(msg) {
   show("errCard");
   $("previewStage").innerHTML = "";
   state.stageAspect = 0;
+  state.previewMargin = 10;
   $("emptyState").hidden = false;
   $("emptyState").querySelector("p").textContent = "Развёртка не построена";
   state.result = null;
@@ -5392,6 +5602,7 @@ function setZoom(z, ax, ay) {
 $("zoomIn").addEventListener("click", () => setZoom(state.zoom * 1.25));
 $("zoomOut").addEventListener("click", () => setZoom(state.zoom / 1.25));
 $("zoomReset").addEventListener("click", () => { state.panX = 0; state.panY = 0; setZoom(1); });
+$("fitBtn").addEventListener("click", () => fitToView());
 
 /* ---------------------------------------------------------- навигация в окне */
 (function initPreviewNav() {
@@ -5434,6 +5645,9 @@ $("zoomReset").addEventListener("click", () => { state.panX = 0; state.panY = 0;
   vp.addEventListener("pointercancel", endDrag);
   // при прокрутке страницы колесом над окном курсор не должен «залипать»
   vp.addEventListener("pointerleave", (e) => { if (drag && e.pointerType === "mouse" && !e.buttons) endDrag(e); });
+
+  // двойной клик — вписать чертёж в окно
+  vp.addEventListener("dblclick", (e) => { e.preventDefault(); fitToView(); });
 
   // окно меняет размер — пересчитать положение
   if (typeof ResizeObserver !== "undefined") {
