@@ -1101,11 +1101,6 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
           <input id="p3HDV" type="number" inputmode="decimal" min="1" step="0.5" value="49">
           <div class="chips" id="p3HDVChips"></div>
         </div>
-        <div class="field">
-          <label class="lbl" for="p3KD">Глубина клапана <span class="unit">KD, мм</span></label>
-          <input id="p3KD" type="number" inputmode="decimal" min="1" step="1" value="33">
-          <div class="chips" id="p3KDChips"></div>
-        </div>
       </div>
 
       <div class="grid2">
@@ -3982,7 +3977,7 @@ const MODEL_PACHKA_3T = `
 #    ZF   глубина замка пылевого клапана
 #    ZT   глубина замка дна                 (высота ушка пыльника)
 #    HD_V высота пылевого клапана ВЕРХ    (4 варианта в подсказках)
-#    KD   глубина клапана             (кнопки «B/2» и «B/3»)
+#    KD   глубина клапана             статичный = 1 (только направляющие)
 #    CLAPL прорезь в клапане      1 — включена, 0 — по клапану идёт биговка
 #    CLAPP линия клапана          1 — перфорация, 0 — нож (только при CLAPL=1)
 #
@@ -4070,7 +4065,7 @@ ZF   = ?       # =5 ; глубина замка
 ZT   = ?       # =5 ; глубина замка дна
 
 HD_V = ?       # =HD_AVG ; Среднее @HD_AVG ; Максимальное @HD_MAX ; Оптимальное @HD_OPT ; Усиленное @HD_STR
-KD     = ?      # =33 ; глубина клапана  ; Примерное B/2 @KD_B2 ; Примерное B/3 @KD_B3
+KD     = 1      # статичный: глубина клапана, ввод убран — участвует только в направляющих
 MAT  = ?       # =0 ; картон @MAT=0 & D=D0 ; гофра @MAT=1 & D=D1
 LOCK = ?       # =0 ; замок закрытия: 1 — включён, 0 — выключен
 CLAPL = ?       # =0 ; Прорезь в клапане: 1 — включён, 0 — выключен
@@ -4105,10 +4100,6 @@ HD_VF  = MIN(HD_V, HD_LIM)
 HD_AVG = A/2-1                       # среднее
 HD_MAX = B+E-t                       # максимальное
 HD_OPT = B                           # оптимальное
-
-# --- варианты глубины клапана KD (кнопки «Примерное — B/2» и «B/3») ---
-KD_B2 = ROUND(B/2)                   # примерно половина ширины
-KD_B3 = ROUND(B/3)                   # примерно треть ширины
 
 # усиленное: A*0.75 или B*0.75, округление до 0,5,
 # берётся то, что попадает в A/2 < HD < B+E-t
@@ -5191,10 +5182,9 @@ function syncP3Fields() {
   if (cf) cf.hidden = state.p3Clapl !== 1;
 }
 
-/* Подсказки HD_V и KD — те же выражения модели, что и в ЛХ. */
+/* Подсказки HD_V — те же выражения модели, что и в ЛХ. */
 function buildP3Chips() {
   const plan = [
-    ["p3KD", "p3KDChips", [["KD_B2", "B/2"], ["KD_B3", "B/3"]]],
     ["p3HDV", "p3HDVChips", [["HD_AVG", "Среднее"], ["HD_MAX", "Максимальное"],
                              ["HD_OPT", "Оптимальное"], ["HD_STR", "Усиленное"]]],
   ];
@@ -5444,7 +5434,7 @@ function readParams() {
     return {
       A: num("p3A"), D: num("p3D"), B: num("p3B"), E: num("p3E"), H: num("p3H"),
       KL: num("p3KL"), Z: num("p3Z"), ZF: num("p3ZF"), ZT: num("p3ZT"),
-      HD_V: num("p3HDV"), KD: num("p3KD"),
+      HD_V: num("p3HDV"),
       MAT: state.p3Mat,
       LOCK: state.p3Lock, LOCKDOU: state.p3LockDou,
       CLAPL: state.p3Clapl, CLAPP: state.p3Clapp,
@@ -7338,7 +7328,7 @@ const LIMITS = {
   lhA: 20, lhB: 20, lhH: 20, lhE: 1, lhD: 1, lhWL: 16, lhZL: 3, lhRWZ: 8,
   lhKL: 0, lhZ: 0, lhZF: 0, lhKD: 1, lhKDR: 0, lhHDV: 1, lhSKR: 0,
   p3A: 20, p3B: 20, p3H: 20, p3E: 1, p3D: 1, p3WL: 16, p3ZL: 3, p3RWZ: 8,
-  p3KL: 0, p3Z: 0, p3ZF: 0, p3ZT: 0, p3KD: 1, p3HDV: 1,
+  p3KL: 0, p3Z: 0, p3ZF: 0, p3ZT: 0, p3HDV: 1,
   pnA: 30,   // пенал: длина, минимум
   pnB: 20,   // пенал: ширина, минимум
   pnH: 12,   // пенал: высота дна, минимум
@@ -7376,7 +7366,7 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "lhA", "lhD", "lhB", "lhE", "lhH", "lhKL", "lhZ", "lhZF",
                     "lhKD", "lhKDR", "lhHDV", "lhSKR", "lhWL", "lhZL", "lhRWZ",
                     "p3A", "p3D", "p3B", "p3E", "p3H", "p3Z", "p3ZT", "p3KL", "p3ZF",
-                    "p3HDV", "p3KD", "p3WL", "p3ZL", "p3RWZ",
+                    "p3HDV", "p3WL", "p3ZL", "p3RWZ",
                     "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
