@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки v47 — SYNTX</title>
+<title>Расчёт упаковки v48 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
@@ -774,7 +774,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Расчёт упаковки <span class="ver">v47</span></h1>
+      <h1>Расчёт упаковки <span class="ver">v48</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1044,6 +1044,134 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
           </div>
         </div>
 
+      </div>
+
+    </div>
+
+
+    <!-- ================= ПАЧКА-3Т ================= -->
+    <div id="pachka3tFields" hidden>
+
+      <div class="field">
+        <label class="lbl">Материал</label>
+        <div class="segmented row" id="p3MatSwitch" role="radiogroup"></div>
+        <p class="hint" id="p3MatHint"></p>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3A">Длина <span class="unit">A, мм</span></label>
+          <input id="p3A" type="number" inputmode="decimal" min="20" step="1" value="100">
+        </div>
+        <div class="field">
+          <label class="lbl" for="p3D">Клапан склейки <span class="unit">D, мм</span></label>
+          <input id="p3D" type="number" inputmode="decimal" min="1" step="1" value="15">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3B">Ширина <span class="unit">B, мм</span></label>
+          <input id="p3B" type="number" inputmode="decimal" min="20" step="1" value="100">
+        </div>
+        <div class="field">
+          <label class="lbl" for="p3E">Клапан крышки <span class="unit">E, мм</span></label>
+          <input id="p3E" type="number" inputmode="decimal" min="1" step="1" value="20">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3H">Высота <span class="unit">H, мм</span></label>
+          <input id="p3H" type="number" inputmode="decimal" min="20" step="1" value="200">
+        </div>
+        <div class="field">
+          <label class="lbl" for="p3Z">Длина замка <span class="unit">Z, мм</span></label>
+          <input id="p3Z" type="number" inputmode="decimal" min="0" step="1" value="10">
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3HDV">Клапан верх <span class="unit">HD_V, мм</span></label>
+          <input id="p3HDV" type="number" inputmode="decimal" min="1" step="0.5" value="49">
+          <div class="chips" id="p3HDVChips"></div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="p3KD">Глубина клапана <span class="unit">KD, мм</span></label>
+          <input id="p3KD" type="number" inputmode="decimal" min="1" step="1" value="33">
+          <div class="chips" id="p3KDChips"></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3KL">Отступ клапана <span class="unit">KL, мм</span></label>
+          <input id="p3KL" type="number" inputmode="decimal" min="0" step="1" value="5">
+        </div>
+        <div class="field">
+          <label class="lbl" for="p3ZF">Глубина замка <span class="unit">ZF, мм</span></label>
+          <input id="p3ZF" type="number" inputmode="decimal" min="0" step="1" value="5">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="p3ZT">Замок дна <span class="unit">ZT, мм</span></label>
+          <input id="p3ZT" type="number" inputmode="decimal" min="0" step="1" value="5">
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl">Замок закрытия</label>
+          <div class="segmented row" id="p3LockSwitch" role="radiogroup"></div>
+        </div>
+        <div class="field" id="p3LockDouField" hidden>
+          <label class="lbl">Язычки</label>
+          <div class="segmented row" id="p3LockDouSwitch" role="radiogroup"></div>
+        </div>
+      </div>
+
+      <div id="p3LockFields" hidden>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="lbl" for="p3WL">Ширина язычка <span class="unit">WL, мм</span></label>
+            <input id="p3WL" type="number" inputmode="decimal" min="16" step="1" value="40">
+          </div>
+          <div class="field">
+            <label class="lbl" for="p3ZL">Замок язычка <span class="unit">ZL, мм</span></label>
+            <input id="p3ZL" type="number" inputmode="decimal" min="3" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field">
+            <label class="lbl" for="p3RWZ">Отверстие под палец <span class="unit">RWZ, мм</span></label>
+            <input id="p3RWZ" type="number" inputmode="decimal" min="8" step="1" value="16">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="field">
+        <label class="lbl">Прорезь в клапане</label>
+        <div class="segmented row" id="p3ClaplSwitch" role="radiogroup"></div>
+        <p class="hint" id="p3ClaplHint"></p>
+      </div>
+
+      <div class="field" id="p3ClappField" hidden>
+        <label class="lbl">Линия клапана</label>
+        <div class="segmented row" id="p3ClappSwitch" role="radiogroup"></div>
       </div>
 
     </div>
@@ -1762,6 +1890,10 @@ class Drawing {
        MIRROR_X = 0        вертикальная ось x=0: копия уходит вправо (лево <-> право)
        MIRROR_CUT_Y = 0    перед отражением срезать всё ниже оси
        MIRROR_CUT_X = 0    перед отражением срезать всё правее оси
+       MIRROR_ONLY = 1     оставить только отражение: исходник убирается,
+                           номера линий не меняются. Ось берётся серединой
+                           заготовки, тогда чертёж остаётся на своём месте, но
+                           развернут зеркально. Работает с одной осью.
 
      Отражение ДОБАВЛЯЕТ копии, исходник остаётся на месте. Если заданы обе оси,
      сначала строится копия по X, затем обе копии отражаются по Y — 4 квадранта.
@@ -1857,6 +1989,10 @@ class Drawing {
   _applyMirrors() {
     const mx = this._axisOrNull("MIRROR_X");
     const my = this._axisOrNull("MIRROR_Y");
+    /* MIRROR_ONLY — отражение вместо исходника: заготовка разворачивается
+       зеркально, оставаясь в тех же габаритах. Номера линий сохраняются,
+       иначе разъедутся привязки (размеры, подсветка зависимостей). */
+    const only = this.gridSrc.has("MIRROR_ONLY") && this.var("MIRROR_ONLY") > 0;
     const cx = this._axisOrNull("MIRROR_CUT_X");
     const cy = this._axisOrNull("MIRROR_CUT_Y");
     this.mirrors = [];
@@ -1869,19 +2005,21 @@ class Drawing {
     let cur = this.segments.filter((s) => !s.noMirror);
     const added = [];
     if (mx !== null) {
-      const copyX = cur.map((s) => this._reflect(s, "X", mx, "#X"));
+      const copyX = cur.map((s) => this._reflect(s, "X", mx, only ? "" : "#X"));
       added.push(...copyX);
       cur = cur.concat(copyX);
       this.mirrors.push(`X (ось x=${fmt(mx)})`);
     }
     if (my !== null) {
-      const copyY = cur.map((s) => this._reflect(s, "Y", my, "#Y"));
+      const copyY = cur.map((s) => this._reflect(s, "Y", my, only ? "" : "#Y"));
       added.push(...copyY);
       this.mirrors.push(`Y (ось y=${fmt(my)})`);
     }
-    this.segments = this.segments.concat(added);
+    this.segments = only ? added : this.segments.concat(added);
     this.notes.push(
-      `зеркало по ${this.mirrors.join(", ")} — добавлено копий: ${added.length}`
+      only
+        ? `зеркало по ${this.mirrors.join(", ")} — исходник заменён отражением (${added.length} линий)`
+        : `зеркало по ${this.mirrors.join(", ")} — добавлено копий: ${added.length}`
     );
   }
 
@@ -2347,7 +2485,7 @@ function lint(src, params = {}) {
       for (const m of String(msg).match(/\{([A-Za-z_]\w*)\}/g) || [])
         used.add(m.slice(1, -1).toUpperCase());
     }
-    const MIRROR_VARS = new Set(["MIRROR_X", "MIRROR_Y"]);
+    const MIRROR_VARS = new Set(["MIRROR_X", "MIRROR_Y", "MIRROR_ONLY"]);
     const unused = [...up].filter(([ku, [, v]]) => !used.has(ku) && v.trim() !== EXTERNAL_MARK && !MIRROR_VARS.has(ku)).map(([, [k]]) => k);
     if (unused.length) warnings.push(`объявлены, но нигде не используются: ${unused.sort().join(", ")}`);
   }
@@ -3820,10 +3958,580 @@ R119 | рез | XS4-SKRUG_V  | Y12+SKRUG_V  | SKRUG_V | 270 | 0   | SKRUG_V
 Радиус скругления в пределе | SKRMAX-SKRUGDK+0.001 | SKRUGDK больше предела — радиус подрезан до SKRMAX | 0
 `;
 
+/* ============================================================================
+   ПАЧКА-3Т — пачка на базе Пачка-ЛХ: новый пыльник с зубцами R1/R2/R3,
+   прорезь в клапане (CLAPL / CLAPP) и зеркальный разворот (клапан слева).
+   ========================================================================= */
+const MODEL_PACHKA_3T = `
+# Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
+# Author: Yauheni Padloukin @evgenpdl | Co-author: Claude Haiku 5.5
+# ============================================================
+#  ПАЧКА-3Т — пачка с клеевым клапаном слева
+# ============================================================
+#
+#  ВХОДНЫЕ ПАРАМЕТРЫ помечаются «?». Они появляются полями на
+#  странице, рядом видно подсказки — нажми и подставится само.
+#
+#    A    ширина
+#    B    глубина
+#    H    высота
+#    D    клапан склейки        картон 15 / гофра 20
+#    E    глубина клапана крышки
+#    Z    замок                 плечо пылевого, на крышке Z+3
+#    KL   глубина отступа пылевого клапана   (KLR = KL + ZF*COS(45) — край клапана)
+#    ZF   глубина замка пылевого клапана
+#    ZT   глубина замка дна                 (высота ушка пыльника)
+#    HD_V высота пылевого клапана ВЕРХ    (4 варианта в подсказках)
+#    KD   глубина клапана             (кнопки «B/2» и «B/3»)
+#    CLAPL прорезь в клапане      1 — включена, 0 — по клапану идёт биговка
+#    CLAPP линия клапана          1 — перфорация, 0 — нож (только при CLAPL=1)
+#
+#  ОТРАЖЕНИЕ
+#    Чертёж зеркалится по вертикали (MIRROR_X) и остаётся на месте:
+#    клеевой клапан, который в Пачка-ЛХ справа, здесь слева. MIRROR_ONLY=1
+#    означает «оставить только отражение» — исходник не дублируется.
+#
+#  ПРЕДЕЛ КЛАПАНОВ
+#    Клапан не может быть выше A-3. Если введешь больше — подрежется
+#    автоматически, построение не останавливается.
+#      CUT_V — на сколько подрезан верх (0, если в пределах)
+#    MAT  материал              0 картон / 1 гофра
+#    LOCK замок закрытия         1 — язычок и замок включены, 0 — выключены
+#         при LOCK=0 поля WL и ZL на странице скрыты, геометрия не меняется
+#    WL   ширина язычка          размер язычка замка закрытия
+#    ZL   замок язычка           размер замка язычка
+#
+#  ОТ МАТЕРИАЛА ЗАВИСИТ
+#    t      допуск              0,5 / 1,5
+#    RARC   радиус дуги         1 / 1,5
+#    OFF3   отступ 3 мм         3 / 0  — на гофре пропадает,
+#                               там дуга Ø3 = R1,5
+#    OFF5   отступ 5 мм         константа
+# ============================================================
+#
+#  ФУНКЦИИ
+#    ROUND(x) ROUND(x,шаг)  CEIL(x)  FLOOR(x)  ABS(x)  SQRT(x)  MIN(a,b)  MAX(a,b)
+#    COS(угол)  SIN(угол)  ATAN2(y,x)   — углы в градусах
+#    DIST(x1,y1,x2,y2)      — расстояние между точками
+#    ANGLE(x1,y1,x2,y2)     — угол направления от точки 1 к точке 2, 0..360
+#
+#  КАСАТЕЛЬНАЯ К ОКРУЖНОСТИ
+#    Аргументы: (Xc, Yc, R, Px, Py, сторона)
+#      Xc,Yc,R — направляющая окружность
+#      Px,Py   — внешняя точка, из которой идёт касательная
+#      сторона — 1 или -1: какая из двух касательных (по умолчанию 1)
+#
+#    TANX(...)    X точки касания
+#    TANY(...)    Y точки касания
+#    TANANG(...)  угол точки касания от центра, 0..360 — подставляй в дугу
+#    TLEN(...)    длина касательной от внешней точки до касания
+#
+#  ССЫЛКИ НА ТОЧКИ
+#    @L1.S.x  @L1.E.x  — X начала и конца линии L1
+#    @L1.S.y  @L1.E.y  — Y начала и конца
+#    @L1.C.x  @L1.C.y  — центр дуги
+#    @R1.R             — радиус окружности R1
+#
+#  ПРИМЕР: касательная и дуга от точки касания
+#    TX = TANX(CX, CY, CR, PX, PY, 1)
+#    TY = TANY(CX, CY, CR, PX, PY, 1)
+#    TA = TANANG(CX, CY, CR, PX, PY, 1)
+#    L2 | рез | TX | TY | PX | PY          касательная
+#    R2 | рез | CX | CY | CR | TA | 160   дуга от касания до 160°
+#
+#  УСЛОВИЕ У ЛИНИИ И ОКРУЖНОСТИ
+#    Последнее поле — необязательное условие. Ноль — не рисовать,
+#    не ноль — рисовать. Пусто — рисовать всегда.
+#
+#      L1 | биговка | X1 | -HM | X1 | HM | MAT=0     только картон
+#      L2 | рез     | X0 | HM  | X1 | HM  | MAT=1     только гофра
+#      R2 | рез     | CX | CY | CR | TA | 160 | MAT=1
+#
+#    Сравнения:  =  и  <>  (не равно). Результат 1 или 0.
+#    Можно и просто число: MAT, или выражение: MAT<>1.
+#    Условие — выключатель: линия либо есть, либо её нет.
+# ============================================================
+
+[СЕТКА]
+
+CXR = X7+(ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7))
+DXR = SQRT((ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7))*(ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7))-(Y5-Y3)*(Y5-Y3))
+
+# --- входы ---
+
+A    = ?       # =100  ; длина
+D    = ?       # =D0 ; 15 @D0 ; 20 @D1
+B    = ?       # =100  ; ширина
+E    = ?       # =20  ; высота клапана крышки
+H    = ?       # =200  ; высота
+KL   = ?       # =5 ; глубина отступа пылевого клапана
+Z    = ?       # =10 ; длина замка
+ZF   = ?       # =5 ; глубина замка
+ZT   = ?       # =5 ; глубина замка дна
+
+HD_V = ?       # =HD_AVG ; Среднее @HD_AVG ; Максимальное @HD_MAX ; Оптимальное @HD_OPT ; Усиленное @HD_STR
+KD     = ?      # =33 ; глубина клапана  ; Примерное B/2 @KD_B2 ; Примерное B/3 @KD_B3
+MAT  = ?       # =0 ; картон @MAT=0 & D=D0 ; гофра @MAT=1 & D=D1
+LOCK = ?       # =0 ; замок закрытия: 1 — включён, 0 — выключен
+CLAPL = ?       # =0 ; Прорезь в клапане: 1 — включён, 0 — выключен
+CLAPP = ?       # =0 ; линия клапана: 1 — перфорация, 0 — нож (работает при CLAPL=1)
+LOCKDOU = ?    # =0 ; язычки: 0 — один, 1 — два
+WL   = ?       # =40 ; ширина язычка
+ZL   = ?       # =5 ; замок язычка
+RWZ   = ?       # =16 ; отверстие под палец
+
+# --- от материала ---
+t    = 0.5+MAT*1.0
+
+# --- от KL и ZF ---
+KLR  = KL+ZF*COS(45)                          # внутренняя расчётная величина
+
+# --- базовые значения ---
+D0 = 15
+D1 = 20
+
+# --- производные ---
+HDH=6
+CTGA=2,747477419
+TGA=0,36397023426
+# жёсткий предел высоты клапана: ширина заготовки минус 3 мм
+# фактическая высота = MIN(заданная, предел) — не останавливаем, а подрезаем
+HD_LIM = A-3
+HD_VF  = MIN(HD_V, HD_LIM)
+
+# --- четыре варианта высоты пылевого клапана ---
+HD_AVG = A/2-1                       # среднее
+HD_MAX = B+E-t                       # максимальное
+HD_OPT = B                           # оптимальное
+
+# --- варианты глубины клапана KD (кнопки «Примерное — B/2» и «B/3») ---
+KD_B2 = ROUND(B/2)                   # примерно половина ширины
+KD_B3 = ROUND(B/3)                   # примерно треть ширины
+
+# усиленное: A*0.75 или B*0.75, округление до 0,5,
+# берётся то, что попадает в A/2 < HD < B+E-t
+HD_STR_A = ROUND(A*0.75, 0.5)
+HD_STR_B = ROUND(B*0.75, 0.5)
+OK_A = MIN(1, MAX(0, (HD_STR_A-A/2)*1000)) * MIN(1, MAX(0, (B+E-t-HD_STR_A)*1000))
+OK_B = MIN(1, MAX(0, (HD_STR_B-A/2)*1000)) * MIN(1, MAX(0, (B+E-t-HD_STR_B)*1000))
+HD_STR = HD_STR_A*OK_A + HD_STR_B*OK_B*(1-OK_A) + HD_OPT*(1-OK_B)*(1-OK_A)
+
+# --- оси X: панели B-t | A | B | A | D ---
+X0 = 0
+X1 = B-t
+X2 = X1+A
+X3 = X2+B
+X4 = X3+A
+X5 = X4+D
+
+X1010 = (B/2)-t
+X1011 = HDH-t
+X1012 = X2+(B/2)
+X1013 = X2+HDH
+X1020 = X1-FLOOR((FLOOR(B/2*2)/2)/CTGA)
+X1022 = X3-FLOOR((FLOOR(B/2*2)/2)/CTGA)
+X1030 = X2-FLOOR((FLOOR(B*0.75*2)/2)/CTGA)
+X1032 = X4-FLOOR((FLOOR(B*0.75*2)/2)/CTGA)
+X1040 = X1+HDH
+X1041 = X1+FLOOR(B/2*2)/2
+X1042 = X3+HDH
+X1043 = X3+FLOOR(B/2*2)/2
+
+X1050=X1+3
+X1051=X3+3
+X1060=X1041-FLOOR(B*0.25*2)/2
+X1061=X1043-FLOOR(B*0.25*2)/2
+
+X6 = X4+6                            # ёжик, 6 мм от биговки
+
+X7 = X1+t                            # допуск крышки
+X8 = X2-t                            # допуск крышки
+
+X13 = X3-t                            # допуск клапана
+
+X23 = X1-3
+X24 = X1-5
+X25 = X2+3
+X26 = X2+5
+X29 = X1+Z+1.5
+
+X60=X1+KD
+X62=X2-KD
+X65=X60+ROUND((X62-X60)/2)
+X1065=X65+((FLOOR(B*0.25*2)/2-ZT))
+X1577=X577+((FLOOR(B*0.25*2)/2-ZT))
+
+X573=X3+KD
+X577=X573+ROUND((X62-X60)/2)
+X860=X1-ROUND(B/2)-(0.25+0.25*MAT)
+
+# Замок
+X2265 = X1+FLOOR((X2-X1-2*WL-2*Z+3)/3)+Z+WL/2
+X421 = X65*LOCK*(1-LOCKDOU)+X2265*LOCKDOU-WL/2
+X422 = X65*LOCK*(1-LOCKDOU)+X2265*LOCKDOU+WL/2
+X423 = X421+ZL-1
+X424 = X422-ZL+1
+X425 = X423+2.598076
+X426 = X424-2.598076
+
+X2266 = X2-FLOOR((X2-X1-2*WL-2*Z)/3)-Z-WL/2
+X2421 = X2266-WL/2
+X2422 = X2266+WL/2
+X2423 = X2421+ZL-1
+X2424 = X2422-ZL+1
+X2425 = X2423+2.598076
+X2426 = X2424-2.598076
+
+X2577 = X3+FLOOR((X2-X1-2*WL-2*Z+3)/3)+Z+WL/2
+X431 = X577*LOCK*(1-LOCKDOU)+X2577*LOCKDOU-WL/2
+X432 = X577*LOCK*(1-LOCKDOU)+X2577*LOCKDOU+WL/2
+X433 = X431+ZL
+X434 = X432-ZL
+X435 = X431-1
+X436 = X432+1
+
+X2578 = X4-FLOOR((X2-X1-2*WL-2*Z)/3)-Z-WL/2
+X2431 = X2578-WL/2
+X2432 = X2578+WL/2
+X2433 = X2431+ZL
+X2434 = X2432-ZL
+X2435 = X2431-1
+X2436 = X2432+1
+
+# границы линий хвоста с учётом допуска — чтобы не повторять формулу
+
+# --- концы биговок внизу: пересечение с резом на линии Y=0 ---
+# Зубец пыльника (R1 / R2 / R3) образован двумя линиями реза, сходящимися к
+# скруглённому углу. Биговка на Y0 идёт ровно до той точки, где линия реза
+# пересекает Y0. Считаем само пересечение: продолжаем отрезок «внешняя точка ->
+# точка касания» до y=Y0. Радиус зуба тот же, что у дуги.
+RCN  = 1+(0.5*MAT)
+# зубец 1 (X1): слева рез от X1020,Y11, справа — от X1040,Y1010
+TL1X = TANX(X1, Y0, RCN, X1020, Y11, -1)
+TL1Y = TANY(X1, Y0, RCN, X1020, Y11, -1)
+XB1L = X1020+(TL1X-X1020)*(Y0-Y11)/(TL1Y-Y11)
+TR1X = TANX(X1, Y0, RCN, X1040, Y1010, 1)
+TR1Y = TANY(X1, Y0, RCN, X1040, Y1010, 1)
+XB1R = X1040+(TR1X-X1040)*(Y0-Y1010)/(TR1Y-Y1010)
+# зубец 2 (X2): слева рез от X1030,Y12, справа — от X1013,Y1010
+TL2X = TANX(X2, Y0, RCN, X1030, Y12, -1)
+TL2Y = TANY(X2, Y0, RCN, X1030, Y12, -1)
+XB2L = X1030+(TL2X-X1030)*(Y0-Y12)/(TL2Y-Y12)
+TR2X = TANX(X2, Y0, RCN, X1013, Y1010, 1)
+TR2Y = TANY(X2, Y0, RCN, X1013, Y1010, 1)
+XB2R = X1013+(TR2X-X1013)*(Y0-Y1010)/(TR2Y-Y1010)
+# зубец 3 (X3): слева рез от X1022,Y11, справа — от X1042,Y1010
+TL3X = TANX(X3, Y0, RCN, X1022, Y11, -1)
+TL3Y = TANY(X3, Y0, RCN, X1022, Y11, -1)
+XB3L = X1022+(TL3X-X1022)*(Y0-Y11)/(TL3Y-Y11)
+TR3X = TANX(X3, Y0, RCN, X1042, Y1010, 1)
+TR3Y = TANY(X3, Y0, RCN, X1042, Y1010, 1)
+XB3R = X1042+(TR3X-X1042)*(Y0-Y1010)/(TR3Y-Y1010)
+# правый край: рез L8628 идёт от X1032,Y12 к X4,Y0+t
+XB4  = X4+(Y0-(Y0+t))*(X1032-X4)/(Y12-(Y0+t))
+
+# --- оси Y ---
+YB = 0                              # 
+Y0 = 0                               # ось симметрии
+Y1 = H                             # линия верха
+Y2 = Y1+t                              # верхняя биговка крышки
+Y3 = Y1+B                              # верх крышки
+Y4 = Y3-t                              # нижняя биговка крышки
+Y5 = Y4+E
+Y6 = Y1+HD_VF                      # подрезано пределом A-3
+
+# вниз до 0,5: FLOOR(x*2)/2 — FLOOR в движке принимает один аргумент
+Y11=Y0-FLOOR(B/2*2)/2
+Y1011=Y11-ZT
+Y1015=Y11+10
+Y12=Y0-FLOOR(B*0.75*2)/2
+Y1010=-HDH
+Y1012=Y1010-(HDH-3)/TGA
+
+# Замок
+Y420=Y3+1.5*(1-MAT)+0.5*MAT
+Y421=Y3-3
+Y422=Y1-13*(1-MAT)-21.5*MAT
+Y433=Y1+13*(1-MAT)+18.5*MAT
+Y434=Y1+4
+Y435=Y1-0.5
+
+# --- скругление R8 в углах L608-L610 и L609-L610 ---
+# вершина P1 = (X432,Y433): угол между L610 (влево) и L608 (к X436,Y434)
+RF    = 8
+FA1   = ATAN2(Y434-Y433, X436-X432)
+OA1   = 180
+FTH1  = MIN(ABS(FA1-OA1), 360-ABS(FA1-OA1))
+FD1   = RF*COS(FTH1/2)/SIN(FTH1/2)
+FT1A_X = X432+FD1*COS(FA1)
+FT1A_Y = Y433+FD1*SIN(FA1)
+FT1B_X = X432+FD1*COS(OA1)
+FT1B_Y = Y433+FD1*SIN(OA1)
+FU1AX = COS(FA1)
+FU1AY = SIN(FA1)
+FU1BX = COS(OA1)
+FU1BY = SIN(OA1)
+FBI1X = FU1AX+FU1BX
+FBI1Y = FU1AY+FU1BY
+FBL1  = SQRT(FBI1X*FBI1X+FBI1Y*FBI1Y)
+FC1_X = X432+FBI1X/FBL1*RF/SIN(FTH1/2)
+FC1_Y = Y433+FBI1Y/FBL1*RF/SIN(FTH1/2)
+FGC1A = ATAN2(FT1A_Y-FC1_Y, FT1A_X-FC1_X)
+FGC1B = ATAN2(FT1B_Y-FC1_Y, FT1B_X-FC1_X)
+FS1   = MIN(FGC1A, FGC1B)
+FE1   = MAX(FGC1A, FGC1B)
+
+# вершина P2 = (X431,Y433): угол между L610 (вправо) и L609 (к X435,Y434)
+FA2   = ATAN2(Y434-Y433, X435-X431)
+OA2   = 0
+FTH2  = MIN(ABS(FA2-OA2), 360-ABS(FA2-OA2))
+FD2   = RF*COS(FTH2/2)/SIN(FTH2/2)
+FT2A_X = X431+FD2*COS(FA2)
+FT2A_Y = Y433+FD2*SIN(FA2)
+FT2B_X = X431+FD2*COS(OA2)
+FT2B_Y = Y433+FD2*SIN(OA2)
+FU2AX = COS(FA2)
+FU2AY = SIN(FA2)
+FU2BX = COS(OA2)
+FU2BY = SIN(OA2)
+FBI2X = FU2AX+FU2BX
+FBI2Y = FU2AY+FU2BY
+FBL2  = SQRT(FBI2X*FBI2X+FBI2Y*FBI2Y)
+FC2_X = X431+FBI2X/FBL2*RF/SIN(FTH2/2)
+FC2_Y = Y433+FBI2Y/FBL2*RF/SIN(FTH2/2)
+FGC2A = ATAN2(FT2A_Y-FC2_Y, FT2A_X-FC2_X)
+FGC2B = ATAN2(FT2B_Y-FC2_Y, FT2B_X-FC2_X)
+FS2   = MIN(FGC2A, FGC2B)
+FE2   = MAX(FGC2A, FGC2B)
+
+# --- отражение по вертикали: клеевой клапан из правого угла в левый ---
+
+# --- отражение по вертикали: клеевой клапан из правого угла в левый ---
+MIRROR_X    = (X0+X5)/2                # ось — середина заготовки
+MIRROR_ONLY = 1                        # оставить только отражение, исходник убрать
+
+[ЛИНИИ]
+# --- ёжик на клапане склейки ---
+L0  | ежик| X6 | 15 | X6 | Y1-6
+# --- замки клапанов ---
+L1  | рез| X0 | Y1 | X0 | Y1+Z
+L2  | рез| X13 | Y1 | X13 | Y1+Z
+L3  | рез| X4 | Y0+t | X5 | D+t
+L600  | рез| X13 | Y1 | X577*(1-LOCK)+X433*LOCK*(1-MAT)+X435*LOCK*MAT | Y1
+L601  | рез| X577*(1-LOCK)+X434*LOCK*(1-MAT)+X436*LOCK*MAT | Y1 | X4*(1-LOCKDOU*LOCK)+X2433*(LOCKDOU*LOCK)*(1-MAT)+X2435*(LOCKDOU*LOCK)*MAT | Y1
+L599 | рез| X4 | Y1 | X2434*(LOCKDOU*LOCK)*(1-MAT)+X2436*(LOCKDOU*LOCK)*MAT| Y1 | LOCK*LOCKDOU
+
+L37 | рез| X0 | Y1+Z | X0+ZF*COS(45) | Y1+Z+ZF*SIN(45)
+L38 | рез| X0+ZF*COS(45) | Y1+Z+ZF*SIN(45) | X0+KLR | Y6
+L39 | рез| X13 | Y1+Z | X13-ZF*COS(45) | Y1+Z+ZF*SIN(45)
+L40 | рез| X13-ZF*COS(45) | Y1+Z+ZF*SIN(45) | X13-KLR | Y6
+# --- Клапан склейки ---
+L7  | рез| X4 | Y1 | X5 | Y1-5
+L8  | рез| X5 | Y1-5 | X5 | @L3.E.y
+# --- Верхняя крышка ---
+L10  | рез| X1 | Y2 | X1 | Y3
+L11  | рез| X2 | Y2 | X2 | Y3
+L12  | рез| X1 | Y3 | X1+(Z+3) | Y3
+L13  | рез| X2 | Y3 | X2-(Z+3) | Y3
+L14  | рез| X1+(Z+3) | Y3 | X1+(Z+3) | Y3-3
+L15  | рез| X2-(Z+3) | Y3 | X2-(Z+3) | Y3-3
+# --- Нижняя крышка ---
+L22 | рез | X26 | Y6 | X13-KLR | Y6
+L23 | рез | X24 | Y6 | X0+KLR | Y6
+L31 | рез | X0 | Y1 | X0 | YB
+L32 | биговка | X1 | Y2 | X1 | YB+(1+(0.5*MAT))
+L33 | биговка | X2 | YB+(1+(0.5*MAT)) | X2 | Y2
+L34 | биговка | X4 | Y1 | X4 | @L3.S.y
+L36 | биговка | X1 | Y2 | X2 | Y2
+
+L450 | биговка | X1+Z+3 | Y4 | X65*(1-LOCK)+X421*LOCK | Y4
+L451 | биговка | X65*(1-LOCK)+X422*LOCK | Y4 | (X2-Z-3)*(1-LOCKDOU*LOCK)+X2421*(LOCKDOU*LOCK)| Y4
+L452 | биговка | X2422 | Y4 | X2-Z-3| Y4 | LOCK*LOCKDOU
+
+L47 | биговка | X3 | Y1 | X3 | YB+(1+(0.5*MAT))
+L50 | рез | CXR-DXR | Y5 | X8-(ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7))+DXR | Y5
+
+# --- соединение для картона ---
+# --- 1 ---
+L100 | рез | X23 | Y1+3 | TANX(X1-1, Y2, 1, X23, Y1+3, 1) | TANY(X1-1, Y2, 1, X23, Y1+3, 1) | MAT=0
+L101 | рез | X24 | Y6 | X23 | Y1+3| MAT=0
+L102 | биговка | X0 | Y1 | X1-1 - SQRT(1*1 - (Y1-Y2)*(Y1-Y2)) | Y1| MAT=0
+# --- 2 ---
+L103 | рез | X25 | Y1+3 | TANX(X2+1, Y2, 1, X25, Y1+3, -1) | TANY(X2+1, Y2, 1, X25, Y1+3, -1)| MAT=0
+L104 | рез | X25 | Y1+3 | X26 | Y6| MAT=0
+L105 | биговка | X13 | Y1 | X2+1 + SQRT(1*1 - (Y1-Y2)*(Y1-Y2)) | Y1| MAT=0
+# --- 3 ---
+# --- 4 ---
+# --- соединение для гофры---
+# --- 1 ---
+L201 | рез | X24 | Y6 | TANX(X1-1.5, Y2, 1.5, X23, Y2+3, 1) | TANY(X1-1.5, Y2, 1.5, X23, Y2+3, 1) | MAT=1
+L202 | биговка | X0 | Y1 | X1-1.5 - SQRT(1.5*1.5 - (Y1-Y2)*(Y1-Y2)) | Y1| MAT=1
+# --- 2 ---
+L203 | рез | X26 | Y6 | TANX(X2+1.5, Y2, 1.5, X25, Y2+3, -1) | TANY(X2+1.5, Y2, 1.5, X25, Y2+3, -1) | MAT=1
+L204 | биговка | X13 | Y1 | X2+1.5 - SQRT(1.5*1.5 - (Y1-Y2)*(Y1-Y2)) | Y1| MAT=1
+# --- 3 ---
+# --- 4 ---
+
+# --- хвост ---
+# концы линий укорочены на SKRUG_V — тангенсная точка скругления;
+# при SKRUG_V=0 концы возвращаются ровно в угол
+
+L235 | биговка | X0 | Y0 | XB1L | Y0
+L236 | биговка | XB1R | Y0 | XB2L | Y0
+L237 | биговка | XB2R | Y0 | XB3L | Y0
+L238 | биговка | XB3R | Y0 | XB4 | Y0
+
+# --- замое картон ---
+L239 | рез | X421 | Y421 | X421 | Y3 | LOCK*(1-MAT)
+L240 | рез | X421 | Y3 | X423 | Y3 | LOCK*(1-MAT)
+L241 | рез | X423 | Y3 | X425 | Y420 | LOCK*(1-MAT)
+L242 | рез | X425 | Y420 | X426 | Y420 | LOCK*(1-MAT)
+L243 | рез | X426 | Y420 | X424 | Y3 | LOCK*(1-MAT)
+L244 | рез | X424 | Y3 | X422 | Y3 | LOCK*(1-MAT)
+L245 | рез | X422 | Y3 | X422 | Y421 | LOCK*(1-MAT)
+L602 | рез | X433 | Y1 | X433 | Y1-3| LOCK*(1-MAT)
+L603 | рез | X434 | Y1 | X434 | Y1-3| LOCK*(1-MAT)
+L604 | рез | X431 | Y422 | X431 | Y1| LOCK*(1-MAT)
+L605 | рез | X431 | Y1 | X435 | Y434| LOCK*(1-MAT)
+L606 | рез | X432 | Y422 | X432 | Y1| LOCK*(1-MAT)
+L607 | рез | X432 | Y1 | X436 | Y434| LOCK*(1-MAT)
+L608 | рез | FT1A_X | FT1A_Y | X436 | Y434| LOCK*(1-MAT)
+L609 | рез | FT2A_X | FT2A_Y | X435 | Y434| LOCK*(1-MAT)
+L610 | рез | FT1B_X | FT1B_Y | FT2B_X | FT2B_Y| LOCK*(1-MAT)
+L611 | биговка | X432 | Y422 | X431 | Y422| LOCK*(1-MAT)
+L612 | биговка | X434 | Y435 | X433 | Y435| LOCK*(1-MAT)
+
+L8239 | рез | X2421 | Y421 | X2421 | Y3 | LOCK*(1-MAT)*LOCKDOU
+L8240 | рез | X2421 | Y3 | X2423 | Y3 | LOCK*(1-MAT)*LOCKDOU
+L8241 | рез | X2423 | Y3 | X2425 | Y420 | LOCK*(1-MAT)*LOCKDOU
+L8242 | рез | X2425 | Y420 | X2426 | Y420 | LOCK*(1-MAT)*LOCKDOU
+L8243 | рез | X2426 | Y420 | X2424 | Y3 | LOCK*(1-MAT)*LOCKDOU
+L8244 | рез | X2424 | Y3 | X2422 | Y3 | LOCK*(1-MAT)*LOCKDOU
+L8245 | рез | X2422 | Y3 | X2422 | Y421 | LOCK*(1-MAT)*LOCKDOU
+L8602 | рез | X2433 | Y1 | X2433 | Y1-3| LOCK*(1-MAT)*LOCKDOU
+L8603 | рез | X2434 | Y1 | X2434 | Y1-3| LOCK*(1-MAT)*LOCKDOU
+L8604 | рез | X2431 | Y422 | X2431 | Y1| LOCK*(1-MAT)*LOCKDOU
+L8605 | рез | X2431 | Y1 | X2435 | Y434| LOCK*(1-MAT)*LOCKDOU
+L8606 | рез | X2432 | Y422 | X2432 | Y1| LOCK*(1-MAT)*LOCKDOU
+L8607 | рез | X2432 | Y1 | X2436 | Y434| LOCK*(1-MAT)*LOCKDOU
+L8608 | рез | FT1A_X+X2432-x432 | FT1A_Y | X2436 | Y434| LOCK*(1-MAT)*LOCKDOU
+L8609 | рез | FT2A_X+X2432-x432 | FT2A_Y | X2435 | Y434| LOCK*(1-MAT)*LOCKDOU
+L8610 | рез | FT1B_X+X2432-x432 | FT1B_Y | FT2B_X+X2432-x432 | FT2B_Y| LOCK*(1-MAT)*LOCKDOU
+L8611 | биговка | X2432 | Y422 | X2431 | Y422| LOCK*(1-MAT)*LOCKDOU
+L8612 | биговка | X2434 | Y435 | X2433 | Y435| LOCK*(1-MAT)*LOCKDOU
+
+# --- замок гофра---
+L613 | РЕЗ| X421 | Y420 | X421 | Y420-5 | LOCK*MAT
+L614 | РЕЗ| X421 | Y420 | X422 | Y420 | LOCK*MAT
+L615 | РЕЗ| X422 | Y420 | X422 | Y420-5 | LOCK*MAT
+L616 | РЕЗ| X435 | Y422 | X435 | Y433-10 | LOCK*MAT
+L617 | рез | X436 | Y422 | X436 | Y433-10 | LOCK*MAT
+L618 | рез | X436-10 | Y433 | X435+10 | Y433 | LOCK*MAT
+L619 | биговка | X435 | Y422 | X436 | Y422| LOCK*MAT
+L620 | биговка | X435 | Y1-1.5 | X436 | Y1-1.5| LOCK*MAT
+
+L7613 | РЕЗ| X2421 | Y420 | X2421 | Y420-5 | LOCK*MAT*LOCKDOU
+L7614 | РЕЗ| X2421 | Y420 | X2422 | Y420 | LOCK*MAT*LOCKDOU
+L7615 | РЕЗ| X2422 | Y420 | X2422 | Y420-5 | LOCK*MAT*LOCKDOU
+L7616 | РЕЗ| X2435 | Y422 | X2435 | Y433-10 | LOCK*MAT*LOCKDOU
+L7617 | рез | X2436 | Y422 | X2436 | Y433-10 | LOCK*MAT*LOCKDOU
+L7618 | рез | X2436-10 | Y433 | X2435+10 | Y433 | LOCK*MAT*LOCKDOU
+L7619 | биговка | X2435 | Y422 | X2436 | Y422| LOCK*MAT*LOCKDOU
+L7620 | биговка | X2435 | Y1-1.5 | X2436 | Y1-1.5| LOCK*MAT*LOCKDOU
+L8613 | рез | X1010 | Y11 | X1011 | Y1010
+L8614 | рез | X1011 | Y1010 | X0 | Y0
+L8615 | рез | X1010 | Y11 | X1020 | Y11
+L8616 | рез | X1020 | Y11 | TANX(X1, Y0,1+(0.5*MAT), X1020 , Y11 , -1) | TANY(X1, Y0,1+(0.5*MAT), X1020 , Y11 , -1)
+L8617 | рез | X1012 | Y11 | X1013 | Y1010
+L8618 | рез | X1013 | Y1010 | TANX(X2, Y0,1+(0.5*MAT), X1013 , Y1010 , 1) | TANY(X2, Y0,1+(0.5*MAT), X1013 , Y1010 , 1)
+L8619 | рез | X1012 | Y11 | X1022 | Y11
+L8620 | рез | X1022 | Y11 | TANX(X3, Y0,1+(0.5*MAT), X1022, Y11 , -1) | TANY(X3, Y0,1+(0.5*MAT), X1022, Y11 , -1)
+L8621 | рез | X65 | Y1011 | X65 | Y11
+L8622 | рез | X1065 | Y12 | X65 | Y1011
+L8623 | рез | X577 | Y11 | X577 | Y1011
+L8624 | рез | X1577 | Y12 | X577 | Y1011
+L8625 | рез | X1065 | Y12 | X1030 | Y12
+L8626 | рез | X1030 | Y12 | TANX(X2, Y0,1+(0.5*MAT), X1030 , Y12 , -1) | TANY(X2, Y0,1+(0.5*MAT), X1030 , Y12 , -1)
+L8627 | рез | X1577 | Y12 | X1032 | Y12
+L8628 | рез | X1032 | Y12 | X4 | @L3.S.y
+L8631 | рез | X1041 | Y11 | X65 | Y11
+L8632 | рез | X1043 | Y11 | X577 | Y11
+L8633 | рез | X1040 | Y1010 | X1050 | Y1012
+L8634 | рез | X1050 | Y1012 | X1050 | Y12
+L8635 | рез | X1040 | Y1010 | TANX(X1, Y0,1+(0.5*MAT), X1040 , Y1010 , 1) | TANY(X1, Y0,1+(0.5*MAT), X1040 , Y1010 , 0)
+L8636 | рез | X1042 | Y1010 | X1051 | Y1012
+L8637 | рез | X1051 | Y1012 | X1051 | Y12
+L8638 | рез | X1042 | Y1010 |TANX(X3, Y0,1+(0.5*MAT), X1042 , Y1010 , 1) | TANY(X3, Y0,1+(0.5*MAT), X1042 , Y1010 , 0)
+L8639 | рез | X1050 | Y12 | X1060 | Y12
+L8640 | рез | X1060 | Y12 | X1041 | Y11
+L8641 | рез | X1051 | Y12 | X1061 | Y12
+L8642 | рез | X1061 | Y12 | X1043 | Y11
+L8643 | ёжик | X860 | Y1015 | X860 | Y1010
+L8644 | ёжик | X1012 | Y1015 | X1012 | Y1010
+
+L8691 | биговка | X1040 | Y1010 | X1041 | Y11 | 1-CLAPL
+L8645 | биговка | X1040 | Y1010 | X1040+FLOOR((FLOOR(B/2*2)/2-HDH))/3+1 | Y1010-FLOOR((FLOOR(B/2*2)/2-HDH))/3-1| CLAPL*(1-CLAPP)
+L8646 | биговка | X1041 | Y11 | X1041-FLOOR((FLOOR(B/2*2)/2-HDH))/3-1 | Y11+FLOOR((FLOOR(B/2*2)/2-HDH))/3+1| CLAPL*(1-CLAPP)
+L8648 | рез | @L8645.E.x | @L8645.E.y | @L8646.E.x | @L8646.E.y | CLAPL*(1-CLAPP)
+L8647 | перфорация | X1040 | Y1010 | X1041 | Y11 | CLAPL*CLAPP
+
+L8692 | биговка | X1042 | Y1010 | X1043 | Y11 | 1-CLAPL
+L8655 | биговка | X1042 | Y1010 | X1042+FLOOR((FLOOR(B/2*2)/2-HDH))/3+1 | Y1010-FLOOR((FLOOR(B/2*2)/2-HDH))/3-1 | CLAPL*(1-CLAPP)
+L8656 | биговка | X1043 | Y11 | X1043-FLOOR((FLOOR(B/2*2)/2-HDH))/3-1 | Y11+FLOOR((FLOOR(B/2*2)/2-HDH))/3+1| CLAPL*(1-CLAPP)
+L8658 | рез | @L8655.E.x | @L8655.E.y | @L8656.E.x | @L8656.E.y | CLAPL*(1-CLAPP)
+L8657 | перфорация | X1042 | Y1010 | X1043 | Y11 | CLAPL*CLAPP
+
+[ОКРУЖНОСТИ]
+R50 | рез | CXR | Y3 | ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7) | ATAN2(Y5-Y3, -DXR) | 180
+R51 | рез | X8-(ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7)) | Y3 | ROUND((X29*X29+(Y5-Y3)*(Y5-Y3)-X7*X7)/(2*(X29-X7))-X7) | 0 | 180-ATAN2(Y5-Y3, -DXR)
+
+R94| рез | X2266 | Y420 | RWZ/2 | 180 | 360 | LOCK*LOCKDOU
+R99| рез | X65*LOCK*(1-LOCKDOU)+X2265*LOCKDOU | Y420 | RWZ/2 | 180 | 360 | LOCK
+
+R120 | рез | FC1_X | FC1_Y | RF | FS1 | FE1 | LOCK*(1-MAT)
+R121 | рез | FC2_X | FC2_Y | RF | FS2 | FE2 | LOCK*(1-MAT)
+
+R2120 | рез | FC1_X+X2432-x432 | FC1_Y | RF | FS1 | FE1 | LOCK*(1-MAT)*LOCKDOU
+R2121 | рез | FC2_X+X2432-x432 | FC2_Y | RF | FS2 | FE2 | LOCK*(1-MAT)*LOCKDOU
+
+R98| рез | X435+10 | Y433-10 | 10 | 90 | 180 | LOCK*MAT
+R97| рез | X436-10 | Y433-10 | 10 | 0| 90| LOCK*MAT
+R96| рез | X2435+10 | Y433-10 | 10 | 90 | 180 | LOCK*MAT*LOCKDOU
+R95| рез | X2436-10 | Y433-10 | 10 | 0| 90| LOCK*MAT*LOCKDOU
+
+R1 | рез | X1 | Y0 | 1+(0.5*MAT) | TANANG(X1, 0, 1+(0.5*MAT), X1040, Y1010, 1) | TANANG(X1, 0, 1+(0.5*MAT), X1020, Y11, -1)
+R2 | рез | X2 | Y0 | 1+(0.5*MAT) | TANANG(X2, 0, 1+(0.5*MAT), X1013, Y1010, 1) | TANANG(X2, 0, 1+(0.5*MAT), X1030, Y12, -1)
+R3 | рез | X3 | Y0 | 1+(0.5*MAT) | TANANG(X3, 0, 1+(0.5*MAT), X1042, Y1010, 1) | TANANG(X3, 0, 1+(0.5*MAT), X1022, Y11, -1)
+# --- соединение для картона ---
+# --- 1 ---
+R100 | рез | X1-1 | Y2 | 1 | TANANG(X1-1, Y2, 1, X23, Y1+3, 1) | 360 | MAT=0 
+# --- 2 ---
+R101 | рез | X2+1 | Y2 | 1 | 180 | TANANG(X2+1, Y2, 1, X25, Y1+3, -1) | MAT=0
+# --- 3 ---
+# --- 4 ---
+# --- соединение для гофры---
+# --- 1 ---
+R201 | рез | X1-1.5 | Y2 | 1.5 | TANANG(X1-1.5, Y2, 1.5, X23, Y2+3, 1) | 360 | MAT=1 
+# --- 2 ---
+R202 | рез | X2+1.5 | Y2 | 1.5 | 180 | TANANG(X2+1.5, Y2, 1.5, X25, Y2+3, -1) | MAT=1 
+# --- 3 ---
+# --- 4 ---
+
+[ПРОВЕРКИ]
+# имя | условие (больше нуля = выполнено) | сообщение | стоп
+Ширина больше нуля     | A-1              | A должна быть больше 1 мм | 1
+Глубина больше допуска | B-t-1            | B должна быть больше допуска | 1
+# эти проверки смотрят на фактическую высоту, то есть уже подрезанную
+Верхний клапан не выше крышки | B+E-t-HD_VF | верхний пылевой клапан выше клапана крышки | 0
+
+# радиус скругления упирается в предел min(KD/2, треть свободной ширины) (мягкая проверка)
+`;
+
 const PACKAGE_TYPES = [
   { id: "packet", name: "Пакет",            model: MODEL_PACKET, ready: true  },
   { id: "pachka", name: "Пачка-пачка",      model: MODEL_PACHKA, ready: true  },
   { id: "pachkaLH", name: "Пачка-ЛХ",        model: MODEL_PACHKA_LH, ready: true  },
+  { id: "pachka3t", name: "Пачка-3Т",        model: MODEL_PACHKA_3T, ready: true  },
   { id: "krysha", name: "Крышка-дно",         model: MODEL_KRYSHA, ready: true  },
   { id: "penal",  name: "Пенал",                model: MODEL_PENAL,  ready: true  },
 ];
@@ -3842,7 +4550,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "v47 · 10122026";   // подставляется сборщиком
+const BUILD = "v48 · 10122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -3876,6 +4584,11 @@ const state = {
   lhTailAutoSig: null,    // последняя пара A|KD, для которой правило уже сработало
   lhLock: 0,              // Пачка-ЛХ: LOCK — замок закрытия
   lhLockDou: 0,           // Пачка-ЛХ: LOCKDOU — 0 один язычок, 1 два
+  p3Mat: 0,               // Пачка-3Т: 0 картон / 1 гофра
+  p3Lock: 0,              // Пачка-3Т: LOCK — замок закрытия
+  p3LockDou: 0,           // Пачка-3Т: LOCKDOU — 1 или 2 язычка
+  p3Clapl: 0,             // Пачка-3Т: CLAPL — прорезь в клапане
+  p3Clapp: 0,             // Пачка-3Т: CLAPP — 1 перфорация, 0 нож
   mat: 0,                 // 0 картон / 1 гофра
   lastSvg: null,
   showDims: false,
@@ -3927,10 +4640,12 @@ function syncTypeFields() {
   $("packetFields").hidden = state.typeId !== "packet";
   $("pachkaFields").hidden = state.typeId !== "pachka";
   $("pachkaLHFields").hidden = state.typeId !== "pachkaLH";
+  $("pachka3tFields").hidden = state.typeId !== "pachka3t";
   $("kryshaFields").hidden = state.typeId !== "krysha";
   $("penalFields").hidden = state.typeId !== "penal";
   syncKryshaFields();
   syncPenalFields();
+  if (typeof syncP3Fields === "function") syncP3Fields();
   // наборы линий у разных моделей свои — старая подсветка после смены типа неверна
   if (typeof clearDepHighlight === "function") clearDepHighlight();
 }
@@ -4216,34 +4931,35 @@ function syncLhLockFields() {
 }
 
 /* Пределы язычка: WL → ZL → RWZ, каждый зависит от предыдущего. */
-function lhClampLockParams() {
+function lhClampLockParams(pre) {
+  const pf = pre || "lh";
   const read = (id) => {
     const raw = String($(id).value).replace(",", ".").trim();
     const v = Number(raw);
     return raw === "" || !Number.isFinite(v) ? null : v;
   };
   const put = (id, v) => { if (read(id) !== v) $(id).value = fmt2(v); };
-  const A = read("lhA"), Z = read("lhZ");
-  const WL = read("lhWL"), ZL = read("lhZL"), RWZ = read("lhRWZ");
+  const A = read(pf + "A"), Z = read(pf + "Z");
+  const WL = read(pf + "WL"), ZL = read(pf + "ZL"), RWZ = read(pf + "RWZ");
   let wl = WL, zl = ZL, rwz = RWZ;
 
   if (wl !== null) {
     let hi = (A !== null && Z !== null) ? A - (Z + 3) * 2 - 20 : Infinity;
     if (hi < 16) hi = 16;
     wl = Math.min(Math.max(wl, 16), hi);
-    put("lhWL", wl);
+    put(pf + "WL", wl);
   }
   if (zl !== null && wl !== null) {
     let hi = (wl - 10) / 2;
     if (hi < 3) hi = 3;
     zl = Math.min(Math.max(zl, 3), hi);
-    put("lhZL", zl);
+    put(pf + "ZL", zl);
   }
   if (rwz !== null) {
     /* верхний предел WL-(ZL+8)*2 — подсказка, не запрет:
        при WL=40, ZL=5 он даёт 14, а базовое значение 16 */
     rwz = Math.max(rwz, 8);
-    put("lhRWZ", rwz);
+    put(pf + "RWZ", rwz);
   }
 }
 
@@ -4329,6 +5045,169 @@ function updateLhMatHint() {
   el.textContent = state.lhMat
     ? "гофра: допуск 1,5 мм, радиус дуг 1,5 мм, клапан склейки 20 мм"
     : "картон: допуск 0,5 мм, радиус дуг 1 мм, клапан склейки 15 мм";
+}
+
+
+/* ---------------------------------------------------------- Пачка-3Т */
+
+/* Материал: картон/гофра. Как и в ЛХ, меняет допуск и клапан склейки. */
+function buildP3MatSwitch() {
+  const box = $("p3MatSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "Картон"], [1, "Гофра"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.setAttribute("aria-checked", String(state.p3Mat === v));
+    b.addEventListener("click", () => {
+      state.p3Mat = v;
+      $("p3D").value = v ? 20 : 15;
+      buildP3MatSwitch();
+      updateP3MatHint();
+      calc();
+    });
+    box.appendChild(b);
+  }
+  updateP3MatHint();
+}
+
+function updateP3MatHint() {
+  const el = $("p3MatHint");
+  if (!el) return;
+  el.textContent = state.p3Mat
+    ? "гофра: допуск 1,5 мм, радиус зубцов 1,5 мм, клапан склейки 20 мм"
+    : "картон: допуск 0,5 мм, радиус зубцов 1 мм, клапан склейки 15 мм";
+}
+
+/* Замок закрытия и число язычков — те же правила, что в Пачка-ЛХ. */
+function buildP3LockSwitch() {
+  const box = $("p3LockSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "Нет"], [1, "Есть"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.setAttribute("aria-checked", String(state.p3Lock === v));
+    b.addEventListener("click", () => {
+      state.p3Lock = v;
+      buildP3LockSwitch();
+      syncP3Fields();
+      calc();
+    });
+    box.appendChild(b);
+  }
+}
+
+function buildP3LockDouSwitch() {
+  const box = $("p3LockDouSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "1"], [1, "2"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.title = v ? "два язычка (LOCKDOU 1)" : "один язычок (LOCKDOU 0)";
+    b.setAttribute("aria-checked", String(state.p3LockDou === v));
+    b.addEventListener("click", () => {
+      state.p3LockDou = v;
+      buildP3LockDouSwitch();
+      calc();
+    });
+    box.appendChild(b);
+  }
+}
+
+/* Прорезь в клапане: CLAPL. Пока выключена — по клапану идёт биговка. */
+function buildP3ClaplSwitch() {
+  const box = $("p3ClaplSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "Выкл"], [1, "Вкл"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.title = v ? "CLAPL = 1 — клапан режется" : "CLAPL = 0 — по клапану биговка";
+    b.setAttribute("aria-checked", String(state.p3Clapl === v));
+    b.addEventListener("click", () => {
+      state.p3Clapl = v;
+      buildP3ClaplSwitch();
+      syncP3Fields();
+      calc();
+    });
+    box.appendChild(b);
+  }
+  const hint = $("p3ClaplHint");
+  if (hint) {
+    hint.textContent = state.p3Clapl
+      ? "клапан прорезан — выберите, чем именно"
+      : "по клапану идёт биговка, линия не режется";
+  }
+}
+
+/* Чем прорезан клапан: нож (CLAPP 0) или перфорация (CLAPP 1). */
+function buildP3ClappSwitch() {
+  const box = $("p3ClappSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label, tip] of [[0, "Нож", "CLAPP = 0 — сквозной рез"],
+                                 [1, "Перфорация", "CLAPP = 1 — перфорация"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.title = tip;
+    b.setAttribute("aria-checked", String(state.p3Clapp === v));
+    b.addEventListener("click", () => {
+      state.p3Clapp = v;
+      buildP3ClappSwitch();
+      calc();
+    });
+    box.appendChild(b);
+  }
+}
+
+/* Вторая строка кнопок видна только при включённой прорези. */
+function syncP3Fields() {
+  const lock = state.p3Lock === 1;
+  const lf = $("p3LockFields"), ld = $("p3LockDouField"), cf = $("p3ClappField");
+  if (lf) lf.hidden = !lock;
+  if (ld) ld.hidden = !lock;
+  if (cf) cf.hidden = state.p3Clapl !== 1;
+}
+
+/* Подсказки HD_V и KD — те же выражения модели, что и в ЛХ. */
+function buildP3Chips() {
+  const plan = [
+    ["p3KD", "p3KDChips", [["KD_B2", "B/2"], ["KD_B3", "B/3"]]],
+    ["p3HDV", "p3HDVChips", [["HD_AVG", "Среднее"], ["HD_MAX", "Максимальное"],
+                             ["HD_OPT", "Оптимальное"], ["HD_STR", "Усиленное"]]],
+  ];
+  for (const [inputId, boxId, presets] of plan) {
+    const box = $(boxId);
+    if (!box) continue;
+    box.innerHTML = "";
+    for (const [expr, label] of presets) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.textContent = label;
+      b.title = `${expr} — подставить в поле`;
+      b.addEventListener("click", () => {
+        const vals = modelVars(MODEL_PACHKA_3T, readParams(), [expr]);
+        const v = vals[expr];
+        if (!Number.isFinite(v)) return;
+        $(inputId).value = fmt2(v);
+        calc();
+      });
+      box.appendChild(b);
+    }
+  }
 }
 
 /* Кнопки-подсказки KD / KDR / HD_V / SKRUGDK. */
@@ -4551,6 +5430,17 @@ function readParams() {
       RWZ: num("lhRWZ"),
     };
   }
+  if (state.typeId === "pachka3t") {
+    return {
+      A: num("p3A"), D: num("p3D"), B: num("p3B"), E: num("p3E"), H: num("p3H"),
+      KL: num("p3KL"), Z: num("p3Z"), ZF: num("p3ZF"), ZT: num("p3ZT"),
+      HD_V: num("p3HDV"), KD: num("p3KD"),
+      MAT: state.p3Mat,
+      LOCK: state.p3Lock, LOCKDOU: state.p3LockDou,
+      CLAPL: state.p3Clapl, CLAPP: state.p3Clapp,
+      WL: num("p3WL"), ZL: num("p3ZL"), RWZ: num("p3RWZ"),
+    };
+  }
   if (state.typeId === "pachka") {
     return {
       A: num("pA"),
@@ -4651,6 +5541,7 @@ function modelVars(model, params, names) {
 function calc() {
   clampAll();
   if (state.typeId === "pachkaLH") { lhClampLockParams(); lhAutoTail(); }
+  if (state.typeId === "pachka3t") lhClampLockParams("p3");
   if (state.typeId === "krysha") applyKryshaLimits();
   if (state.typeId === "penal") { applyPenalLimits(); syncPenalFields(); }                       // значения ниже минимума подтягиваем к минимуму
   const type = currentType();
@@ -4662,7 +5553,7 @@ function calc() {
 
   // Ноль — законное значение для перечислений и для KL / Zp (отступ и усиление
   // замков бывают нулевыми). Остальные размеры должны быть больше нуля.
-  const ZERO_OK = new Set(["MODE", "PARTS", "FRAME", "MAT", "HD_V", "HD_N", "KL", "Zp", "TYPD", "TYPK", "TAIL_D", "SKRUGDK", "KDR", "LOCK", "LOCKDOU",
+  const ZERO_OK = new Set(["MODE", "PARTS", "FRAME", "MAT", "HD_V", "HD_N", "KL", "Zp", "TYPD", "TYPK", "TAIL_D", "SKRUGDK", "KDR", "LOCK", "LOCKDOU", "CLAPL", "CLAPP", "ZT",
                          "SHUB", "LENTA", "LENTA_MID", "TYPBIGPERF", "HOLES", "EXTRA_HOLE"]);   // флаги пенала: ноль — законное значение
   const bad = Object.entries(params)
     .filter(([k, v]) => {
@@ -4723,6 +5614,11 @@ function fileName(p) {
     const mat = p.MAT ? "gofra" : "karton";
     const tail = p.TAIL_D ? "_2hv" : "_1hv";
     return `pachka_lh_${p.A}x${p.B}x${p.H}_${mat}${tail}.svg`;
+  }
+  if (state.typeId === "pachka3t") {
+    const mat = p.MAT ? "gofra" : "karton";
+    const ck = p.CLAPL ? (p.CLAPP ? "_perf" : "_nozh") : "_big";
+    return `pachka_3t_${p.A}x${p.B}x${p.H}_${mat}${ck}.svg`;
   }
   if (state.typeId === "pachka") {
     const mat = p.MAT ? "gofra" : "karton";
@@ -5924,6 +6820,7 @@ const EXPORT_BOX = {
   packet: "packetFields",
   pachka: "pachkaFields",
   pachkaLH: "pachkaLHFields",
+  pachka3t: "pachka3tFields",
   krysha: "kryshaFields",
   penal: "penalFields",
 };
@@ -5933,6 +6830,8 @@ function exportFlags() {
     case "packet":   return { parts: state.parts, frame: state.frame ? 1 : 0, mode: $("mode").value };
     case "pachka":   return { mat: state.mat, variant: state.pachkaType };
     case "pachkaLH": return { mat: state.lhMat, tail: state.lhTail, lock: state.lhLock, lockdou: state.lhLockDou };
+    case "pachka3t": return { mat: state.p3Mat, lock: state.p3Lock, lockdou: state.p3LockDou,
+                              clapl: state.p3Clapl, clapp: state.p3Clapp };
     case "krysha":   return { kind: state.kMode };
     case "penal":    return { kind: state.pnKind, bigperf: state.pnBP, shub: state.pnShub,
                               holes: state.pnHoles, extra: state.pnExtra,
@@ -6055,6 +6954,16 @@ function applyParamsCode(text, opts) {
       buildLhMatSwitch(); updateLhMatHint();
       buildLhTailSwitch(); updateLhTailHint();
       buildLhLockSwitch(); buildLhLockDouSwitch(); syncLhLockFields();
+    } else if (state.typeId === "pachka3t") {
+      onFlag("mat", (v) => { state.p3Mat = v ? 1 : 0; });
+      onFlag("lock", (v) => { state.p3Lock = v ? 1 : 0; });
+      onFlag("lockdou", (v) => { state.p3LockDou = v ? 1 : 0; });
+      onFlag("clapl", (v) => { state.p3Clapl = v ? 1 : 0; });
+      onFlag("clapp", (v) => { state.p3Clapp = v ? 1 : 0; });
+      buildP3MatSwitch(); updateP3MatHint();
+      buildP3LockSwitch(); buildP3LockDouSwitch();
+      buildP3ClaplSwitch(); buildP3ClappSwitch();
+      syncP3Fields();
     } else if (state.typeId === "krysha") {
       onWord("kind", (v) => { state.kMode = v === "krysha" ? "krysha" : "dno"; });
       buildKbSwitch();
@@ -6260,6 +7169,13 @@ buildPachkaTypeSwitch();
 buildMatSwitch();
 buildHdPresets();
 buildLhMatSwitch();
+buildP3MatSwitch();
+buildP3LockSwitch();
+buildP3LockDouSwitch();
+buildP3ClaplSwitch();
+buildP3ClappSwitch();
+syncP3Fields();
+buildP3Chips();
 buildLhTailSwitch();
 buildLhLockSwitch();
 buildLhLockDouSwitch();
@@ -6401,6 +7317,8 @@ const LIMITS = {
   pKL: 0,    // отступ клапана — ноль допустим
   lhA: 20, lhB: 20, lhH: 20, lhE: 1, lhD: 1, lhWL: 16, lhZL: 3, lhRWZ: 8,
   lhKL: 0, lhZ: 0, lhZF: 0, lhKD: 1, lhKDR: 0, lhHDV: 1, lhSKR: 0,
+  p3A: 20, p3B: 20, p3H: 20, p3E: 1, p3D: 1, p3WL: 16, p3ZL: 3, p3RWZ: 8,
+  p3KL: 0, p3Z: 0, p3ZF: 0, p3ZT: 0, p3KD: 1, p3HDV: 1,
   pnA: 30,   // пенал: длина, минимум
   pnB: 20,   // пенал: ширина, минимум
   pnH: 12,   // пенал: высота дна, минимум
@@ -6437,6 +7355,8 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "pZ", "pZp", "pKL", "pZF", "pHDV", "pHDN",
                     "lhA", "lhD", "lhB", "lhE", "lhH", "lhKL", "lhZ", "lhZF",
                     "lhKD", "lhKDR", "lhHDV", "lhSKR", "lhWL", "lhZL", "lhRWZ",
+                    "p3A", "p3D", "p3B", "p3E", "p3H", "p3Z", "p3ZT", "p3KL", "p3ZF",
+                    "p3HDV", "p3KD", "p3WL", "p3ZL", "p3RWZ",
                     "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
