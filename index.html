@@ -1323,6 +1323,62 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
 
     </div>
 
+    <div id="domikFields" hidden>
+
+      <div class="field">
+        <label class="lbl">Сборка</label>
+        <div class="segmented row" id="dmKindSwitch" role="radiogroup"></div>
+        <p class="hint" id="dmKindHint"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="dmA">Ширина <span class="unit">A, мм</span></label>
+          <input id="dmA" type="number" inputmode="decimal" min="30" step="1" value="200">
+        </div>
+        <div class="field">
+          <label class="lbl" for="dmB">Глубина <span class="unit">B, мм</span></label>
+          <input id="dmB" type="number" inputmode="decimal" min="30" step="1" value="60">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="dmH">Высота <span class="unit">H, мм</span></label>
+          <input id="dmH" type="number" inputmode="decimal" min="30" step="1" value="130">
+        </div>
+        <div class="field" data-dm-skleyka>
+          <label class="lbl" for="dmD">Клапан <span class="unit">D, мм</span></label>
+          <input id="dmD" type="number" inputmode="decimal" min="5" step="1" value="15">
+        </div>
+      </div>
+
+      <div data-dm-tv>
+        <div class="grid2">
+          <div class="field">
+            <label class="lbl" for="dmT1">Расстава дна <span class="unit">T1, мм</span></label>
+            <input id="dmT1" type="number" inputmode="decimal" min="2" step="1" value="8">
+          </div>
+          <div class="field">
+            <label class="lbl" for="dmT2">Расстава дно-сторона <span class="unit">T2, мм</span></label>
+            <input id="dmT2" type="number" inputmode="decimal" min="2" step="1" value="6">
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label class="lbl" for="dmZG">Загибка <span class="unit">ZG, мм</span></label>
+            <input id="dmZG" type="number" inputmode="decimal" min="8" step="1" value="20">
+          </div>
+          <div class="field">
+            <label class="lbl" for="dmOT">Отступ выклейки <span class="unit">OT, мм</span></label>
+            <input id="dmOT" type="number" inputmode="decimal" min="1" step="1" value="3">
+          </div>
+        </div>
+        <p class="hint">Расстава дна не больше глубины за вычетом 2 мм: иначе клапан не складывается.</p>
+      </div>
+
+    </div>
+
   </section>
 
     <div class="card" id="exportCard">
@@ -4717,6 +4773,139 @@ R202 | рез | X2+1.5 | Y2 | 1.5 | 180 | TANANG(X2+1.5, Y2, 1.5, X25, Y2+3, -1)
 # радиус скругления упирается в предел min(KD/2, треть свободной ширины) (мягкая проверка)
 `;
 
+/* ============================================================
+   КАЛЕНДАРЬ-ДОМИК — модель из «Лекала»
+   Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
+   ============================================================
+   Три сборки в одной модели, переключатель «Сборка» оставляет нужный блок:
+     ПРУЖИНА     — лист с тремя биговками (лицо, кровля по центру, обратная сторона);
+     СКЛЕЙКА     — дно с клапаном D и скосами по углам;
+     ТВ ПЕРЕПЛЕТ — жёсткий переплёт: загибка ZG, расставы T1 и T2, выклейка по ёжику.
+   Общие размеры A, B, H:
+     A — ширина лицевой стороны,
+     H — высота лицевой стороны,
+     B — глубина: полоса кровли между двумя высотами (в линии переплёта она делится
+         на два расстава T1 и складывается пополам).
+   Клапан D нужен только склейке, расставы и загибка — только переплёту.
+   ============================================================ */
+const MODEL_DOMIK = `[СЕТКА]
+#  Стороны домика: A — ширина лицевой стороны, H — её высота, B — глубина (кровля).
+A   = ?   # =200 ; ширина
+B   = ?   # =60  ; глубина
+H   = ?   # =130 ; высота
+
+#@СКЛЕЙКА
+D   = ?   # =15  ; клапан
+#@/СКЛЕЙКА
+
+#@ТВ ПЕРЕПЛЕТ
+T1   = ?   # =8  ; расстава дна
+T2   = ?   # =6  ; расстава дно-сторона
+ZG   = ?   # =20  ; загибка
+OT   = ?   # =3  ; отступ выклейки
+#@/ТВ ПЕРЕПЛЕТ
+
+
+#@ПРУЖИНА
+X0 = 0
+X1 = A
+Y0=0
+Y1=H
+Y2=Y1+B/2
+Y3=Y1+B
+Y4=Y3+H
+#@/ПРУЖИНА
+
+#@СКЛЕЙКА
+X0 = 0
+X1 = A
+Y0=0
+Y1=D
+Y2=Y1+B/2
+Y3=Y2+H
+Y4=Y3+H
+Y5=Y4+B/2-0.5
+#@/СКЛЕЙКА
+
+#@ТВ ПЕРЕПЛЕТ
+X1 = 0
+X2=ZG
+X3=X2+OT
+X4=X6-OT
+X6=X2+A
+X7=X6+ZG
+Y0=0
+Y1=ZG
+Y2=Y1+OT
+Y3=Y1+H
+Y4=Y3+T2
+Y5=Y4+FLOOR((B-T1)/2)
+Y6=Y5+T1
+Y7=Y6+FLOOR((B-T1)/2)
+Y8=Y7+T2
+Y9=Y8+H
+Y10=Y9+ZG
+Y11=Y9-OT
+#@/ТВ ПЕРЕПЛЕТ
+
+[ЛИНИИ]
+#@ПРУЖИНА
+
+L1 | рез | X0 | Y0 | X0 | Y4 
+L2 | рез | X0 | Y4 | X1 | Y4
+L3 | рез | X1 | Y4 | X1 | Y0
+L4 | рез | X0 | Y0 | X1 | Y0
+L5 | биговка | X1 | Y1 | X0 | Y1
+L6 | биговка | X0 | Y2 | X1 | Y2
+L7 | биговка | X1 | Y3 | X0 | Y3
+
+#@/ПРУЖИНА
+
+#@СКЛЕЙКА
+L0 | РЕЗ| X0+5 | Y0 | X1-5 | Y0
+L8 | рез | @L0.S.x | @L0.S.y | X0 | Y1
+L9 | рез | X0 | Y1 | X0 | Y5
+L10 | рез | X0 | Y5 | X1 | Y5
+L11 | рез | X1 | Y5 | X1 | Y1
+L12 | рез | X1 | Y1 | @L0.E.x | @L0.E.y
+L13 | биговка | X0 | Y1 | X1 | Y1
+L14 | биговка | X1 | Y2 | X0 | Y2
+L15 | биговка | X0 | Y3 | X1 | Y3
+L16 | биговка | X1 | Y4 | X0 | Y4
+#@/СКЛЕЙКА
+
+#@ТВ ПЕРЕПЛЕТ
+L17 | рез | X2 | Y1 | X2 | Y3
+L18 | рез | X2 | Y4 | X2 | Y5
+L19 | рез | X2 | Y6 | X2 | Y7
+L20 | рез | X2 | Y8 | X2 | Y9
+L21 | рез | X2 | Y9 | X6 | Y9
+L22 | рез | X6 | Y9 | X6 | Y8
+L23 | рез | X6 | Y7 | X6 | Y6
+L24 | рез | X6 | Y5 | X6 | Y4
+L25 | рез | X6 | Y3 | X6 | Y1
+L26 | рез | X6 | Y1 | X2 | Y1
+L27 | рез | X2 | Y3 | X6 | Y3
+L28 | рез | X6 | Y4 | X2 | Y4
+L29 | рез | X2 | Y5 | X6 | Y5
+L30 | рез | X6 | Y6 | X2 | Y6
+L31 | ёжик | X1 | Y10 | X7 | Y10
+L32 | ёжик | X7 | Y10 | X7 | Y0
+L33 | ёжик | X7 | Y0 | X1 | Y0
+L34 | ёжик | X1 | Y0 | X1 | Y10
+L35 | биговка | X3 | Y11 | X4 | Y11
+L36 | биговка | X4 | Y11 | X4 | Y2
+L37 | биговка | X4 | Y2 | X3 | Y2
+L38 | биговка | X3 | Y2 | X3 | Y11
+L39 | рез | X2 | Y7 | X6 | Y7
+L40 | рез | X6 | Y8 | X2 | Y8
+#@/ТВ ПЕРЕПЛЕТ
+
+
+[ОКРУЖНОСТИ]
+
+[ПРОВЕРКИ]`;
+
 const PACKAGE_TYPES = [
   { id: "packet", name: "Пакет",            model: MODEL_PACKET, ready: true  },
   { id: "pachka", name: "Пачка-пачка",      model: MODEL_PACHKA, ready: true  },
@@ -4724,6 +4913,7 @@ const PACKAGE_TYPES = [
   { id: "pachka3t", name: "Пачка-3Т",        model: MODEL_PACHKA_3T, ready: true  },
   { id: "krysha", name: "Крышка-дно",         model: MODEL_KRYSHA, ready: true  },
   { id: "penal",  name: "Пенал",                model: MODEL_PENAL,  ready: true  },
+  { id: "domik",  name: "Календарь-домик",      model: MODEL_DOMIK,  ready: true  },
 ];
 
 /* Виды ручки внутри пакета */
@@ -4766,6 +4956,7 @@ const state = {
   pnHoles: 0,               // отверстия в дне (только при дне)
   pnExtra: 0,               // доп. отверстие (только при дне)
   pnRot: 8,                 // радиус отверстий, мм
+  dmKind: "pruzhina",       // календарь-домик: pruzhina / skleyka / tv
   parts: 1,
   frame: false,
   pachkaType: "A",        // A — как в модели, B — срез и отражение
@@ -4833,8 +5024,10 @@ function syncTypeFields() {
   $("pachka3tFields").hidden = state.typeId !== "pachka3t";
   $("kryshaFields").hidden = state.typeId !== "krysha";
   $("penalFields").hidden = state.typeId !== "penal";
+  $("domikFields").hidden = state.typeId !== "domik";
   syncKryshaFields();
   syncPenalFields();
+  syncDomikFields();
   if (typeof syncP3Fields === "function") syncP3Fields();
   // наборы линий у разных моделей свои — старая подсветка после смены типа неверна
   if (typeof clearDepHighlight === "function") clearDepHighlight();
@@ -4986,6 +5179,61 @@ function penalRfShown() {
   const ZK4 = cl(Y67 - Y2 - E);
   const ZKP = cl(PX - X21 - 10 + 0.0005);
   return ZK4 * (1 - ZKP) > 0;
+}
+
+/* ================= календарь-домик =================
+   «Сборка» меняет блок модели, от этого зависят и поля: клапан нужен только склейке,
+   расставы и загибка — только переплёту. Значения остальных полей сохраняются. */
+function buildDmKindSwitch() {
+  const box = $("dmKindSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [["pruzhina", "Пружина"], ["skleyka", "Склейка"], ["tv", "ТВ переплёт"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.setAttribute("aria-checked", String(state.dmKind === v));
+    b.addEventListener("click", () => {
+      state.dmKind = v;
+      buildDmKindSwitch();
+      syncDomikFields();
+      calc();
+    });
+    box.appendChild(b);
+  }
+  syncDomikFields();
+}
+
+function syncDomikFields() {
+  const kind = DOMIK_BLOCKS[state.dmKind] ? state.dmKind : "pruzhina";
+  document.querySelectorAll("#domikFields [data-dm-skleyka]").forEach((el) => { el.hidden = kind !== "skleyka"; });
+  document.querySelectorAll("#domikFields [data-dm-tv]").forEach((el) => { el.hidden = kind !== "tv"; });
+  const hint = $("dmKindHint");
+  if (hint) hint.textContent = DOMIK_HINTS[kind] || "";
+}
+
+/* Минимумы взяты из описания модели, две связи добавлены по геометрии:
+   расстава дна не больше глубины (иначе FLOOR((B-T1)/2) уходит в минус и развёртка
+   выворачивается), отступ выклейки — не больше половины ширины (иначе X4 уезжает левее X3). */
+function applyDomikLimits() {
+  const num = (id) => {
+    const raw = String($(id).value).replace(",", ".").trim();
+    const v = Number(raw);
+    return raw === "" || !Number.isFinite(v) ? null : v;
+  };
+  const put = (id, v) => { if (num(id) !== v) $(id).value = fmt2(v); };
+  const min = { dmA: 30, dmB: 30, dmH: 30, dmD: 5, dmT1: 2, dmT2: 2, dmZG: 8, dmOT: 1 };
+  for (const id of Object.keys(min)) {
+    const v = num(id);
+    if (v !== null && v < min[id]) put(id, min[id]);
+  }
+  const A = num("dmA"), B = num("dmB"), T1 = num("dmT1"), OT = num("dmOT");
+  if (B !== null && T1 !== null && T1 > B - 2) put("dmT1", Math.max(2, B - 2));
+  if (A !== null && OT !== null) {
+    const cap = Math.max(1, Math.floor(A / 2) - 1);
+    if (OT > cap) put("dmOT", cap);
+  }
 }
 
 function syncPenalFields() {
@@ -5573,6 +5821,13 @@ function readParams() {
     const v = Number(String($(id).value).replace(",", "."));
     return Number.isFinite(v) ? v : NaN;
   };
+  if (state.typeId === "domik") {
+    return {
+      A: num("dmA"), B: num("dmB"), H: num("dmH"),
+      D: num("dmD"), T1: num("dmT1"), T2: num("dmT2"),
+      ZG: num("dmZG"), OT: num("dmOT"),
+    };
+  }
   if (state.typeId === "penal") {
     const penal = state.pnKind === "penal";
     return {
@@ -5678,20 +5933,33 @@ function blockMark(row) {
   if (m) return { close: false, name: m[1].trim() };
   return null;
 }
-function applyPenalBlock(src, kind) {
-  const want = kind === "obech" ? "ОБЕЧАЙКА" : "ПЕНАЛ";
+/* Оставить в модели только один именованный блок. Блоки есть и в [СЕТКА], и в [ЛИНИИ],
+   поэтому оси, объявленные в отброшенных блоках, до разбора не доходят. */
+function applyBlock(src, want) {
+  const upper = String(want).toUpperCase();
   const out = [];
   let skip = false;
   for (const row of String(src).split("\n")) {
     const m = blockMark(row);
     if (m) {
-      skip = m.close ? false : m.name.toUpperCase() !== want;
+      skip = m.close ? false : m.name.toUpperCase() !== upper;
       continue;
     }
     if (!skip) out.push(row);
   }
   return out.join("\n");
 }
+function applyPenalBlock(src, kind) {
+  return applyBlock(src, kind === "obech" ? "ОБЕЧАЙКА" : "ПЕНАЛ");
+}
+
+/* Сборки календаря-домика: ключ в состоянии — имя блока в модели. */
+const DOMIK_BLOCKS = { pruzhina: "ПРУЖИНА", skleyka: "СКЛЕЙКА", tv: "ТВ ПЕРЕПЛЕТ" };
+const DOMIK_HINTS = {
+  pruzhina: "Лист с тремя биговками: лицо, кровля по центру и обратная сторона.",
+  skleyka: "Дно с клапаном и скосами по углам, четыре биговки.",
+  tv: "Жёсткий переплёт: загибка, два расстава и выклейка по ёжику.",
+};
 
 function applyPachkaType(src, type) {
   const out = [];
@@ -5743,7 +6011,8 @@ function calc() {
   if (state.typeId === "pachkaLH") { lhClampLockParams(); lhAutoTail(); }
   if (state.typeId === "pachka3t") lhClampLockParams("p3");
   if (state.typeId === "krysha") applyKryshaLimits();
-  if (state.typeId === "penal") { applyPenalLimits(); syncPenalFields(); }                       // значения ниже минимума подтягиваем к минимуму
+  if (state.typeId === "penal") { applyPenalLimits(); syncPenalFields(); }
+  if (state.typeId === "domik") { applyDomikLimits(); syncDomikFields(); }                       // значения ниже минимума подтягиваем к минимуму
   const type = currentType();
   const params = readParams();
 
@@ -5773,6 +6042,9 @@ function calc() {
     }
     if (state.typeId === "penal") {
       src = applyPenalBlock(src, state.pnKind);
+    }
+    if (state.typeId === "domik") {
+      src = applyBlock(src, DOMIK_BLOCKS[state.dmKind] || DOMIK_BLOCKS.pruzhina);
     }
     parsed = parseSrc(src);
     report = lint(src, useParams);
@@ -5804,6 +6076,9 @@ function fileName(p) {
     return state.kMode === "dno"
       ? `dno_${p.A}_${p.B}_${p.HD}.svg`
       : `kryshka_${p.A}_${p.B}_${p.HK}.svg`;
+  }
+  if (state.typeId === "domik") {
+    return `domik_${p.A}x${p.B}x${p.H}_${state.dmKind}.svg`;
   }
   if (state.typeId === "penal") {
     if (state.pnKind === "obech") return `obech_${p.A}x${p.B}x${p.H}${p.SHUB ? "_shub" : ""}${p.HOLES ? `_rot${p.ROT}` : ""}${p.EXTRA_HOLE ? "_extra" : ""}.svg`;
@@ -6187,6 +6462,7 @@ function modelSourceForCurrentType() {
   let src = type.model;
   if (state.typeId === "pachka") src = applyPachkaType(src, state.pachkaType);
   if (state.typeId === "penal") src = applyPenalBlock(src, state.pnKind);
+  if (state.typeId === "domik") src = applyBlock(src, DOMIK_BLOCKS[state.dmKind] || DOMIK_BLOCKS.pruzhina);
   return src;
 }
 
@@ -6587,6 +6863,7 @@ function renderMetricsPenal(d) {
 function renderMetrics(d, p) {
   if (state.typeId === "krysha") return renderMetricsKrysha(d);
   if (state.typeId === "penal") return renderMetricsPenal(d);
+  if (state.typeId === "domik") return renderMetricsPenal(d);
   // Пачка-ЛХ и Пачка-пачка считаются одинаково (биговки, резы, площадь)
   const creaseLen = d.total("crease");
   const creaseCount = d.count("crease");
@@ -7033,6 +7310,7 @@ const EXPORT_BOX = {
   pachka3t: "pachka3tFields",
   krysha: "kryshaFields",
   penal: "penalFields",
+  domik: "domikFields",
 };
 
 function exportFlags() {
@@ -7043,6 +7321,7 @@ function exportFlags() {
     case "pachka3t": return { mat: state.p3Mat, lock: state.p3Lock, lockdou: state.p3LockDou,
                               clapl: state.p3Clapl, clapp: state.p3Clapp };
     case "krysha":   return { kind: state.kMode };
+    case "domik":    return { kind: state.dmKind };
     case "penal":    return { kind: state.pnKind, bigperf: state.pnBP, shub: state.pnShub,
                               holes: state.pnHoles, extra: state.pnExtra,
                               lenta: state.pnLenta, lentamid: state.pnMid };
@@ -7188,6 +7467,10 @@ function applyParamsCode(text, opts) {
       onFlag("lentamid", (v) => { state.pnMid = v ? 1 : 0; });
       buildPenalSwitches();
       syncPenalFields();
+    } else if (state.typeId === "domik") {
+      onWord("kind", (v) => { if (DOMIK_BLOCKS[v]) state.dmKind = v; });
+      buildDmKindSwitch();
+      syncDomikFields();
     }
 
     // числовые поля — по id из ALL_INPUTS, регистр ключа не важен
@@ -7373,6 +7656,7 @@ buildTypeSelect();
 buildPartsSwitch();
 buildKbSwitch();
 buildPenalSwitches();
+buildDmKindSwitch();
 buildFrameSwitch();
 buildModeSelect();
 buildPachkaTypeSwitch();
@@ -7567,7 +7851,8 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "lhKD", "lhKDR", "lhHDV", "lhSKR", "lhWL", "lhZL", "lhRWZ",
                     "p3A", "p3D", "p3B", "p3E", "p3H", "p3Z", "p3ZT", "p3KL", "p3ZF",
                     "p3HDV", "p3WL", "p3ZL", "p3RWZ",
-                    "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF"];
+                    "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF",
+                    "dmA", "dmB", "dmH", "dmD", "dmT1", "dmT2", "dmZG", "dmOT"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
 function hasEmptyField() {
