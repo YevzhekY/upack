@@ -22,21 +22,21 @@
 <meta name="author" content="Yauheni Padloukin (@evgenpdl) &amp; Claude Haiku 5.5">
 <meta name="creator" content="Yauheni Padloukin @evgenpdl &amp; Claude Haiku 5.5">
 <meta name="dcterms.creator" content="Yauheni Padloukin @evgenpdl &amp; Claude Haiku 5.5">
-<meta name="description" content="Расчёт упаковки: параметрическая развёртка, биговка и вырубка. Made by Yauheni Padloukin @evgenpdl &amp; Claude Haiku 5.5">
+<meta name="description" content="Готовальня: параметрическая развёртка упаковки, биговка и вырубка. Made by Yauheni Padloukin @evgenpdl &amp; Claude Haiku 5.5">
 <meta name="generator" content="Yauheni Padloukin @evgenpdl &amp; Claude Haiku 5.5">
 <meta name="copyright" content="Yauheni Padloukin @evgenpdl">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Расчёт упаковки V51 — SYNTX</title>
+<title>Готовальня V52 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
-<meta property="og:title" content="Расчёт упаковки — параметрическая развёртка">
+<meta property="og:title" content="Готовальня — параметрическая развёртка упаковки">
 <meta property="og:description" content="Развёртка, биговка и вырубка: размеры в миллиметрах, экспорт в SVG, PDF, EPS и DXF.">
 <meta name="twitter:card" content="summary">
 <!-- ---------- фавикон: встроен в файл, внешних зависимостей нет ---------- -->
@@ -46,7 +46,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <style>
 /* ==========================================================================
-   Расчёт упаковки — оформление по системе tasteskill 2.5.1
+   Готовальня — оформление по системе tasteskill 2.5.1
    палитра stone-blueprint (камень и синька), пара Mona Sans + Geist Mono
    ========================================================================== */
 :root {
@@ -319,7 +319,8 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   border-radius: 7px;
   cursor: pointer;
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
-              background var(--dur) var(--ease), transform 90ms var(--ease);
+              background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+              transform 90ms var(--ease);
 }
 .segmented button:hover:not(:disabled) {
   border-color: var(--line-2);
@@ -332,7 +333,22 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   color: var(--card);
   font-weight: 500;
 }
-.segmented button[aria-checked="true"]:hover { background: color-mix(in oklab, var(--ink) 88%, #fff); }
+/* Наведение на выбранную кнопку — она чёрная с белым текстом.
+   Раньше здесь задавался только фон, а цвет текста перебивало правило
+   .segmented button:hover:not(:disabled): по специфичности оно сильнее
+   (три класса против двух), поэтому надпись становилась чёрной на почти чёрном
+   фоне и было не понять, на чём стоит курсор. Теперь белый цвет возвращается
+   явно, а наведение видно по подсветке фона и мягкой тени. */
+.segmented button[aria-checked="true"]:hover:not(:disabled) {
+  color: var(--card);
+  background: color-mix(in oklab, var(--ink) 84%, var(--paper));
+  border-color: color-mix(in oklab, var(--ink) 84%, var(--paper));
+  box-shadow: 0 2px 7px color-mix(in oklab, var(--ink) 26%, transparent);
+}
+.segmented button[aria-checked="true"]:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
 .segmented button:active:not(:disabled) { transform: translateY(1px); }
 .segmented button:disabled { opacity: .4; cursor: not-allowed; }
 
@@ -774,7 +790,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Расчёт упаковки <span class="ver">V51</span></h1>
+      <h1>Готовальня <span class="ver">V52</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1401,7 +1417,7 @@ class GeomError extends Error {}
 
 const NUM_SRC = String.raw`\d+\.\d*|\.\d+|\d+`;
 const REF_SRC = String.raw`@[LRlr]?\d+\.(?:[CSE]|[Rr])(?:\.[xy])?`;
-const TOK_RE = new RegExp(REF_SRC + "|" + NUM_SRC + String.raw`|[A-Za-z_]\w*|<>|[+\-*/(),=]`, "g");
+const TOK_RE = new RegExp(REF_SRC + "|" + NUM_SRC + String.raw`|[A-Za-z_]\w*|[<>]=|<>|==|!=|[+\-*/(),=<>]|\s+`, "g");
 const REF_RE = /^@([LRlr]?\d+)\.([CSE]|[Rr])(?:\.([xy]))?$/;
 const STEP_RE = /^([+\-])\(([^,()]+),([^()]*)\)/;
 
@@ -1487,7 +1503,14 @@ const FUNCS = {
 
   /* угол точки касания от центра — для дуг с центром в этой окружности */
   TANANG: { lo: 6, hi: 6, fn: (a) => { const t = tangentSolve(a); return normDeg(t.theta + t.sd * t.phi); } },
+
+  /* IF(условие, тогда, иначе) разбирается парсером отдельно — ветви считаются лениво,
+     поэтому здесь заглушка: запись нужна, чтобы линтер знал имя и не считал IF переменной. */
+  IF:    { lo: 3, hi: 3, fn: () => { throw new GeomError("IF() считает парсер выражений, а не таблица функций"); } },
 };
+
+/* слова-операторы: если переменная с таким именем объявлена в [СЕТКА], она побеждает */
+const KEYWORDS = new Set(["IF", "AND", "OR"]);
 
 function normType(t) {
   const s = String(t).trim().toLowerCase();
@@ -1518,28 +1541,39 @@ function fixDecimalComma(s) {
     const ch = s[i];
     if (ch === "(") depth++;
     else if (ch === ")") depth--;
-    if (ch === "," && depth === 0 && i > 0 && i < s.length - 1 &&
-        /\d/.test(s[i - 1]) && /\d/.test(s[i + 1])) {
-      out.push(".");
-    } else out.push(ch);
+    if (ch === "," && depth === 0) {
+      let j = out.length - 1;
+      while (j >= 0 && /\s/.test(out[j])) j--;          // «1, 5» — тоже десятичная запятая
+      let k = i + 1;
+      while (k < s.length && /\s/.test(s[k])) k++;
+      if (j >= 0 && /\d/.test(out[j]) && k < s.length && /\d/.test(s[k])) {
+        out.push(".");
+        i = k - 1;
+        continue;
+      }
+    }
+    out.push(ch);
   }
   return out.join("");
 }
 
 function tokenize(src) {
-  const noSpace = src.replace(/\s+/g, "");
+  const text = String(src);
+  const brief = text.replace(/\s+/g, "");
   const toks = [];
   let m;
   TOK_RE.lastIndex = 0;
   let consumed = 0;
-  while ((m = TOK_RE.exec(noSpace)) !== null) {
+  while ((m = TOK_RE.exec(text)) !== null) {
     if (m.index !== consumed)
-      throw new GeomError("лишние символы в выражении: " + noSpace);
-    toks.push(m[0]);
+      throw new GeomError("лишние символы в выражении: " + brief);
+    /* пробелы оставляем в строке, но токенами не считаем:
+       без них «A AND B» слиплось бы в одно имя «ANDB» */
+    if (!/^\s+$/.test(m[0])) toks.push(m[0]);
     consumed = m.index + m[0].length;
   }
-  if (consumed !== noSpace.length)
-    throw new GeomError("лишние символы в выражении: " + noSpace);
+  if (consumed !== text.length)
+    throw new GeomError("лишние символы в выражении: " + brief);
   return toks;
 }
 
@@ -1608,7 +1642,7 @@ class Drawing {
   }
 
   scalar(s) {
-    const src = fixDecimalComma(String(s).replace(/\s+/g, ""));
+    const src = fixDecimalComma(String(s).trim());
     if (!src) throw new GeomError("пустая клетка координаты");
     const toks = tokenize(src);
     let pos = 0;
@@ -1641,7 +1675,7 @@ class Drawing {
       if (t === "-") return -fac();
       if (t === "+") return fac();
       if (t === "(") {
-        const v = cmp();
+        const v = logic();
         if (nxt() !== ")") throw new GeomError("несбалансированные скобки: " + src);
         return v;
       }
@@ -1652,10 +1686,21 @@ class Drawing {
           const [px, py] = this.point(m[1], m[2]);
           return m[3] === "x" ? px : py;
         }
-        throw new GeomError("точка без .x/.y внутри формулы: " + t);
+        {
+          const ref = m ? m[1] : t;
+          const which = m ? m[2] : "?";
+          const what = (which === "C" || which === "c") ? "центр" :
+                       (which === "S" || which === "s") ? "начало" : "конец";
+          throw new GeomError(`@${ref}.${which} — это ${what}, то есть точка, а не число: ` +
+            `пиши @${ref}.${which}.x или @${ref}.${which}.y, а целиком точку ставь в клетку пары`);
+        }
       }
       if (/^[A-Za-z_]\w*$/.test(t)) {
-        if (peek() === "(") return this.callFunc(t.toUpperCase(), src, nxt, expr);
+        if (peek() === "(") {
+          const up = t.toUpperCase();
+          if (up === "IF" && !this.gridSrc.has(up)) return parseIf();
+          return this.callFunc(up, src, nxt, logic);
+        }
         return this.var(t);
       }
       const num = Number(t);
@@ -1663,20 +1708,90 @@ class Drawing {
       return num;
     };
 
-    /* самый низкий приоритет: сравнение.
-       Возвращает 1 или 0 — так условие работает как выключатель. */
+    /* сравнения. «=» и «<>» работают как раньше (допуск 1e-9, чтобы 10 и 10.0000000001
+       считались равными); «>», «<», «>=», «<=», «==», «!=» добавлены в v7.
+       Результат — 1 или 0, поэтому сравнение годится как выключатель (флаг). */
+    const CMP_OPS = {
+      "=":  (a, b) => Math.abs(a - b) < 1e-9,
+      "<>": (a, b) => !(Math.abs(a - b) < 1e-9),
+      "==": (a, b) => Math.abs(a - b) < 1e-9,
+      "!=": (a, b) => !(Math.abs(a - b) < 1e-9),
+      ">":  (a, b) => a >  b + 1e-9,
+      "<":  (a, b) => a <  b - 1e-9,
+      ">=": (a, b) => a >= b - 1e-9,
+      "<=": (a, b) => a <= b + 1e-9,
+    };
     const cmp = () => {
       let v = expr();
-      while (peek() === "=" || peek() === "<>") {
-        const op = nxt();
-        const r = expr();
-        const eq = Math.abs(v - r) < 1e-9;
-        v = (op === "=" ? eq : !eq) ? 1 : 0;
+      for (;;) {
+        const op = peek();
+        if (!op || !CMP_OPS[op]) break;
+        nxt();
+        v = CMP_OPS[op](v, expr()) ? 1 : 0;
       }
       return v;
     };
 
-    const v = cmp();
+    /* AND / OR словами. Переменная с именем AND в [СЕТКА] имеет приоритет над словом. */
+    const isWord = (name) => !this.gridSrc.has(name);
+    const logic = () => {
+      let v = cmp();
+      for (;;) {
+        const t = peek();
+        if (!t) break;
+        const up = String(t).toUpperCase();
+        if (up === "AND" && isWord(up)) {
+          nxt();
+          const b = cmp();          /* разбираем ВТОРУЮ сторону всегда: если сократить вычисление,
+                                       её токены останутся непрочитанными и парсер решит, что нет запятой */
+          v = (v !== 0 && b !== 0) ? 1 : 0;
+        } else if (up === "OR" && isWord(up)) {
+          nxt();
+          const b = cmp();
+          v = (v !== 0 || b !== 0) ? 1 : 0;
+        } else break;
+      }
+      return v;
+    };
+
+    /* пропуск невыбранной ветви IF: по токенам до запятой или «)» своего уровня */
+    const skipBranch = () => {
+      let depth = 0;
+      for (;;) {
+        const t = peek();
+        if (t === null) throw new GeomError("оборванное выражение: " + src);
+        if (depth === 0 && (t === "," || t === ")")) return;
+        if (t === "(") depth++;
+        else if (t === ")") depth--;
+        pos++;
+      }
+    };
+
+    /* IF(условие, тогда, иначе). Считается только выбранная ветвь, поэтому
+       IF(D > 0, 1/D, 0) при D = 0 не падает с делением на ноль. */
+    const parseIf = () => {
+      if (nxt() !== "(") throw new GeomError("после IF ожидалась скобка");
+      const cond = logic();
+      const afterCond = nxt();
+      if (afterCond !== ",")
+        throw new GeomError("IF(условие, тогда, иначе): после условия нужна запятая, а встретилось «" +
+                            afterCond + "» в: " + src);
+      const take = cond !== 0;
+      let val;
+      if (take) val = logic(); else skipBranch();
+      const afterThen = nxt();
+      if (afterThen !== ",")
+        throw new GeomError("IF(условие, тогда, иначе): нужны две ветви через запятую, а встретилось «" +
+                            afterThen + "» в: " + src);
+      if (take) skipBranch(); else val = logic();
+      const afterElse = nxt();
+      if (afterElse !== ")")
+        throw new GeomError("IF(условие, тогда, иначе): не закрыта скобка, а встретилось «" +
+                            afterElse + "» в: " + src);
+      return val;
+    };
+
+    const v = logic();
     if (pos !== toks.length) throw new GeomError("лишние символы в выражении: " + src);
     return v;
   }
@@ -1714,9 +1829,9 @@ class Drawing {
     const row = this._src.get(ref);
     const key = ref + "|R";
     if (this._pts.has(key)) return this._pts.get(key);
-    if (this._vs.includes(ref))
-      throw new GeomError(`циклическая ссылка через радиус ${ref}.R`);
-    this._vs.push(ref);
+    if (this._vs.includes(key))
+      throw new GeomError(`циклическая ссылка через радиус ${ref}.R — радиус зависит сам от себя`);
+    this._vs.push(key);
     let r;
     try { r = this.scalar(row[4]); }
     finally { this._vs.pop(); }
@@ -1728,29 +1843,50 @@ class Drawing {
     const ref = normId(ref0);
     const key = ref + "|" + which;
     if (this._pts.has(key)) return this._pts.get(key);
-    if (this._vs.includes(ref))
-      throw new GeomError(`циклическая ссылка через ${ref}.${which}`);
     if (!this._src.has(ref))
       throw new GeomError(`ссылка на несуществующий объект @${ref}`);
-    this._vs.push(ref);
-    try {
-      const row = this._src.get(ref);
-      if (row[0] === "line") {
+    const row = this._src.get(ref);
+    const isArc = row[0] !== "line";
+
+    /* Что вообще есть у объекта. Ошибку даём сразу, не считая ничего лишнего. */
+    const bad = () => {
+      throw new GeomError(isArc
+        ? `@${ref}: нет точки .${which} — у дуги есть .C (центр), .S и .E (концы), @${ref}.R (радиус)`
+        : `@${ref}: нет точки .${which} — у линии есть только .S (начало) и .E (конец), точки .C у неё нет`);
+    };
+
+    /* Цикл ловим ПО КЛЕТКЕ, а не по объекту. Центр, радиус и каждый угол — независимые
+       клетки строки, поэтому @R3.R в клетке угла той же дуги циклом не является:
+       радиус от угла не зависит. Раньше любое обращение к своей же дуге считалось
+       циклом, потому что point() попутно считал оба угла, стоя под общей защитой. */
+    if (this._vs.includes(key))
+      throw new GeomError(`циклическая ссылка через ${ref}.${which} — эта клетка зависит сама от себя`);
+
+    if (!isArc) {
+      if (which !== "S" && which !== "E") bad();
+      this._vs.push(key);
+      try {
         const [, , x1, y1, x2, y2] = row;
-        this._pts.set(ref + "|S", this.pair(x1, y1));
-        this._pts.set(ref + "|E", this.pair(x2, y2));
-      } else {
-        const [, , cx, cy, r, a1, a2] = row;
-        const c = this.pair(cx, cy);
-        const rad = this.scalar(r);
-        if (rad <= 0) throw new GeomError(`@${ref}: радиус должен быть больше нуля`);
-        this._pts.set(ref + "|C", c);
-        this._pts.set(ref + "|S", onArc(c, rad, this.scalar(a1)));
-        this._pts.set(ref + "|E", onArc(c, rad, this.scalar(a2)));
-      }
-    } finally { this._vs.pop(); }
-    if (!this._pts.has(key))
-      throw new GeomError(`@${ref}: нет точки .${which} (у линий только .S и .E)`);
+        this._pts.set(key, this.pair(which === "S" ? x1 : x2, which === "S" ? y1 : y2));
+      } finally { this._vs.pop(); }
+      return this._pts.get(key);
+    }
+
+    if (which === "C") {
+      this._vs.push(key);
+      try { this._pts.set(key, this.pair(row[2], row[3])); }
+      finally { this._vs.pop(); }
+      return this._pts.get(key);
+    }
+    if (which !== "S" && which !== "E") bad();
+
+    /* Концы дуги: сначала центр и радиус (они от угла не зависят), потом угол. */
+    const c = this.point(ref, "C");
+    const rad = this.circleRadius(ref);
+    if (!(rad > 0)) throw new GeomError(`@${ref}: радиус должен быть больше нуля`);
+    this._vs.push(key);
+    try { this._pts.set(key, onArc(c, rad, this.scalar(which === "S" ? row[5] : row[6]))); }
+    finally { this._vs.pop(); }
     return this._pts.get(key);
   }
 
@@ -1812,7 +1948,8 @@ class Drawing {
   /* ---------------------------------------------------------- сборка */
   _build() {
     /* Сначала индексируем строки: переменные сетки могут ссылаться
-       на точки линий и окружностей (@L1.S.x, @R1.R и т.п.). */
+       на точки линий и окружностей: у линии .S и .E, у дуги .C (центр), .S, .E и .R (радиус),
+       плюс .x/.y для формул — @L1.S.x, @R5.C.y, @R5.R. */
     for (const row of this.linesSrc) {
       if (row.length < 6) throw new GeomError("в строке линии меньше 6 полей");
       const pid = normId(row[0]);
@@ -1885,10 +2022,6 @@ class Drawing {
        MIRROR_X = 0        вертикальная ось x=0: копия уходит вправо (лево <-> право)
        MIRROR_CUT_Y = 0    перед отражением срезать всё ниже оси
        MIRROR_CUT_X = 0    перед отражением срезать всё правее оси
-       MIRROR_ONLY = 1     оставить только отражение: исходник убирается,
-                           номера линий не меняются. Ось берётся серединой
-                           заготовки, тогда чертёж остаётся на своём месте, но
-                           развернут зеркально. Работает с одной осью.
 
      Отражение ДОБАВЛЯЕТ копии, исходник остаётся на месте. Если заданы обе оси,
      сначала строится копия по X, затем обе копии отражаются по Y — 4 квадранта.
@@ -2244,12 +2377,16 @@ function dropTailComment(fields) {
 function parseSrc(src) {
   const grid = {}, lines = [], circles = [], checks = [];
   const seen = new Map();
-  let cur = null;
+  let cur = null, inMeta = false;
   const rows = String(src).split(/\r?\n/);
 
   for (let i = 0; i < rows.length; i++) {
     const line = rows[i].replace(/\s+$/, "");
     const trimmed = line.trim();
+    // %%PACKMODEL … %%END — описание интерфейса модели: JSON, а не геометрия. Пропускаем
+    // целиком, потому что выгруженный из «Лекала» файл несёт его вместе с текстом модели.
+    if (inMeta) { if (/^%%END/i.test(trimmed)) inMeta = false; continue; }
+    if (trimmed.startsWith("%%")) { inMeta = !/^%%END/i.test(trimmed); continue; }
     if (!trimmed || trimmed.startsWith("#") || trimmed.startsWith("//")) continue;
 
     if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
@@ -2328,6 +2465,46 @@ function lint(src, params = {}) {
   probe._vs = [];
   probe._pts = new Map();
   probe._src = new Map();
+  /* заполняем так же, как Drawing._build: без этого оси, которые считают координату
+     через ссылку (@R1.C.x), не смогут посчитаться и получат ложную ошибку */
+  for (const row of lines) {
+    try { probe._src.set(normId(row[0]), ["line", normType(row[1]), row[2], row[3], row[4], row[5], row[6], row[7]]); } catch (e) {}
+  }
+  for (const row of circles) {
+    try { probe._src.set(normId(row[0]), ["arc", normType(row[1]), row[2], row[3], row[4], row[5], row[6], row[7], row[8]]); } catch (e) {}
+  }
+
+  /* 1б. ссылки @объект.клетка[.x|.y]. Их надо проверить и убрать из текста, иначе
+     куски ссылок (R0, C, X, Y, R) выглядят как необъявленные переменные */
+  const refBad = new Map();
+  const refBadWhere = new Set();     /* оси с плохими ссылками */
+  const badRowIds = new Set();       /* строки с плохими ссылками */
+  const addRefBad = (key, where) => {
+    if (!refBad.has(key)) refBad.set(key, []);
+    const a = refBad.get(key);
+    if (!a.includes(where)) a.push(where);
+    if (/^[^\s]+$/.test(where)) refBadWhere.add(where);
+    else if (/^линия |^окружность /.test(where)) badRowIds.add(where.split(" ").pop());
+  };
+  const REF_LINT = /@([LRlr]?\d+)\.([CSEcsRr])(\.[xyXY])?/g;
+  function scanRefs(where, text) {
+    const s = fixDecimalComma(String(text === undefined || text === null ? "" : text));
+    let out = "", last = 0, m;
+    REF_LINT.lastIndex = 0;
+    while ((m = REF_LINT.exec(s))) {
+      out += s.slice(last, m.index) + " ";
+      last = m.index + m[0].length;
+      const idR = m[1], cell = m[2].toUpperCase();
+      let id;
+      try { id = normId(idR); }
+      catch (e) { addRefBad(`ссылка «@${idR}» не разобрана: ${e.message}`, where); continue; }
+      const row = probe._src.get(id);
+      if (!row) addRefBad(`ссылка @${id}: такого объекта нет в модели`, where);
+      else if (row[0] === "line" && cell === "C") addRefBad(`ссылка @${id}.C: у линии есть только .S и .E, центра у неё нет`, where);
+      else if (row[0] === "line" && cell === "R") addRefBad(`ссылка @${id}.R: радиус есть только у окружностей`, where);
+    }
+    return out + s.slice(last);
+  }
 
   const val = (name) => { probe._vc.clear(); probe._vs.length = 0; return probe.var(name); };
 
@@ -2346,10 +2523,11 @@ function lint(src, params = {}) {
   const undeclared = new Map(), badfunc = new Map();
   for (const [ku, [k, v]] of up) {
     if (selfref.has(ku) || v.trim() === EXTERNAL_MARK) continue;
-    const expr = fixDecimalComma(v);
+    const expr = scanRefs(k, v);
     for (const name of expr.match(/[A-Za-z_]\w*/g) || []) {
       const nu = name.toUpperCase();
       if (FUNCS[nu]) continue;
+      if (KEYWORDS.has(nu) && !up.has(nu)) continue;
       if (!up.has(nu)) {
         if (!undeclared.has(nu)) undeclared.set(nu, []);
         undeclared.get(nu).push(k);
@@ -2363,6 +2541,11 @@ function lint(src, params = {}) {
       }
     }
   }
+  for (const [key, users] of refBad) {
+    problems.push(key + " — в: " + users.slice(0, 4).join(", ") +
+      (users.length > 4 ? " и ещё " + (users.length - 4) : ""));
+  }
+
   for (const [name, users] of undeclared) {
     if (badfunc.has(name)) continue;
     problems.push(`переменная ${name} не объявлена в [СЕТКА], но нужна для: ${users.join(", ")}. Если это габарит из формы — объяви как «${name} = ?»`);
@@ -2373,7 +2556,15 @@ function lint(src, params = {}) {
     problems.push(`неизвестная функция ${name}() в строках ${users.join(", ")}${hint}. Доступно: ${Object.keys(FUNCS).sort().join(", ")}`);
   }
 
-  const badVars = new Set([...selfref, ...undeclared.keys(), ...badfunc.keys()]);
+  /* ссылки внутри строк линий и окружностей — тоже проверяем */
+  for (const row of lines) for (let i = 2; i < row.length; i++) scanRefs(`линия ${row[0]}`, row[i]);
+  for (const row of circles) for (let i = 2; i < row.length; i++) scanRefs(`окружность ${row[0]}`, row[i]);
+  for (const [key, users] of refBad) {
+    problems.push(key + " — в: " + users.slice(0, 4).join(", ") +
+      (users.length > 4 ? " и ещё " + (users.length - 4) : ""));
+  }
+
+  const badVars = new Set([...selfref, ...undeclared.keys(), ...badfunc.keys(), ...refBadWhere]);
   for (const users of undeclared.values()) for (const u of users) badVars.add(u.toUpperCase());
 
   /* 3. прочие ошибки сетки */
@@ -2397,6 +2588,7 @@ function lint(src, params = {}) {
     if (e instanceof GeomError) {
       if (!badVars.size) problems.push("сборка: " + e.message);
       for (const row of lines) {
+        if (badRowIds.has(row[0]) || refBadWhere.size) continue;   // причина уже названа выше
         try { new Drawing(grid, [row], [], params, checks); }
         catch (le) {
           if (le instanceof GeomError) {
@@ -2480,7 +2672,7 @@ function lint(src, params = {}) {
       for (const m of String(msg).match(/\{([A-Za-z_]\w*)\}/g) || [])
         used.add(m.slice(1, -1).toUpperCase());
     }
-    const MIRROR_VARS = new Set(["MIRROR_X", "MIRROR_Y", "MIRROR_ONLY"]);
+    const MIRROR_VARS = new Set(["MIRROR_X", "MIRROR_Y"]);
     const unused = [...up].filter(([ku, [, v]]) => !used.has(ku) && v.trim() !== EXTERNAL_MARK && !MIRROR_VARS.has(ku)).map(([, [k]]) => k);
     if (unused.length) warnings.push(`объявлены, но нигде не используются: ${unused.sort().join(", ")}`);
   }
@@ -2494,9 +2686,6 @@ function lint(src, params = {}) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = { Drawing, GeomError, parseSrc, parseText, lint, FUNCS };
 }
-
-/* Модель пакета. Правится здесь — приложение пересобирать не нужно. */
-
 const MODEL_PACKET = `
 # Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
 # Author: Yauheni Padloukin @evgenpdl | Co-author: Claude Haiku 5.5# ============================================================
@@ -4551,7 +4740,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "V51 · 11122026";   // подставляется сборщиком
+const BUILD = "V52 · 13122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -4831,7 +5020,7 @@ function syncKryshaFields() {
 }
 
 /* Допустимые значения крышка-дно: недопустимое ставится в ближайшее допустимое,
-   построение не блокируется. Правила — те же, что в testmodel. */
+   построение не блокируется. Правила — те же, что в «Лекале». */
 function applyKryshaLimits() {
   const num = (id) => {
     const raw = String($(id).value).replace(",", ".").trim();
@@ -5476,16 +5665,27 @@ const MIRROR_LINE = /^\s*(MIRROR_(?:X|Y|CUT_X|CUT_Y))\s*=/i;
 /* Пенал / обечайка: модель содержит два блока (#@ПЕНАЛ ... #@/ПЕНАЛ и
    #@ОБЕЧАЙКА ... #@/ОБЕЧАЙКА) и общую [СЕТКА]. Оставляем только нужный блок,
    иначе обе части объявляют одни и те же оси. */
+/* Маркер блока. Канон: #@ИМЯ открывает, #@/ИМЯ закрывает.
+   На письме путают порядок и пишут #/@ИМЯ или #/ИМЯ — принимаем все три записи,
+   иначе блок не закрывается никогда и тянет за собой всё до конца файла. */
+function blockMark(row) {
+  const t = String(row).trim();
+  let m = t.match(/^#@\/(.+)$/);
+  if (m) return { close: true, name: m[1].trim() };
+  m = t.match(/^#\/(?!\/)(?:@)?(.+)$/);
+  if (m) return { close: true, name: m[1].trim() };
+  m = t.match(/^#@([^\/].*)$/);
+  if (m) return { close: false, name: m[1].trim() };
+  return null;
+}
 function applyPenalBlock(src, kind) {
   const want = kind === "obech" ? "ОБЕЧАЙКА" : "ПЕНАЛ";
   const out = [];
   let skip = false;
   for (const row of String(src).split("\n")) {
-    const t = row.trim();
-    const m = t.match(/^#@(\/?)(.+)$/);
+    const m = blockMark(row);
     if (m) {
-      if (m[1]) skip = false;
-      else skip = m[2].trim() !== want;
+      skip = m.close ? false : m.name.toUpperCase() !== want;
       continue;
     }
     if (!skip) out.push(row);
@@ -6877,7 +7077,7 @@ function buildParamsCode() {
   let name = state.typeId;
   try { name = currentType().name; } catch (_) { /* имя не критично */ }
   const lines = [
-    "# Расчёт упаковки " + BUILD.split(" · ")[0] + " · " + name,
+    "# Готовальня " + BUILD.split(" · ")[0] + " · " + name,
     "# Вставьте этот блок в поле «Экспорт параметров» — значения подставятся",
   ];
   for (const [k, v] of paramsPairs()) lines.push(k + " = " + v);
