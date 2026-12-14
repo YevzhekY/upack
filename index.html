@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Готовальня V52 — SYNTX</title>
+<title>Готовальня V53 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
@@ -790,7 +790,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Готовальня <span class="ver">V52</span></h1>
+      <h1>Готовальня <span class="ver">V53</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1379,6 +1379,58 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
 
     </div>
 
+
+    <!-- ================= ШКАТУЛКА ================= -->
+    <div id="skatulkaFields" hidden>
+
+      <div class="field">
+        <label class="lbl">Материал</label>
+        <div class="segmented row" id="skMatSwitch" role="radiogroup"></div>
+        <p class="hint" id="skMatHint"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="skA">Длина <span class="unit">A, мм</span></label>
+          <input id="skA" type="number" inputmode="decimal" min="40" step="0.5" value="60.5">
+        </div>
+        <div class="field">
+          <label class="lbl" for="skB">Ширина <span class="unit">B, мм</span></label>
+          <input id="skB" type="number" inputmode="decimal" min="40" step="0.5" value="71">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="skH">Высота <span class="unit">H, мм</span></label>
+          <input id="skH" type="number" inputmode="decimal" min="10" step="0.5" value="49.5">
+        </div>
+        <div class="field">
+          <label class="lbl" for="skOTSP">Отступ клапана крышки <span class="unit">OTSP, мм</span></label>
+          <input id="skOTSP" type="number" inputmode="decimal" min="1" step="3" value="15">
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="lbl">Замков дна</label>
+        <div class="segmented row" id="skTrioSwitch" role="radiogroup"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="skRT">Скругление клапана крышки <span class="unit">RT, мм</span></label>
+          <input id="skRT" type="number" inputmode="decimal" min="1.5" step="1.5" value="20">
+        </div>
+        <div class="field">
+          <label class="lbl" for="skRB">Скругление замка крышки <span class="unit">RB, мм</span></label>
+          <input id="skRB" type="number" inputmode="decimal" min="1.5" step="1.5" value="10">
+        </div>
+      </div>
+
+      <p class="hint">A и B — внутренние размеры дна; толщину материала модель добавляет сама (t = 0,5 картон / 1,5 гофра).</p>
+
+    </div>
+
   </section>
 
     <div class="card" id="exportCard">
@@ -1634,7 +1686,7 @@ function tokenize(src) {
 }
 
 class Drawing {
-  constructor(grid, lines, circles = [], params = {}, checks = []) {
+  constructor(grid, lines, circles = [], params = {}, checks = [], dims = []) {
     this.gridSrc = new Map();
     this.origNames = new Map();
     for (const [k0, v0] of Object.entries(grid)) {
@@ -1645,6 +1697,7 @@ class Drawing {
     this.linesSrc = lines.map((r) => r.slice());
     this.circlesSrc = circles.map((r) => r.slice());
     this.checksSrc = checks.map((r) => r.slice());
+    this.dimsSrc = (dims || []).map((r) => r.slice());
     this.params = new Map();
     for (const [k, v] of Object.entries(params || {}))
       this.params.set(String(k).trim().toUpperCase(), Number(v));
@@ -1658,7 +1711,162 @@ class Drawing {
     this.segments = [];
     this.hidden = [];      // номера, скрытые условием
     this.notes = [];
+    this.dims = [];          // [РАЗМЕРЫ]: в segments не попадают
     this._build();
+  }
+
+  /* ------------------------------------------------------- размеры (секция [РАЗМЕРЫ])
+     Строка: S1 | размер | X1 | Y1 | X2 | Y2 [| условие].
+     Это НЕ геометрия: строки не становятся отрезками, поэтому их нет ни в длине реза и
+     биговки, ни в габарите, ни в DXF/SVG/PDF/EPS. Они только задают, что и где мерить. */
+  _buildDims() {
+    this.dims = [];
+    const seen = new Set();
+    for (const row of this.dimsSrc) {
+      if (!row || row.length < 6) continue;
+      const id = String(row[0]).trim();
+      const pid = id.toUpperCase();          // S1, S2… — не L-номер, normId тут не подходит
+      if (seen.has(pid)) { this.notes.push(`размер ${id} объявлен дважды, взят первый`); continue; }
+      let on = true;
+      try { on = row.length > 6 && row[6] ? this._cond(row[6], pid) : true; }
+      catch (e) { on = false; }
+      if (!on) { this.hidden.push(pid); continue; }
+      let a, b;
+      try { a = this.pair(row[2], row[3]); b = this.pair(row[4], row[5]); }
+      catch (e) { this.notes.push(`размер ${id}: ${e.message}`); continue; }
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const len = Math.hypot(dx, dy);
+      if (!(len > 1e-9)) { this.notes.push(`размер ${id} вырожден (нулевая длина), пропущен`); continue; }
+      seen.add(pid);
+      const dir = Math.abs(dy) < 1e-6 ? "h" : Math.abs(dx) < 1e-6 ? "v" : "o";
+      const value = dir === "h" ? Math.abs(dx) : dir === "v" ? Math.abs(dy) : len;
+      this.dims.push({ id, pid, a, b, dx, dy, len, dir, value });
+    }
+  }
+
+  /* Раскладка размеров: линии уходят за контур, подписи разводятся по уровням,
+     чтобы числа не перекрывали друг друга. Примитивы в координатах модели:
+       { k: "line", a: [x, y], b: [x, y] }
+       { k: "text", p: [x, y], text: "120", rot: 0 | 90 | угол }
+     extent — прямоугольник, который заняли размеры (по нему расширяют окно). */
+  dimsLayout(opts = {}) {
+    const gap   = opts.gap   !== undefined ? opts.gap   : 7;
+    const step  = opts.step  !== undefined ? opts.step  : 9;
+    const textH = opts.textH !== undefined ? opts.textH : 4;
+    const ext   = 1.5;
+    const tick  = 1.4;
+    const [x0, y0, x1, y1] = this.bbox;
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+    const fmtV = (v) => {
+      const r = Math.round(v * 10) / 10;
+      return Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1);
+    };
+    const tw = (txt) => txt.length * textH * 0.62 + 2;
+
+    const items = [];
+    for (const dm of this.dims) {
+      let side;
+      if (dm.dir === "h") side = (dm.a[1] + dm.b[1]) / 2 >= cy ? "top" : "bottom";
+      else if (dm.dir === "v") side = (dm.a[0] + dm.b[0]) / 2 >= cx ? "right" : "left";
+      else {
+        const nx = -dm.dy / dm.len, ny = dm.dx / dm.len;
+        const mx = (dm.a[0] + dm.b[0]) / 2, my = (dm.a[1] + dm.b[1]) / 2;
+        const s = ((mx - cx) * nx + (my - cy) * ny) >= 0 ? 1 : -1;
+        dm.onx = nx * s; dm.ony = ny * s;
+        side = "oblique";
+      }
+      items.push({ dm, side, txt: fmtV(dm.value) });
+    }
+
+    const makeHoriz = (dm, side, off, txt, w) => {
+      const s = side === "top" ? 1 : -1;
+      const yd = (side === "top" ? y1 : y0) + s * off;
+      const xa = dm.a[0], xb = dm.b[0];
+      const lo = Math.min(xa, xb), hi = Math.max(xa, xb), mid = (lo + hi) / 2;
+      const prims = [
+        { k: "line", a: [lo - ext, yd], b: [hi + ext, yd] },
+        { k: "line", a: [xa, dm.a[1]], b: [xa, yd + s * ext] },
+        { k: "line", a: [xb, dm.b[1]], b: [xb, yd + s * ext] },
+        { k: "line", a: [lo - tick, yd - tick], b: [lo + tick, yd + tick] },
+        { k: "line", a: [hi - tick, yd - tick], b: [hi + tick, yd + tick] },
+        { k: "text", p: [mid, yd + s * textH * 0.75], text: txt, rot: 0 },
+      ];
+      const box = [Math.min(mid - w / 2, lo - ext), yd - textH / 2,
+                   Math.max(mid + w / 2, hi + ext), yd + textH / 2];
+      return { prims, box };
+    };
+    const makeVert = (dm, side, off, txt, w) => {
+      const s = side === "right" ? 1 : -1;
+      const xd = (side === "right" ? x1 : x0) + s * off;
+      const ya = dm.a[1], yb = dm.b[1];
+      const lo = Math.min(ya, yb), hi = Math.max(ya, yb), mid = (lo + hi) / 2;
+      const prims = [
+        { k: "line", a: [xd, lo - ext], b: [xd, hi + ext] },
+        { k: "line", a: [dm.a[0], ya], b: [xd + s * ext, ya] },
+        { k: "line", a: [dm.b[0], yb], b: [xd + s * ext, yb] },
+        { k: "line", a: [xd - tick, lo - tick], b: [xd + tick, lo + tick] },
+        { k: "line", a: [xd - tick, hi - tick], b: [xd + tick, hi + tick] },
+        { k: "text", p: [xd + s * textH * 0.75, mid], text: txt, rot: 90 },
+      ];
+      const box = [xd - textH / 2, Math.min(mid - w / 2, lo - ext),
+                   xd + textH / 2, Math.max(mid + w / 2, hi + ext)];
+      return { prims, box };
+    };
+    const makeObl = (dm, off, txt, w) => {
+      const nx = dm.onx, ny = dm.ony;
+      const pa = [dm.a[0] + nx * off, dm.a[1] + ny * off];
+      const pb = [dm.b[0] + nx * off, dm.b[1] + ny * off];
+      const ux = dm.dx / dm.len, uy = dm.dy / dm.len;
+      const pm = [(pa[0] + pb[0]) / 2 + nx * textH * 0.75, (pa[1] + pb[1]) / 2 + ny * textH * 0.75];
+      const prims = [
+        { k: "line", a: [pa[0] - ux * ext, pa[1] - uy * ext], b: [pb[0] + ux * ext, pb[1] + uy * ext] },
+        { k: "line", a: dm.a, b: [pa[0] + nx * ext, pa[1] + ny * ext] },
+        { k: "line", a: dm.b, b: [pb[0] + nx * ext, pb[1] + ny * ext] },
+        { k: "line", a: [pa[0] - tick, pa[1] - tick], b: [pa[0] + tick, pa[1] + tick] },
+        { k: "line", a: [pb[0] - tick, pb[1] - tick], b: [pb[0] + tick, pb[1] + tick] },
+        { k: "text", p: pm, text: txt, rot: Math.atan2(dm.dy, dm.dx) * 180 / Math.PI },
+      ];
+      const box = [Math.min(pa[0], pb[0], pm[0] - w / 2), Math.min(pa[1], pb[1], pm[1] - w / 2),
+                   Math.max(pa[0], pb[0], pm[0] + w / 2), Math.max(pa[1], pb[1], pm[1] + w / 2)];
+      return { prims, box };
+    };
+
+    const out = [];
+    const used = { top: [], bottom: [], left: [], right: [], oblique: [] };
+    const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    const build = (it, off) => it.side === "top" || it.side === "bottom" ? makeHoriz(it.dm, it.side, off, it.txt, tw(it.txt))
+                            : it.side === "right" || it.side === "left" ? makeVert(it.dm, it.side, off, it.txt, tw(it.txt))
+                            : makeObl(it.dm, off, it.txt, tw(it.txt));
+
+    for (const it of items) {
+      let pick = null;
+      for (let lv = 0; lv < 24 && !pick; lv++) {
+        const c = build(it, gap + lv * step);
+        if (!used[it.side].some((b) => hit(b, c.box))) pick = c;
+      }
+      if (!pick) pick = build(it, gap + 23 * step);
+      used[it.side].push(pick.box);
+      for (const pr of pick.prims) out.push(pr);
+    }
+
+    let ex0 = x0, ey0 = y0, ex1 = x1, ey1 = y1;
+    for (const pr of out) {
+      let pts;
+      if (pr.k === "line") pts = [pr.a, pr.b];
+      else {
+        const w = tw(pr.text);
+        const vert = Math.abs(((pr.rot % 180) + 180) % 180 - 90) < 45;
+        pts = vert ? [[pr.p[0], pr.p[1] - w / 2], [pr.p[0], pr.p[1] + w / 2]]
+                   : [[pr.p[0] - w / 2, pr.p[1]], [pr.p[0] + w / 2, pr.p[1]]];
+      }
+      for (const p of pts) {
+        if (p[0] < ex0) ex0 = p[0];
+        if (p[0] > ex1) ex1 = p[0];
+        if (p[1] < ey0) ey0 = p[1];
+        if (p[1] > ey1) ey1 = p[1];
+      }
+    }
+    return { prims: out, extent: [ex0, ey0, ex1, ey1], count: items.length };
   }
 
   externalNames() {
@@ -2068,6 +2276,7 @@ class Drawing {
 
     this._applyMirrors();
     this._bbox();
+    this._buildDims();
     if (!this.segments.length) this.notes.push("модель пустая — ни одного отрезка");
   }
 
@@ -2418,6 +2627,7 @@ const SEC_ALIAS = {
   "линии": "lines", lines: "lines",
   "окружности": "circles", circles: "circles", "арки": "circles",
   "проверки": "checks", checks: "checks", "условия": "checks",
+  "размеры": "dims", "размер": "dims", dims: "dims", dimensions: "dims", size: "dims",
 };
 
 function splitFields(s) {
@@ -2431,7 +2641,7 @@ function dropTailComment(fields) {
 }
 
 function parseSrc(src) {
-  const grid = {}, lines = [], circles = [], checks = [];
+  const grid = {}, lines = [], circles = [], checks = [], dims = [];
   const seen = new Map();
   let cur = null, inMeta = false;
   const rows = String(src).split(/\r?\n/);
@@ -2477,7 +2687,7 @@ function parseSrc(src) {
         let [fields, keep] = splitFields(line);
         fields = dropTailComment(fields);
         if (!keep) fields = fields.filter((f) => f !== "");
-        const need = cur === "lines" ? 6 : 7;
+        const need = cur === "lines" || cur === "dims" ? 6 : 7;
         const max = need + 2;               // 7-е поле — условие, 8-е — «не зеркалить»
         if (fields.length < need || fields.length > max)
           throw new GeomError(
@@ -2485,7 +2695,9 @@ function parseSrc(src) {
               ? `нужно ${need} полей, получено ${fields.length}`
               : `полей больше, чем нужно: ${fields.length} (${need} или ${max} с условием)`
           );
-        (cur === "lines" ? lines : circles).push(fields);
+        if (cur === "lines") lines.push(fields);
+        else if (cur === "dims") dims.push(fields);
+        else circles.push(fields);
       }
     } catch (e) {
       if (e instanceof GeomError)
@@ -2493,12 +2705,12 @@ function parseSrc(src) {
       throw e;
     }
   }
-  return { grid, lines, circles, checks };
+  return { grid, lines, circles, checks, dims };
 }
 
 function parseText(src, params) {
-  const { grid, lines, circles, checks } = parseSrc(src);
-  return new Drawing(grid, lines, circles, params, checks);
+  const { grid, lines, circles, checks, dims } = parseSrc(src);
+  return new Drawing(grid, lines, circles, params, checks, dims);
 }
 
 /* ------------------------------------------------------------ линтер */
@@ -4906,6 +5118,951 @@ L40 | рез | X6 | Y8 | X2 | Y8
 
 [ПРОВЕРКИ]`;
 
+/* ============================================================
+   ШКАТУЛКА — коробка-шкатулка с замком дна и крышкой на клапане.
+   Импорт из «Лекала» как есть: блок %%PACKMODEL — описание интерфейса (движок его пропускает),
+   ниже — DSL ровно так, как его считает движок. Внешние: A, B, H, OTSP, TRIO, RT, RB, MAT.
+   ============================================================ */
+const MODEL_SKATULKA = `# ============================================================
+#  ЭКСПОРТ ИЗ «ЛЕКАЛА» — для внедрения в «Готовальню»
+#  Коробка: Шкатулка   (id: skatulka)
+#  Выгружено: 2026-12-14 11:57:41
+# ============================================================
+#
+#  Блок %%PACKMODEL … %%END — описание интерфейса: название,
+#  переключатели, подписи полей, пределы, авто-правила (JSON).
+#  Ниже — сама модель в DSL, ровно как её видит движок.
+#
+%%PACKMODEL 1
+{
+  "format": "packmodel/1",
+  "name": "Шкатулка",
+  "id": "skatulka",
+  "note": "",
+  "exported": "2026-12-14 11:57:41",
+  "blocks": [],
+  "readouts": [
+    "FKR",
+    "mat",
+    "CB",
+    "CC",
+    "CA",
+    "D6_NEAR",
+    "FK1_TAY",
+    "FK2_TBY"
+  ],
+  "buttons": [
+    {
+      "key": "MAT",
+      "label": "Материал",
+      "values": [
+        {
+          "v": 0,
+          "t": "Картон",
+          "apply": ""
+        },
+        {
+          "v": 1,
+          "t": "Гофра",
+          "apply": ""
+        }
+      ]
+    },
+    {
+      "key": "TRIO",
+      "label": "1 или 2 замка",
+      "values": [
+        {
+          "v": 0,
+          "t": "1",
+          "apply": ""
+        },
+        {
+          "v": 1,
+          "t": "2",
+          "apply": ""
+        }
+      ]
+    }
+  ],
+  "params": {
+    "A": {
+      "label": "длина + t",
+      "step": 0.5
+    },
+    "B": {
+      "label": "ширина + t",
+      "step": 0.5
+    },
+    "H": {
+      "label": "высота",
+      "step": 0.5
+    },
+    "OTSP": {
+      "label": "отступ внутреннего клапана крышки",
+      "step": 3
+    },
+    "TRIO": {
+      "label": "1 или 2 замка дна"
+    },
+    "RT": {
+      "label": "скругление внутреннего клапана крышки",
+      "step": 1.5
+    },
+    "RB": {
+      "label": "скругление замкового клапана крышки",
+      "step": 1.5
+    }
+  },
+  "limits": [
+    {
+      "key": "B",
+      "min": 40
+    },
+    {
+      "key": "A",
+      "min": 40
+    },
+    {
+      "key": "H",
+      "min": 10
+    }
+  ],
+  "auto": [],
+  "values": {
+    "A": 60.5,
+    "B": 71,
+    "H": 49.5,
+    "OTSP": 15,
+    "TRIO": 0,
+    "RT": 20,
+    "RB": 10,
+    "MAT": 1
+  }
+}
+%%END
+
+# ============================================================
+#  ШКАТУЛКА КАРТОН 
+#  Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
+# ============================================================
+
+# ============================================================
+
+[СЕТКА]
+A          = ?    # =200 ; длина
+B          = ?    # =100 ; ширина
+H          = ?    # =50  ; высота дна
+OTSP         = ?    # =20  ; высота дна
+MIRROR_X = 0
+TRIO      = ?    # =0   ; 3 ; 5
+RT         = ?    # =10  ; Скругление внутреннего клапана
+RB         = ?    # =10  ; Скругление клапана крышки
+MAT  = ?       # =0 ; картон  ; гофра
+NMAT = 1-MAT
+A3=ROUND(B/3)
+A5=ROUND(B/5)
+t= 0.5+MAT*1.0
+ZKKR = IF(X60 < X5 AND H-4>X60-X3, 1, 0)
+NZKKR=1-ZKKR
+X0=0
+X1 = (A+t)/2
+X2=X1+1*(NMAT)+3.75*MAT
+X3= X2+t*(NMAT)+(t/2)*MAT
+X4=X2+1+0.5*MAT
+X45=X4+H-t
+X5=X4+H+t
+X6=X5+H+5*MAT
+X7=X6+3+2*MAT
+X55=X5-2*(NMAT)
+X56=X5+2*(NMAT)+5*MAT
+
+X60=MIN(X2+FLOOR(B/2)-1,X6)
+X61=MIN(X2+A3*(1-TRIO)+A5*TRIO, X55-1.5)
+
+Y0=0
+Y1 = H
+Y2 = Y1+B+t
+Y3 = Y2+H+t
+Y4 = Y3+b+t+1+0.5*MAT
+Y44 = Y4+t*2-0.5*MAT
+Y5=Y4+H
+Y6=Y5+t
+
+Y10=t*(NMAT)
+Y13=Y3-t-0.5*(NMAT)
+Y11=Y1+t+0.5*(NMAT)
+Y12=Y2-t-0.5*(NMAT)
+
+Y21=Y1+A3
+Y22=Y2-A3
+Y23=Y1+A5
+Y24=Y23+A5
+Y26=Y2-A5
+Y27=Y26-A5
+
+Y160=Y4-OTSP
+X160=X1+CA
+X161=X1+H
+# --- скругление L46 × L47, R = RT (дуга R6) ---
+RBV=FLOOR(RB*1.5)
+CC=B+t
+CB=Y4-Y3-OTSP
+CA=FLOOR(SQRT(((CC*CC)-(CB*CB))))
+D6_DY = Y160-FK1_OCY
+D6_H2 = RT*RT-D6_DY*D6_DY
+D6_H  = SQRT(MAX(0,D6_H2))
+D6_DX = ABS(X160-FK1_OCX)
+D6_NEAR = IF(D6_H2>=0, D6_DX-D6_H, 0-1)
+
+MICLOP = MIN(X1+H, FLOOR(X1+CA+0.2*RT))
+FK1_AX0 = MICLOP
+FK1_AY0 = Y4-OTSP
+FK1_BX0 = MICLOP
+FK1_BY0 = Y4-OTSP
+FK1_DXA = MICLOP - FK1_AX0
+FK1_DYA = Y3+OTSP - FK1_AY0
+FK1_DXB = TANX(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1) - FK1_BX0
+FK1_DYB = TANY(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1) - FK1_BY0
+FK1_DEN = FK1_DXA*FK1_DYB - FK1_DYA*FK1_DXB
+FK1_T = ((FK1_BX0-FK1_AX0)*FK1_DYB - (FK1_BY0-FK1_AY0)*FK1_DXB)/FK1_DEN
+FK1_IX = FK1_AX0 + FK1_T*FK1_DXA
+FK1_IY = FK1_AY0 + FK1_T*FK1_DYA
+FK1_LA = DIST(FK1_IX,FK1_IY,MICLOP,Y3+OTSP)
+FK1_LB = DIST(FK1_IX,FK1_IY,TANX(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1),TANY(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1))
+FK1_TH = ATAN2(ABS(FK1_DEN),FK1_DXA*FK1_DXB+FK1_DYA*FK1_DYB)
+FK1_TL = RT*COS(FK1_TH/2)/SIN(FK1_TH/2)
+FK1_TAX = FK1_IX + FK1_TL*(MICLOP-FK1_IX)/FK1_LA
+FK1_TAY = FK1_IY + FK1_TL*(Y3+OTSP-FK1_IY)/FK1_LA
+FK1_TBX = FK1_IX + FK1_TL*(TANX(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1)-FK1_IX)/FK1_LB
+FK1_TBY = FK1_IY + FK1_TL*(TANY(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1)-FK1_IY)/FK1_LB
+FK1_UA = (MICLOP-FK1_IX)/FK1_LA
+FK1_VA = (Y3+OTSP-FK1_IY)/FK1_LA
+FK1_UB = (TANX(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1)-FK1_IX)/FK1_LB
+FK1_VB = (TANY(X3, Y4-0.5,1.5, MICLOP, Y4-OTSP  , -1)-FK1_IY)/FK1_LB
+FK1_BL = SQRT((FK1_UA+FK1_UB)*(FK1_UA+FK1_UB)+(FK1_VA+FK1_VB)*(FK1_VA+FK1_VB))
+FK1_OCX = FK1_IX + (RT/SIN(FK1_TH/2))*(FK1_UA+FK1_UB)/FK1_BL
+FK1_OCY = FK1_IY + (RT/SIN(FK1_TH/2))*(FK1_VA+FK1_VB)/FK1_BL
+FK1_A1 = ANGLE(FK1_OCX,FK1_OCY,FK1_TAX,FK1_TAY)
+FK1_A2 = ANGLE(FK1_OCX,FK1_OCY,FK1_TBX,FK1_TBY)
+# --- скругление L48 × L46, R = RT (дуга R7) ---
+FK2_AX0 = MICLOP
+FK2_AY0 = Y3+OTSP
+FK2_BX0 = MICLOP
+FK2_BY0 = Y3+OTSP
+FK2_DXA = TANX(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1) - FK2_AX0
+FK2_DYA = TANY(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1) - FK2_AY0
+FK2_DXB = FK1_TAX - FK2_BX0
+FK2_DYB = FK1_TAY - FK2_BY0
+FK2_DEN = FK2_DXA*FK2_DYB - FK2_DYA*FK2_DXB
+FK2_T = ((FK2_BX0-FK2_AX0)*FK2_DYB - (FK2_BY0-FK2_AY0)*FK2_DXB)/FK2_DEN
+FK2_IX = FK2_AX0 + FK2_T*FK2_DXA
+FK2_IY = FK2_AY0 + FK2_T*FK2_DYA
+FK2_LA = DIST(FK2_IX,FK2_IY,TANX(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1),TANY(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1))
+FK2_LB = DIST(FK2_IX,FK2_IY,FK1_TAX,FK1_TAY)
+FK2_TH = ATAN2(ABS(FK2_DEN),FK2_DXA*FK2_DXB+FK2_DYA*FK2_DYB)
+FK2_TL = RT*COS(FK2_TH/2)/SIN(FK2_TH/2)
+FK2_TAX = FK2_IX + FK2_TL*(TANX(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1)-FK2_IX)/FK2_LA
+FK2_TAY = FK2_IY + FK2_TL*(TANY(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1)-FK2_IY)/FK2_LA
+FK2_TBX = FK2_IX + FK2_TL*(FK1_TAX-FK2_IX)/FK2_LB
+FK2_TBY = FK2_IY + FK2_TL*(FK1_TAY-FK2_IY)/FK2_LB
+FK2_UA = (TANX(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1)-FK2_IX)/FK2_LA
+FK2_VA = (TANY(X1+1.5, Y13+1.5,1.5, MICLOP, Y3+OTSP  , 1)-FK2_IY)/FK2_LA
+FK2_UB = (FK1_TAX-FK2_IX)/FK2_LB
+FK2_VB = (FK1_TAY-FK2_IY)/FK2_LB
+FK2_BL = SQRT((FK2_UA+FK2_UB)*(FK2_UA+FK2_UB)+(FK2_VA+FK2_VB)*(FK2_VA+FK2_VB))
+FK2_OCX = FK2_IX + (RT/SIN(FK2_TH/2))*(FK2_UA+FK2_UB)/FK2_BL
+FK2_OCY = FK2_IY + (RT/SIN(FK2_TH/2))*(FK2_VA+FK2_VB)/FK2_BL
+FK2_A1 = ANGLE(FK2_OCX,FK2_OCY,FK2_TAX,FK2_TAY)
+FK2_A2 = ANGLE(FK2_OCX,FK2_OCY,FK2_TBX,FK2_TBY)
+# --- скругление L49 × R5, R = RB (внутреннее касание, дуга R8) ---
+FK3_AX = X3
+FK3_AY = Y44
+FK3_BX = X3+Y5-Y4-1
+FK3_BY = Y44
+FK3_CX = X3-1
+FK3_CY = Y4
+FK3_RR = Y5-Y4
+FK3_L = DIST(FK3_AX,FK3_AY,FK3_BX,FK3_BY)
+FK3_UX = (FK3_BX-FK3_AX)/FK3_L
+FK3_UY = (FK3_BY-FK3_AY)/FK3_L
+FK3_NX = 0-FK3_UY
+FK3_NY = FK3_UX
+FK3_P0X = FK3_AX + (RB)*FK3_NX
+FK3_P0Y = FK3_AY + (RB)*FK3_NY
+FK3_Q = ABS(FK3_RR - (RB))
+FK3_WX = FK3_CX-FK3_P0X
+FK3_WY = FK3_CY-FK3_P0Y
+FK3_B = FK3_UX*FK3_WX+FK3_UY*FK3_WY
+FK3_C = FK3_WX*FK3_WX+FK3_WY*FK3_WY-FK3_Q*FK3_Q
+FK3_T = FK3_B + SQRT(MAX(0,FK3_B*FK3_B-FK3_C))
+FK3_OX = FK3_P0X+FK3_T*FK3_UX
+FK3_OY = FK3_P0Y+FK3_T*FK3_UY
+FK3_TX = FK3_AX+FK3_T*FK3_UX
+FK3_TY = FK3_AY+FK3_T*FK3_UY
+FK3_TAX = FK3_CX+FK3_RR*(FK3_OX-FK3_CX)*(FK3_RR-(RB))/ABS(FK3_RR-(RB))/FK3_Q
+FK3_TAY = FK3_CY+FK3_RR*(FK3_OY-FK3_CY)*(FK3_RR-(RB))/ABS(FK3_RR-(RB))/FK3_Q
+FK3_A1 = ANGLE(FK3_OX,FK3_OY,FK3_TX,FK3_TY)
+FK3_A2 = ANGLE(FK3_OX,FK3_OY,FK3_TAX,FK3_TAY)
+FK3_A3 = ANGLE(FK3_CX,FK3_CY,FK3_TAX,FK3_TAY)
+
+# --- скругление L491 × L492, R = RB (дуга R52) ---
+FK4_AX0 = FK3_TX
+FK4_AY0 = FK3_TY
+FK4_BX0 = X60
+FK4_BY0 = Y44
+FK4_DXA = X3 - FK4_AX0
+FK4_DYA = Y44 - FK4_AY0
+FK4_DXB = X60 - FK4_BX0
+FK4_DYB = 284 - FK4_BY0
+FK4_DEN = FK4_DXA*FK4_DYB - FK4_DYA*FK4_DXB
+FK4_T = ((FK4_BX0-FK4_AX0)*FK4_DYB - (FK4_BY0-FK4_AY0)*FK4_DXB)/FK4_DEN
+FK4_IX = FK4_AX0 + FK4_T*FK4_DXA
+FK4_IY = FK4_AY0 + FK4_T*FK4_DYA
+FK4_LA = DIST(FK4_IX,FK4_IY,X3,Y44)
+FK4_LB = DIST(FK4_IX,FK4_IY,X60,284)
+FK4_TH = ATAN2(ABS(FK4_DEN),FK4_DXA*FK4_DXB+FK4_DYA*FK4_DYB)
+FK4_TL = RB*COS(FK4_TH/2)/SIN(FK4_TH/2)
+FK4_TAX = FK4_IX + FK4_TL*(X3-FK4_IX)/FK4_LA
+FK4_TAY = FK4_IY + FK4_TL*(Y44-FK4_IY)/FK4_LA
+FK4_TBX = FK4_IX + FK4_TL*(X60-FK4_IX)/FK4_LB
+FK4_TBY = FK4_IY + FK4_TL*(284-FK4_IY)/FK4_LB
+FK4_UA = (X3-FK4_IX)/FK4_LA
+FK4_VA = (Y44-FK4_IY)/FK4_LA
+FK4_UB = (X60-FK4_IX)/FK4_LB
+FK4_VB = (284-FK4_IY)/FK4_LB
+FK4_BL = SQRT((FK4_UA+FK4_UB)*(FK4_UA+FK4_UB)+(FK4_VA+FK4_VB)*(FK4_VA+FK4_VB))
+FK4_OCX = FK4_IX + (RB/SIN(FK4_TH/2))*(FK4_UA+FK4_UB)/FK4_BL
+FK4_OCY = FK4_IY + (RB/SIN(FK4_TH/2))*(FK4_VA+FK4_VB)/FK4_BL
+FK4_A1 = ANGLE(FK4_OCX,FK4_OCY,FK4_TAX,FK4_TAY)
+FK4_A2 = ANGLE(FK4_OCX,FK4_OCY,FK4_TBX,FK4_TBY)
+# --- скругление L492 × R51, R = RB (внутреннее касание, дуга R53) ---
+FK5_AX = FK4_TBX
+FK5_AY = FK4_TBY
+FK5_BX = X60
+FK5_BY = Y5
+FK5_CX = X3-1
+FK5_CY = Y4
+FK5_RR = Y5-Y4
+FK5_L = DIST(FK5_AX,FK5_AY,FK5_BX,FK5_BY)
+FK5_UX = (FK5_BX-FK5_AX)/FK5_L
+FK5_UY = (FK5_BY-FK5_AY)/FK5_L
+FK5_NX = 0-FK5_UY
+FK5_NY = FK5_UX
+FK5_P0X = FK5_AX + (RB)*FK5_NX
+FK5_P0Y = FK5_AY + (RB)*FK5_NY
+FK5_Q = ABS(FK5_RR - (RB))
+FK5_WX = FK5_CX-FK5_P0X
+FK5_WY = FK5_CY-FK5_P0Y
+FK5_B = FK5_UX*FK5_WX+FK5_UY*FK5_WY
+FK5_C = FK5_WX*FK5_WX+FK5_WY*FK5_WY-FK5_Q*FK5_Q
+FK5_T = FK5_B + SQRT(MAX(0,FK5_B*FK5_B-FK5_C))
+FK5_OX = FK5_P0X+FK5_T*FK5_UX
+FK5_OY = FK5_P0Y+FK5_T*FK5_UY
+FK5_TX = FK5_AX+FK5_T*FK5_UX
+FK5_TY = FK5_AY+FK5_T*FK5_UY
+FK5_TAX = FK5_CX+FK5_RR*(FK5_OX-FK5_CX)*(FK5_RR-(RB))/ABS(FK5_RR-(RB))/FK5_Q
+FK5_TAY = FK5_CY+FK5_RR*(FK5_OY-FK5_CY)*(FK5_RR-(RB))/ABS(FK5_RR-(RB))/FK5_Q
+FK5_A1 = ANGLE(FK5_OX,FK5_OY,FK5_TX,FK5_TY)
+FK5_A2 = ANGLE(FK5_OX,FK5_OY,FK5_TAX,FK5_TAY)
+FK5_A3 = ANGLE(FK5_CX,FK5_CY,FK5_TAX,FK5_TAY)
+# --- скругление L491 × L492, R = RB (дуга R54) ---
+FK6_AX0 = FK4_TAX
+FK6_AY0 = FK4_TAY
+FK6_BX0 = FK4_TBX
+FK6_BY0 = FK4_TBY
+FK6_DXA = X3 - FK6_AX0
+FK6_DYA = Y44 - FK6_AY0
+FK6_DXB = FK5_TX - FK6_BX0
+FK6_DYB = FK5_TY - FK6_BY0
+FK6_DEN = FK6_DXA*FK6_DYB - FK6_DYA*FK6_DXB
+FK6_T = ((FK6_BX0-FK6_AX0)*FK6_DYB - (FK6_BY0-FK6_AY0)*FK6_DXB)/FK6_DEN
+FK6_IX = FK6_AX0 + FK6_T*FK6_DXA
+FK6_IY = FK6_AY0 + FK6_T*FK6_DYA
+FK6_LA = DIST(FK6_IX,FK6_IY,X3,Y44)
+FK6_LB = DIST(FK6_IX,FK6_IY,FK5_TX,FK5_TY)
+FK6_TH = ATAN2(ABS(FK6_DEN),FK6_DXA*FK6_DXB+FK6_DYA*FK6_DYB)
+FK6_TL = RB*COS(FK6_TH/2)/SIN(FK6_TH/2)
+FK6_TAX = FK6_IX + FK6_TL*(X3-FK6_IX)/FK6_LA
+FK6_TAY = FK6_IY + FK6_TL*(Y44-FK6_IY)/FK6_LA
+FK6_TBX = FK6_IX + FK6_TL*(FK5_TX-FK6_IX)/FK6_LB
+FK6_TBY = FK6_IY + FK6_TL*(FK5_TY-FK6_IY)/FK6_LB
+FK6_UA = (X3-FK6_IX)/FK6_LA
+FK6_VA = (Y44-FK6_IY)/FK6_LA
+FK6_UB = (FK5_TX-FK6_IX)/FK6_LB
+FK6_VB = (FK5_TY-FK6_IY)/FK6_LB
+FK6_BL = SQRT((FK6_UA+FK6_UB)*(FK6_UA+FK6_UB)+(FK6_VA+FK6_VB)*(FK6_VA+FK6_VB))
+FK6_OCX = FK6_IX + (RB/SIN(FK6_TH/2))*(FK6_UA+FK6_UB)/FK6_BL
+FK6_OCY = FK6_IY + (RB/SIN(FK6_TH/2))*(FK6_VA+FK6_VB)/FK6_BL
+FK6_A1 = ANGLE(FK6_OCX,FK6_OCY,FK6_TAX,FK6_TAY)
+FK6_A2 = ANGLE(FK6_OCX,FK6_OCY,FK6_TBX,FK6_TBY)
+# --- усеч L44: конец E → ближайшее пересечение (R = R0) ---
+TR1_AX = X0
+TR1_AY = Y3
+TR1_BX = X3
+TR1_BY = Y3
+TR1_L = DIST(TR1_AX,TR1_AY,TR1_BX,TR1_BY)
+TR1_UX = (TR1_BX-TR1_AX)/TR1_L
+TR1_UY = (TR1_BY-TR1_AY)/TR1_L
+#    вариант 1: R0 (дуга), 4.50 мм от конца
+TR1_K1_CX = X1+1.5
+TR1_K1_CY = Y13+1.5
+TR1_K1_RR = 1.5
+TR1_K1_WX = TR1_K1_CX-TR1_AX
+TR1_K1_WY = TR1_K1_CY-TR1_AY
+TR1_K1_B = TR1_UX*TR1_K1_WX+TR1_UY*TR1_K1_WY
+TR1_K1_C = TR1_K1_WX*TR1_K1_WX+TR1_K1_WY*TR1_K1_WY-TR1_K1_RR*TR1_K1_RR
+TR1_K1_D = TR1_K1_B*TR1_K1_B-TR1_K1_C
+TR1_K1_T = IF(TR1_K1_D>0,TR1_K1_B-SQRT(MAX(0,TR1_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR1_TM = TR1_K1_T
+TR1_X = IF(TR1_TM<0,TR1_BX,TR1_AX+TR1_TM*TR1_UX)
+TR1_Y = IF(TR1_TM<0,TR1_BY,TR1_AY+TR1_TM*TR1_UY)
+# --- усеч L43: конец E → ближайшее пересечение (R = R0) ---
+TR2_AX = X2
+TR2_AY = Y2
+TR2_BX = X2
+TR2_BY = Y3
+TR2_L = DIST(TR2_AX,TR2_AY,TR2_BX,TR2_BY)
+TR2_UX = (TR2_BX-TR2_AX)/TR2_L
+TR2_UY = (TR2_BY-TR2_AY)/TR2_L
+#    вариант 1: R0 (дуга), 0.91 мм от конца
+TR2_K1_CX = X1+1.5
+TR2_K1_CY = Y13+1.5
+TR2_K1_RR = 1.5
+TR2_K1_WX = TR2_K1_CX-TR2_AX
+TR2_K1_WY = TR2_K1_CY-TR2_AY
+TR2_K1_B = TR2_UX*TR2_K1_WX+TR2_UY*TR2_K1_WY
+TR2_K1_C = TR2_K1_WX*TR2_K1_WX+TR2_K1_WY*TR2_K1_WY-TR2_K1_RR*TR2_K1_RR
+TR2_K1_D = TR2_K1_B*TR2_K1_B-TR2_K1_C
+TR2_K1_T = IF(TR2_K1_D>0,TR2_K1_B-SQRT(MAX(0,TR2_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR2_TM = TR2_K1_T
+TR2_X = IF(TR2_TM<0,TR2_BX,TR2_AX+TR2_TM*TR2_UX)
+TR2_Y = IF(TR2_TM<0,TR2_BY,TR2_AY+TR2_TM*TR2_UY)
+# --- усеч L51: конец S → ближайшее пересечение (R = R3) ---
+TR3_AX = X3
+TR3_AY = Y4
+TR3_BX = X0
+TR3_BY = Y4
+TR3_L = DIST(TR3_AX,TR3_AY,TR3_BX,TR3_BY)
+TR3_UX = (TR3_BX-TR3_AX)/TR3_L
+TR3_UY = (TR3_BY-TR3_AY)/TR3_L
+#    вариант 1: R3 (дуга), 1.41 мм от конца
+TR3_K1_CX = X3
+TR3_K1_CY = Y4-0.5
+TR3_K1_RR = 1.5
+TR3_K1_WX = TR3_K1_CX-TR3_AX
+TR3_K1_WY = TR3_K1_CY-TR3_AY
+TR3_K1_B = TR3_UX*TR3_K1_WX+TR3_UY*TR3_K1_WY
+TR3_K1_C = TR3_K1_WX*TR3_K1_WX+TR3_K1_WY*TR3_K1_WY-TR3_K1_RR*TR3_K1_RR
+TR3_K1_D = TR3_K1_B*TR3_K1_B-TR3_K1_C
+TR3_K1_T = IF(TR3_K1_D>0,TR3_K1_B+SQRT(MAX(0,TR3_K1_D)),1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR3_TM = TR3_K1_T
+TR3_X = IF(TR3_TM>TR3_L,TR3_AX,TR3_AX+TR3_TM*TR3_UX)
+TR3_Y = IF(TR3_TM>TR3_L,TR3_AY,TR3_AY+TR3_TM*TR3_UY)
+# --- усеч L45: конец S → ближайшее пересечение (R = R3) ---
+TR4_AX = X1
+TR4_AY = Y4
+TR4_BX = X1
+TR4_BY = Y3
+TR4_L = DIST(TR4_AX,TR4_AY,TR4_BX,TR4_BY)
+TR4_UX = (TR4_BX-TR4_AX)/TR4_L
+TR4_UY = (TR4_BY-TR4_AY)/TR4_L
+#    вариант 1: R3 (дуга), 0.50 мм от конца
+TR4_K1_CX = X3
+TR4_K1_CY = Y4-0.5
+TR4_K1_RR = 1.5
+TR4_K1_WX = TR4_K1_CX-TR4_AX
+TR4_K1_WY = TR4_K1_CY-TR4_AY
+TR4_K1_B = TR4_UX*TR4_K1_WX+TR4_UY*TR4_K1_WY
+TR4_K1_C = TR4_K1_WX*TR4_K1_WX+TR4_K1_WY*TR4_K1_WY-TR4_K1_RR*TR4_K1_RR
+TR4_K1_D = TR4_K1_B*TR4_K1_B-TR4_K1_C
+TR4_K1_T = IF(TR4_K1_D>0,TR4_K1_B-SQRT(MAX(0,TR4_K1_D)),1000000)
+#    вариант 2: R0 (дуга), 121.00 мм от конца
+TR4_K2_CX = X1+1.5
+TR4_K2_CY = Y13+1.5
+TR4_K2_RR = 1.5
+TR4_K2_WX = TR4_K2_CX-TR4_AX
+TR4_K2_WY = TR4_K2_CY-TR4_AY
+TR4_K2_B = TR4_UX*TR4_K2_WX+TR4_UY*TR4_K2_WY
+TR4_K2_C = TR4_K2_WX*TR4_K2_WX+TR4_K2_WY*TR4_K2_WY-TR4_K2_RR*TR4_K2_RR
+TR4_K2_D = TR4_K2_B*TR4_K2_B-TR4_K2_C
+TR4_K2_T = IF(TR4_K2_D>0,TR4_K2_B-SQRT(MAX(0,TR4_K2_D)),1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR4_TM = MIN(TR4_K1_T,TR4_K2_T)
+TR4_X = IF(TR4_TM>TR4_L,TR4_AX,TR4_AX+TR4_TM*TR4_UX)
+TR4_Y = IF(TR4_TM>TR4_L,TR4_AY,TR4_AY+TR4_TM*TR4_UY)
+# --- скругление L492 × R51, R = RBV (внутреннее касание, дуга R55) ---
+FK7_AX = FK6_TBX
+FK7_AY = FK6_TBY
+FK7_BX = FK5_TX
+FK7_BY = FK5_TY
+FK7_CX = X3-1
+FK7_CY = Y4
+FK7_RR = Y5-Y4
+FK7_L = DIST(FK7_AX,FK7_AY,FK7_BX,FK7_BY)
+FK7_UX = (FK7_BX-FK7_AX)/FK7_L
+FK7_UY = (FK7_BY-FK7_AY)/FK7_L
+FK7_NX = 0-FK7_UY
+FK7_NY = FK7_UX
+FK7_P0X = FK7_AX + (RBV)*FK7_NX
+FK7_P0Y = FK7_AY + (RBV)*FK7_NY
+FK7_Q = ABS(FK7_RR - (RBV))
+FK7_WX = FK7_CX-FK7_P0X
+FK7_WY = FK7_CY-FK7_P0Y
+FK7_B = FK7_UX*FK7_WX+FK7_UY*FK7_WY
+FK7_C = FK7_WX*FK7_WX+FK7_WY*FK7_WY-FK7_Q*FK7_Q
+FK7_T = FK7_B + SQRT(MAX(0,FK7_B*FK7_B-FK7_C))
+FK7_OX = FK7_P0X+FK7_T*FK7_UX
+FK7_OY = FK7_P0Y+FK7_T*FK7_UY
+FK7_TX = FK7_AX+FK7_T*FK7_UX
+FK7_TY = FK7_AY+FK7_T*FK7_UY
+FK7_TAX = FK7_CX+FK7_RR*(FK7_OX-FK7_CX)*(FK7_RR-(RBV))/ABS(FK7_RR-(RBV))/FK7_Q
+FK7_TAY = FK7_CY+FK7_RR*(FK7_OY-FK7_CY)*(FK7_RR-(RBV))/ABS(FK7_RR-(RBV))/FK7_Q
+FK7_A1 = ANGLE(FK7_OX,FK7_OY,FK7_TX,FK7_TY)
+FK7_A2 = ANGLE(FK7_OX,FK7_OY,FK7_TAX,FK7_TAY)
+FK7_A3 = ANGLE(FK7_CX,FK7_CY,FK7_TAX,FK7_TAY)
+# --- усеч L45: конец E → ближайшее пересечение (R = L48) ---
+TR5_AX = TR4_X
+TR5_AY = TR4_Y
+TR5_BX = X1
+TR5_BY = Y3
+TR5_L = DIST(TR5_AX,TR5_AY,TR5_BX,TR5_BY)
+TR5_UX = (TR5_BX-TR5_AX)/TR5_L
+TR5_UY = (TR5_BY-TR5_AY)/TR5_L
+#    вариант 1: L48 (линия), 1.55 мм от конца
+TR5_K1_CX = FK2_TAX
+TR5_K1_CY = FK2_TAY
+TR5_K1_DX = TANX(@R0.C.x, @R0.C.y,@R0.R, X45, Y3+OTSP  , 1)
+TR5_K1_DY = TANY(X1+1.5, Y13+1.5,1.5, X45, Y3+OTSP  , 1)
+TR5_K1_VX = TR5_K1_DX-TR5_K1_CX
+TR5_K1_VY = TR5_K1_DY-TR5_K1_CY
+TR5_K1_DN = TR5_UX*TR5_K1_VY-TR5_UY*TR5_K1_VX
+TR5_K1_T = IF(ABS(TR5_K1_DN)>0.000001,((TR5_K1_CX-TR5_AX)*TR5_K1_VY-(TR5_K1_CY-TR5_AY)*TR5_K1_VX)/TR5_K1_DN,(0-1000000))
+#    вариант 2: L47 (линия), 120.44 мм от конца
+TR5_K2_CX = FK1_TBX
+TR5_K2_CY = FK1_TBY
+TR5_K2_DX = TANX(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1)
+TR5_K2_DY = TANY(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1)
+TR5_K2_VX = TR5_K2_DX-TR5_K2_CX
+TR5_K2_VY = TR5_K2_DY-TR5_K2_CY
+TR5_K2_DN = TR5_UX*TR5_K2_VY-TR5_UY*TR5_K2_VX
+TR5_K2_T = IF(ABS(TR5_K2_DN)>0.000001,((TR5_K2_CX-TR5_AX)*TR5_K2_VY-(TR5_K2_CY-TR5_AY)*TR5_K2_VX)/TR5_K2_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR5_TM = MAX(TR5_K1_T,TR5_K2_T)
+TR5_X = IF(TR5_TM<0,TR5_BX,TR5_AX+TR5_TM*TR5_UX)
+TR5_Y = IF(TR5_TM<0,TR5_BY,TR5_AY+TR5_TM*TR5_UY)
+# --- усеч L44: конец E → ближайшее пересечение (R = R0) ---
+TR6_AX = X0
+TR6_AY = Y3
+TR6_BX = TR1_X
+TR6_BY = TR1_Y
+TR6_L = DIST(TR6_AX,TR6_AY,TR6_BX,TR6_BY)
+TR6_UX = (TR6_BX-TR6_AX)/TR6_L
+TR6_UY = (TR6_BY-TR6_AY)/TR6_L
+#    вариант 1: R0 (дуга), 1.50 мм от конца
+TR6_K1_CX = X1+1.5*(NMAT)
+TR6_K1_CY = Y13+1.5
+TR6_K1_RR = 1.5
+TR6_K1_WX = TR6_K1_CX-TR6_AX
+TR6_K1_WY = TR6_K1_CY-TR6_AY
+TR6_K1_B = TR6_UX*TR6_K1_WX+TR6_UY*TR6_K1_WY
+TR6_K1_C = TR6_K1_WX*TR6_K1_WX+TR6_K1_WY*TR6_K1_WY-TR6_K1_RR*TR6_K1_RR
+TR6_K1_D = TR6_K1_B*TR6_K1_B-TR6_K1_C
+TR6_K1_T = IF(TR6_K1_D>0,TR6_K1_B-SQRT(MAX(0,TR6_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR6_TM = TR6_K1_T
+TR6_X = IF(TR6_TM<0,TR6_BX,TR6_AX+TR6_TM*TR6_UX)
+TR6_Y = IF(TR6_TM<0,TR6_BY,TR6_AY+TR6_TM*TR6_UY)
+# --- усеч L45: конец S → ближайшее пересечение (R = L47) ---
+TR7_AX = TR4_X
+TR7_AY = TR4_Y
+TR7_BX = TR5_X
+TR7_BY = TR5_Y
+TR7_L = DIST(TR7_AX,TR7_AY,TR7_BX,TR7_BY)
+TR7_UX = (TR7_BX-TR7_AX)/TR7_L
+TR7_UY = (TR7_BY-TR7_AY)/TR7_L
+#    вариант 1: L47 (линия), 2.56 мм от конца
+TR7_K1_CX = FK1_TBX
+TR7_K1_CY = FK1_TBY
+TR7_K1_DX = TANX(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1)
+TR7_K1_DY = TANY(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1)
+TR7_K1_VX = TR7_K1_DX-TR7_K1_CX
+TR7_K1_VY = TR7_K1_DY-TR7_K1_CY
+TR7_K1_DN = TR7_UX*TR7_K1_VY-TR7_UY*TR7_K1_VX
+TR7_K1_T = IF(ABS(TR7_K1_DN)>0.000001,((TR7_K1_CX-TR7_AX)*TR7_K1_VY-(TR7_K1_CY-TR7_AY)*TR7_K1_VX)/TR7_K1_DN,1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR7_TM = TR7_K1_T
+TR7_X = IF(TR7_TM>TR7_L,TR7_AX,TR7_AX+TR7_TM*TR7_UX)
+TR7_Y = IF(TR7_TM>TR7_L,TR7_AY,TR7_AY+TR7_TM*TR7_UY)
+# --- усеч L51: конец S → ближайшее пересечение (R = R3) ---
+TR8_AX = TR3_X
+TR8_AY = TR3_Y
+TR8_BX = X0
+TR8_BY = Y4
+TR8_L = DIST(TR8_AX,TR8_AY,TR8_BX,TR8_BY)
+TR8_UX = (TR8_BX-TR8_AX)/TR8_L
+TR8_UY = (TR8_BY-TR8_AY)/TR8_L
+#    вариант 1: R3 (дуга), 5.59 мм от конца
+TR8_K1_CX = X1+1
+TR8_K1_CY = Y4-t+1.5*MAT
+TR8_K1_RR = 1.5
+TR8_K1_WX = TR8_K1_CX-TR8_AX
+TR8_K1_WY = TR8_K1_CY-TR8_AY
+TR8_K1_B = TR8_UX*TR8_K1_WX+TR8_UY*TR8_K1_WY
+TR8_K1_C = TR8_K1_WX*TR8_K1_WX+TR8_K1_WY*TR8_K1_WY-TR8_K1_RR*TR8_K1_RR
+TR8_K1_D = TR8_K1_B*TR8_K1_B-TR8_K1_C
+TR8_K1_T = IF(TR8_K1_D>0,TR8_K1_B+SQRT(MAX(0,TR8_K1_D)),1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR8_TM = TR8_K1_T
+TR8_X = IF(TR8_TM>TR8_L,TR8_AX,TR8_AX+TR8_TM*TR8_UX)
+TR8_Y = IF(TR8_TM>TR8_L,TR8_AY,TR8_AY+TR8_TM*TR8_UY)
+# --- усеч L45: конец E → ближайшее пересечение (R = L48) ---
+TR9_AX = TR7_X
+TR9_AY = TR7_Y
+TR9_BX = TR5_X
+TR9_BY = TR5_Y
+TR9_L = DIST(TR9_AX,TR9_AY,TR9_BX,TR9_BY)
+TR9_UX = (TR9_BX-TR9_AX)/TR9_L
+TR9_UY = (TR9_BY-TR9_AY)/TR9_L
+#    вариант 1: L48 (линия), 1.96 мм от конца
+TR9_K1_CX = FK2_TAX
+TR9_K1_CY = FK2_TAY
+TR9_K1_DX = TANX(@R0.C.x, @R0.C.y,@R0.R, FK2_TAX , FK2_TAY  , 1)
+TR9_K1_DY = TANY(@R0.C.x, @R0.C.y,@R0.R, FK2_TAX , FK2_TAY   , 1)
+TR9_K1_VX = TR9_K1_DX-TR9_K1_CX
+TR9_K1_VY = TR9_K1_DY-TR9_K1_CY
+TR9_K1_DN = TR9_UX*TR9_K1_VY-TR9_UY*TR9_K1_VX
+TR9_K1_T = IF(ABS(TR9_K1_DN)>0.000001,((TR9_K1_CX-TR9_AX)*TR9_K1_VY-(TR9_K1_CY-TR9_AY)*TR9_K1_VX)/TR9_K1_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR9_TM = TR9_K1_T
+TR9_X = IF(TR9_TM<0,TR9_BX,TR9_AX+TR9_TM*TR9_UX)
+TR9_Y = IF(TR9_TM<0,TR9_BY,TR9_AY+TR9_TM*TR9_UY)
+# --- усеч L44: конец E → ближайшее пересечение (R = R0) ---
+TR10_AX = X0
+TR10_AY = Y3
+TR10_BX = TR6_X
+TR10_BY = TR6_Y
+TR10_L = DIST(TR10_AX,TR10_AY,TR10_BX,TR10_BY)
+TR10_UX = (TR10_BX-TR10_AX)/TR10_L
+TR10_UY = (TR10_BY-TR10_AY)/TR10_L
+#    вариант 1: R0 (дуга), 0.79 мм от конца
+TR10_K1_CX = X1+1.5
+TR10_K1_CY = Y13+1.5+mat
+TR10_K1_RR = 1.5+MAT
+TR10_K1_WX = TR10_K1_CX-TR10_AX
+TR10_K1_WY = TR10_K1_CY-TR10_AY
+TR10_K1_B = TR10_UX*TR10_K1_WX+TR10_UY*TR10_K1_WY
+TR10_K1_C = TR10_K1_WX*TR10_K1_WX+TR10_K1_WY*TR10_K1_WY-TR10_K1_RR*TR10_K1_RR
+TR10_K1_D = TR10_K1_B*TR10_K1_B-TR10_K1_C
+TR10_K1_T = IF(TR10_K1_D>0,TR10_K1_B-SQRT(MAX(0,TR10_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR10_TM = TR10_K1_T
+TR10_X = IF(TR10_TM<0,TR10_BX,TR10_AX+TR10_TM*TR10_UX)
+TR10_Y = IF(TR10_TM<0,TR10_BY,TR10_AY+TR10_TM*TR10_UY)
+# --- усеч L40: конец E → ближайшее пересечение (R = L2) ---
+TR11_AX = X2
+TR11_AY = Y1
+TR11_BX = X2
+TR11_BY = Y0+0.25
+TR11_L = DIST(TR11_AX,TR11_AY,TR11_BX,TR11_BY)
+TR11_UX = (TR11_BX-TR11_AX)/TR11_L
+TR11_UY = (TR11_BY-TR11_AY)/TR11_L
+#    вариант 1: L2 (линия), 0.73 мм от конца
+TR11_K1_CX = X1
+TR11_K1_CY = Y0
+TR11_K1_DX = X4
+TR11_K1_DY = Y10
+TR11_K1_VX = TR11_K1_DX-TR11_K1_CX
+TR11_K1_VY = TR11_K1_DY-TR11_K1_CY
+TR11_K1_DN = TR11_UX*TR11_K1_VY-TR11_UY*TR11_K1_VX
+TR11_K1_T = IF(ABS(TR11_K1_DN)>0.000001,((TR11_K1_CX-TR11_AX)*TR11_K1_VY-(TR11_K1_CY-TR11_AY)*TR11_K1_VX)/TR11_K1_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR11_TM = TR11_K1_T
+TR11_X = IF(TR11_TM<0,TR11_BX,TR11_AX+TR11_TM*TR11_UX)
+TR11_Y = IF(TR11_TM<0,TR11_BY,TR11_AY+TR11_TM*TR11_UY)
+# --- привязка: касательная L497 к R60 (сторона +1) ---
+PR1_X = TANX(X2+0.5*MAT,Y2,1.5,X60,Y12+10,1)
+PR1_Y = TANY(X2+0.5*MAT,Y2,1.5,X60,Y12+10,1)
+PR1_A = TANANG(X2+0.5*MAT,Y2,1.5,X60,Y12+10,1)
+# --- привязка: касательная L498 к R61 (сторона -1) ---
+PR2_X = TANX(X2+0.5*MAT,Y1,1.5,X60,Y1-10,-1)
+PR2_Y = TANY(X2+0.5*MAT,Y1,1.5,X60,Y1-10,-1)
+PR2_A = TANANG(X2+0.5*MAT,Y1,1.5,X60,Y1-10,-1)
+# --- усеч L502: конец E → ближайшее пересечение (R = L498) ---
+TR12_AX = X2
+TR12_AY = Y0
+TR12_BX = X2
+TR12_BY = Y1
+TR12_L = DIST(TR12_AX,TR12_AY,TR12_BX,TR12_BY)
+TR12_UX = (TR12_BX-TR12_AX)/TR12_L
+TR12_UY = (TR12_BY-TR12_AY)/TR12_L
+#    вариант 1: L498 (линия), 1.52 мм от конца
+TR12_K1_CX = PR2_X
+TR12_K1_CY = PR2_Y
+TR12_K1_DX = X60
+TR12_K1_DY = Y1-10
+TR12_K1_VX = TR12_K1_DX-TR12_K1_CX
+TR12_K1_VY = TR12_K1_DY-TR12_K1_CY
+TR12_K1_DN = TR12_UX*TR12_K1_VY-TR12_UY*TR12_K1_VX
+TR12_K1_T = IF(ABS(TR12_K1_DN)>0.000001,((TR12_K1_CX-TR12_AX)*TR12_K1_VY-(TR12_K1_CY-TR12_AY)*TR12_K1_VX)/TR12_K1_DN,(0-1000000))
+#    вариант 2: L2 (линия), 58.02 мм от конца
+TR12_K2_CX = X1
+TR12_K2_CY = Y0
+TR12_K2_DX = X4
+TR12_K2_DY = Y10
+TR12_K2_VX = TR12_K2_DX-TR12_K2_CX
+TR12_K2_VY = TR12_K2_DY-TR12_K2_CY
+TR12_K2_DN = TR12_UX*TR12_K2_VY-TR12_UY*TR12_K2_VX
+TR12_K2_T = IF(ABS(TR12_K2_DN)>0.000001,((TR12_K2_CX-TR12_AX)*TR12_K2_VY-(TR12_K2_CY-TR12_AY)*TR12_K2_VX)/TR12_K2_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR12_TM = MAX(TR12_K1_T,TR12_K2_T)
+TR12_X = IF(TR12_TM<0,TR12_BX,TR12_AX+TR12_TM*TR12_UX)
+TR12_Y = IF(TR12_TM<0,TR12_BY,TR12_AY+TR12_TM*TR12_UY)
+# --- усеч L499: конец E → ближайшее пересечение (R = R61) ---
+TR13_AX = X0
+TR13_AY = Y1
+TR13_BX = X2
+TR13_BY = Y1
+TR13_L = DIST(TR13_AX,TR13_AY,TR13_BX,TR13_BY)
+TR13_UX = (TR13_BX-TR13_AX)/TR13_L
+TR13_UY = (TR13_BY-TR13_AY)/TR13_L
+#    вариант 1: R61 (дуга), 1.50 мм от конца
+TR13_K1_CX = X2+0.5*MAT
+TR13_K1_CY = Y1
+TR13_K1_RR = 1.5
+TR13_K1_WX = TR13_K1_CX-TR13_AX
+TR13_K1_WY = TR13_K1_CY-TR13_AY
+TR13_K1_B = TR13_UX*TR13_K1_WX+TR13_UY*TR13_K1_WY
+TR13_K1_C = TR13_K1_WX*TR13_K1_WX+TR13_K1_WY*TR13_K1_WY-TR13_K1_RR*TR13_K1_RR
+TR13_K1_D = TR13_K1_B*TR13_K1_B-TR13_K1_C
+TR13_K1_T = IF(TR13_K1_D>0,TR13_K1_B-SQRT(MAX(0,TR13_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR13_TM = TR13_K1_T
+TR13_X = IF(TR13_TM<0,TR13_BX,TR13_AX+TR13_TM*TR13_UX)
+TR13_Y = IF(TR13_TM<0,TR13_BY,TR13_AY+TR13_TM*TR13_UY)
+# --- усеч L501: конец E → ближайшее пересечение (R = L497) ---
+TR14_AX = X2
+TR14_AY = Y13
+TR14_BX = X2
+TR14_BY = Y2
+TR14_L = DIST(TR14_AX,TR14_AY,TR14_BX,TR14_BY)
+TR14_UX = (TR14_BX-TR14_AX)/TR14_L
+TR14_UY = (TR14_BY-TR14_AY)/TR14_L
+#    вариант 1: L497 (линия), 1.51 мм от конца
+TR14_K1_CX = PR1_X
+TR14_K1_CY = PR1_Y
+TR14_K1_DX = X60
+TR14_K1_DY = Y12+10
+TR14_K1_VX = TR14_K1_DX-TR14_K1_CX
+TR14_K1_VY = TR14_K1_DY-TR14_K1_CY
+TR14_K1_DN = TR14_UX*TR14_K1_VY-TR14_UY*TR14_K1_VX
+TR14_K1_T = IF(ABS(TR14_K1_DN)>0.000001,((TR14_K1_CX-TR14_AX)*TR14_K1_VY-(TR14_K1_CY-TR14_AY)*TR14_K1_VX)/TR14_K1_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR14_TM = TR14_K1_T
+TR14_X = IF(TR14_TM<0,TR14_BX,TR14_AX+TR14_TM*TR14_UX)
+TR14_Y = IF(TR14_TM<0,TR14_BY,TR14_AY+TR14_TM*TR14_UY)
+# --- усеч L500: конец E → ближайшее пересечение (R = R60) ---
+TR15_AX = X0
+TR15_AY = Y2
+TR15_BX = X2
+TR15_BY = Y2
+TR15_L = DIST(TR15_AX,TR15_AY,TR15_BX,TR15_BY)
+TR15_UX = (TR15_BX-TR15_AX)/TR15_L
+TR15_UY = (TR15_BY-TR15_AY)/TR15_L
+#    вариант 1: R60 (дуга), 1.50 мм от конца
+TR15_K1_CX = X2+0.5*MAT
+TR15_K1_CY = Y2
+TR15_K1_RR = 1.5
+TR15_K1_WX = TR15_K1_CX-TR15_AX
+TR15_K1_WY = TR15_K1_CY-TR15_AY
+TR15_K1_B = TR15_UX*TR15_K1_WX+TR15_UY*TR15_K1_WY
+TR15_K1_C = TR15_K1_WX*TR15_K1_WX+TR15_K1_WY*TR15_K1_WY-TR15_K1_RR*TR15_K1_RR
+TR15_K1_D = TR15_K1_B*TR15_K1_B-TR15_K1_C
+TR15_K1_T = IF(TR15_K1_D>0,TR15_K1_B-SQRT(MAX(0,TR15_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR15_TM = TR15_K1_T
+TR15_X = IF(TR15_TM<0,TR15_BX,TR15_AX+TR15_TM*TR15_UX)
+TR15_Y = IF(TR15_TM<0,TR15_BY,TR15_AY+TR15_TM*TR15_UY)
+# --- усеч L502: конец S → ближайшее пересечение (R = L2) ---
+TR16_AX = X2
+TR16_AY = Y0
+TR16_BX = TR12_X
+TR16_BY = TR12_Y
+TR16_L = DIST(TR16_AX,TR16_AY,TR16_BX,TR16_BY)
+TR16_UX = (TR16_BX-TR16_AX)/TR16_L
+TR16_UY = (TR16_BY-TR16_AY)/TR16_L
+#    вариант 1: L2 (линия), 0.98 мм от конца
+TR16_K1_CX = X1
+TR16_K1_CY = Y0
+TR16_K1_DX = X4
+TR16_K1_DY = Y10
+TR16_K1_VX = TR16_K1_DX-TR16_K1_CX
+TR16_K1_VY = TR16_K1_DY-TR16_K1_CY
+TR16_K1_DN = TR16_UX*TR16_K1_VY-TR16_UY*TR16_K1_VX
+TR16_K1_T = IF(ABS(TR16_K1_DN)>0.000001,((TR16_K1_CX-TR16_AX)*TR16_K1_VY-(TR16_K1_CY-TR16_AY)*TR16_K1_VX)/TR16_K1_DN,1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR16_TM = TR16_K1_T
+TR16_X = IF(TR16_TM>TR16_L,TR16_AX,TR16_AX+TR16_TM*TR16_UX)
+TR16_Y = IF(TR16_TM>TR16_L,TR16_AY,TR16_AY+TR16_TM*TR16_UY)
+# --- усеч L51: конец S → ближайшее пересечение (R = R3) ---
+TR17_AX = TR8_X
+TR17_AY = TR8_Y
+TR17_BX = X0
+TR17_BY = Y4
+TR17_L = DIST(TR17_AX,TR17_AY,TR17_BX,TR17_BY)
+TR17_UX = (TR17_BX-TR17_AX)/TR17_L
+TR17_UY = (TR17_BY-TR17_AY)/TR17_L
+#    вариант 1: R3 (дуга), 1.00 мм от конца
+TR17_K1_CX = X1+1
+TR17_K1_CY = Y4-t+1.5*MAT
+TR17_K1_RR = 1.5+MAT
+TR17_K1_WX = TR17_K1_CX-TR17_AX
+TR17_K1_WY = TR17_K1_CY-TR17_AY
+TR17_K1_B = TR17_UX*TR17_K1_WX+TR17_UY*TR17_K1_WY
+TR17_K1_C = TR17_K1_WX*TR17_K1_WX+TR17_K1_WY*TR17_K1_WY-TR17_K1_RR*TR17_K1_RR
+TR17_K1_D = TR17_K1_B*TR17_K1_B-TR17_K1_C
+TR17_K1_T = IF(TR17_K1_D>0,TR17_K1_B+SQRT(MAX(0,TR17_K1_D)),1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR17_TM = TR17_K1_T
+TR17_X = IF(TR17_TM>TR17_L,TR17_AX,TR17_AX+TR17_TM*TR17_UX)
+TR17_Y = IF(TR17_TM>TR17_L,TR17_AY,TR17_AY+TR17_TM*TR17_UY)
+# --- усеч L45: конец E → ближайшее пересечение (R = R0) ---
+TR18_AX = TR7_X
+TR18_AY = TR7_Y
+TR18_BX = X1
+TR18_BY = Y3
+TR18_L = DIST(TR18_AX,TR18_AY,TR18_BX,TR18_BY)
+TR18_UX = (TR18_BX-TR18_AX)/TR18_L
+TR18_UY = (TR18_BY-TR18_AY)/TR18_L
+#    вариант 1: R0 (дуга), 3.00 мм от конца
+TR18_K1_CX = X1+1.5
+TR18_K1_CY = Y13+1.5+mat
+TR18_K1_RR = 1.5+MAT
+TR18_K1_WX = TR18_K1_CX-TR18_AX
+TR18_K1_WY = TR18_K1_CY-TR18_AY
+TR18_K1_B = TR18_UX*TR18_K1_WX+TR18_UY*TR18_K1_WY
+TR18_K1_C = TR18_K1_WX*TR18_K1_WX+TR18_K1_WY*TR18_K1_WY-TR18_K1_RR*TR18_K1_RR
+TR18_K1_D = TR18_K1_B*TR18_K1_B-TR18_K1_C
+TR18_K1_T = IF(TR18_K1_D>0,TR18_K1_B-SQRT(MAX(0,TR18_K1_D)),(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR18_TM = TR18_K1_T
+TR18_X = IF(TR18_TM<0,TR18_BX,TR18_AX+TR18_TM*TR18_UX)
+TR18_Y = IF(TR18_TM<0,TR18_BY,TR18_AY+TR18_TM*TR18_UY)
+[ЛИНИИ]
+L1 | рез | X0 | Y0 | X1 | Y0
+L2 | рез | X1 | Y0 | X4 | Y10
+
+L3 | рез | X4 | Y10 | X60 | Y10
+L4 | рез | X60 | Y10 | X60 | Y1-10
+L5 | рез | @L4.E.x | @L4.E.y | TANX(X61+1.5, Y1,2.5, @L4.E.x, @L4.E.y  , -1) | TANY(X61+1.5, Y1,2.5, @L4.E.x, @L4.E.y  , -1)|NMAT
+L6 | рез | @R0.C.x | Y13 | X60 | Y13
+L7 | рез | X60 | Y13 | X60 | Y12+10
+
+L8 | рез | @L7.E.x | @L7.E.y | TANX(X61+1.5, Y2,2.5, @L7.E.x, @L7.E.y  , 1) | TANY(X61+1.5, Y2,2.5, @L7.E.x, @L7.E.y  , 1)|NMAT
+L9 | рез | X2 | Y2 | X55 | Y2|NMAT
+L10 | рез | X2 | Y1 | X55 | Y1|NMAT
+L11 | рез | X55 | Y2 | X56 | Y12|NMAT
+L12 | рез | X55 | Y1 | X56 | Y11|NMAT
+L13 | рез | X56*NMAT+(X2+0.5*MAT)*MAT | Y12 | X6 | Y12
+L14 | рез | X56*NMAT+(X2+0.5*MAT)*MAT | Y11 | X6 | Y11
+L15 | рез | X6 | Y12 | X6 | Y22*(1-TRIO)+Y26*TRIO
+L16 | рез | X6 | Y11 | X6 | Y21*(1-TRIO)+Y23*TRIO
+L17 | рез | X6 | Y24 | X6 | Y27 | TRIO
+
+L27 | биговка | X4 | Y2-1.5*MAT | X4 | Y22*(1-TRIO)+Y26*TRIO
+L28 | биговка | X4 | Y1+1.5*MAT | X4 | Y21*(1-TRIO)+Y23*TRIO
+L29 | биговка | X4 | Y27 | X4 | Y24| TRIO
+
+L18 | рез | X7 | Y22-1.5 | X7 | Y21+1.5 | 1-TRIO
+L19 | рез | X6 | Y22 | X7 | @L18.S.y | 1-TRIO
+L20 | рез | X6 | Y21 | X7 | @L18.E.y | 1-TRIO
+
+L21 | рез | X7 | Y27+1.5 | X7 | Y26-1.5| TRIO
+L22 | рез | X6 | Y26 | X7 | @L21.E.y| TRIO
+L23 | рез | X6 | Y27 | X7 | @L21.S.y| TRIO
+
+L24 | рез | X7 | Y24-1.5 | X7 | Y23+1.5| TRIO
+L25 | рез | X6 | Y24 | X7 | @L24.S.y| TRIO
+L26 | рез | X6 | Y23 | X7 | @L24.E.y| TRIO
+
+L30 | рез | X4+1 | Y22 | X4-3-MAT | Y22| 1-TRIO
+L31 | рез | X4+1 | Y21 | X4-3-MAT | Y21| 1-TRIO
+L32 | рез | @L30.E.x | @L30.E.y | @L31.E.x | @L31.E.y| 1-TRIO
+L496 | рез | @L30.S.x | Y21 | @L31.S.x| Y22| MAT*(1-TRIO)
+
+L33 | рез | X4+1 | Y26 | X4-3-MAT | Y26| TRIO
+L34 | рез | X4+1 | Y27 | X4-3-MAT | Y27| TRIO
+L35 | рез | @L33.E.x | @L33.E.y | @L34.E.x | @L34.E.y| TRIO
+L495 | рез | @L33.S.x | Y27 | @L33.S.x  | Y26| MAT*TRIO
+
+L36 | рез | X4+1 | Y23 | X4-3-MAT | Y23| TRIO
+L37 | рез | X4+1 | Y24 | X4-3-MAT | Y24| TRIO
+L38 | рез | @L36.E.x | @L36.E.y | @L37.E.x | @L37.E.y| TRIO
+L494 | рез | @L36.S.x | Y23 | @L36.S.x | Y24| MAT*TRIO
+
+L39 | биговка | X5 | Y1+t | X5 | Y2-t
+L40 | биговка | X2 | Y1 | TR11_X | TR11_Y |NMAT
+L41 | биговка | X2 | Y1 | X0 | Y1|NMAT
+L42 | биговка | X2 | Y2 | X0 | Y2|NMAT
+L43 | биговка | X2 | Y2 | X2    | Y13   |NMAT
+L44 | биговка | X0 | Y3 | TR10_X | TR10_Y 
+L45 | биговка | TR7_X | TR7_Y | TR18_X | TR18_Y 
+
+L46 | рез | FK1_TAX | FK1_TAY | FK2_TBX | FK2_TBY 
+L47 | рез | FK1_TBX | FK1_TBY  | TANX(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1) | TANY(@R3.C.x, @R3.C.y ,@R3.R, x45, Y4-OTSP  , -1)
+L48 | рез | FK2_TAX | FK2_TAY | TANX(@R0.C.x, @R0.C.y,@R0.R, FK2_TAX , FK2_TAY  , 1) | TANY(@R0.C.x, @R0.C.y,@R0.R, FK2_TAX , FK2_TAY   , 1)
+L49 | рез | @R3.C.x | Y44 | FK3_TX     | FK3_TY| NZKKR 
+L491 | рез | @R3.C.x | Y44 | FK6_TAX    | FK6_TAY | ZKKR 
+L50 | биговка | X3 | Y5 | X3 | Y44
+L51 | биговка | TR17_X | TR17_Y | X0 | Y4
+L52 | рез | X0 | Y5 | X3-1 | Y5 | NMAT
+L492 | рез | FK6_TBX | FK6_TBY | FK7_TX | FK7_TY | ZKKR
+L493 | биговка | X56 | Y11 | X56 | Y12 | MAT
+L497 | рез | PR1_X | PR1_Y | @L7.E.x | @L7.E.y| MAT
+L498 | рез | PR2_X | PR2_Y | @L4.E.x | @L4.E.y| MAT
+L499 | биговка | X0 | Y1 | TR13_X | TR13_Y | MAT
+L500 | биговка | X0 | Y2 | TR15_X | TR15_Y | MAT
+L501 | биговка | X2 | Y13 | TR14_X | TR14_Y | MAT
+L502 | биговка | TR16_X | TR16_Y | TR12_X | TR12_Y | MAT
+L503 | рез | X0 | Y6 | X3-6 | Y6| MAT
+L504 | рез | X3-6 | Y6 | X3-1 | Y5| MAT
+
+[ОКРУЖНОСТИ]
+R0 | рез |X1+1.5 | Y13+1.5+mat | 1.5+MAT | TANANG(@R0.C.x, @R0.C.y,@R0.R, FK2_TAX , FK2_TAY   , 1) |270 
+R1 | рез |X61+1.5 | Y1 | 2.5 | 180|TANANG(X61+1.5, Y1,2.5, @L4.E.x, @L4.E.y  , -1) |NMAT
+R2 | рез |X61+1.5 | Y2 | 2.5 | TANANG(X61+1.5, Y2,2.5, @L7.E.x, @L7.E.y  , 1)| 180|NMAT
+R3 | рез |X1+1 | Y4-t+1.5*MAT | 1.5+MAT | 90| TANANG(@R3.C.x, @R3.C.y ,@R3.R,X45, Y4-OTSP  , -1)
+R5 | рез |X3-1 | Y4 | Y5-Y4 | FK3_A3 |90 | NZKKR
+R51 | рез |X3-1 | Y4 | Y5-Y4 | FK7_A3 |90 | ZKKR
+R8 | рез | FK3_OX | FK3_OY | RB | FK3_A1 | FK3_A2| NZKKR
+R6 | рез | FK1_OCX | FK1_OCY | RT | FK1_A1 | FK1_A2
+R7 | рез | FK2_OCX | FK2_OCY | RT | FK2_A1 | FK2_A2
+ 
+
+R54 | рез | FK6_OCX | FK6_OCY | RB | FK6_A1 | FK6_A2| ZKKR 
+R55 | рез | FK7_OX | FK7_OY | RBV | FK7_A1 | FK7_A2| ZKKR 
+
+R60 | рез | X2+0.5*MAT| Y2| 1.5| PR1_A | 270 | MAT 
+R61 | рез | X2+0.5*MAT| Y1| 1.5| 90 | PR2_A | MAT 
+[РАЗМЕРЫ]
+ S1 | размер | X7 | Y0 | X7 | Y1 
+S2 | размер | X7 | Y2 | X7 | Y1 
+S3 | размер | X7 | Y2 | X7 | Y3 
+S4 | размер | X7 | Y4 | X7 | Y3
+S5 | размер | X7 | Y4 | X7 | Y6
+S6 | размер | X7 | Y0 | X7 | Y6
+S7 | размер | 0-X1 | Y4 | X1 | Y4
+S8 | размер | X5*NMAT+x56*MAT | Y1 | X6 | Y1
+S9 | размер | 0-X7 | Y24 | X7 | Y24
+[ПРОВЕРКИ]
+# имя | условие (больше нуля = истина) | сообщение | стоп
+R8 — скругление L49 × R5 при R = RB | FK3_B*FK3_B-FK3_C | R = RB не помещается при этих размерах — уменьшите радиус
+R53 — скругление L492 × R51 при R = RB | FK5_B*FK5_B-FK5_C | R = RB не помещается при этих размерах — уменьшите радиус
+R55 — скругление L492 × R51 при R = RBV | FK7_B*FK7_B-FK7_C | R = RBV не помещается при этих размерах — уменьшите радиус`;
+
 const PACKAGE_TYPES = [
   { id: "packet", name: "Пакет",            model: MODEL_PACKET, ready: true  },
   { id: "pachka", name: "Пачка-пачка",      model: MODEL_PACHKA, ready: true  },
@@ -4914,6 +6071,7 @@ const PACKAGE_TYPES = [
   { id: "krysha", name: "Крышка-дно",         model: MODEL_KRYSHA, ready: true  },
   { id: "penal",  name: "Пенал",                model: MODEL_PENAL,  ready: true  },
   { id: "domik",  name: "Календарь-домик",      model: MODEL_DOMIK,  ready: true  },
+  { id: "skatulka", name: "Шкатулка",          model: MODEL_SKATULKA, ready: true },
 ];
 
 /* Виды ручки внутри пакета */
@@ -4930,7 +6088,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "V52 · 13122026";   // подставляется сборщиком
+const BUILD = "V53 · 14122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -4970,6 +6128,8 @@ const state = {
   p3LockDou: 0,           // Пачка-3Т: LOCKDOU — 1 или 2 язычка
   p3Clapl: 0,             // Пачка-3Т: CLAPL — прорезь в клапане
   p3Clapp: 0,             // Пачка-3Т: CLAPP — 1 перфорация, 0 нож
+  skMat: 1,               // шкатулка: 0 картон / 1 гофра
+  skTrio: 0,              // шкатулка: замков дна — 0 один, 1 два
   mat: 0,                 // 0 картон / 1 гофра
   lastSvg: null,
   showDims: false,
@@ -5025,6 +6185,7 @@ function syncTypeFields() {
   $("kryshaFields").hidden = state.typeId !== "krysha";
   $("penalFields").hidden = state.typeId !== "penal";
   $("domikFields").hidden = state.typeId !== "domik";
+  $("skatulkaFields").hidden = state.typeId !== "skatulka";
   syncKryshaFields();
   syncPenalFields();
   syncDomikFields();
@@ -5233,6 +6394,51 @@ function applyDomikLimits() {
   if (A !== null && OT !== null) {
     const cap = Math.max(1, Math.floor(A / 2) - 1);
     if (OT > cap) put("dmOT", cap);
+  }
+}
+
+/* ================= шкатулка =================
+   Два переключателя модели: MAT (картон / гофра) задаёт толщину t = 0,5 + MAT,
+   TRIO выбирает один или два замка дна. Оба уходят в модель как внешние параметры. */
+function buildSkMatSwitch() {
+  const box = $("skMatSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "Картон"], [1, "Гофра"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.setAttribute("aria-checked", String(state.skMat === v));
+    b.addEventListener("click", () => {
+      state.skMat = v;
+      buildSkMatSwitch();
+      calc();
+    });
+    box.appendChild(b);
+  }
+  const hint = $("skMatHint");
+  if (hint) hint.textContent = state.skMat
+    ? "гофра: толщина t = 1,5 мм — припуски на сгиб больше"
+    : "картон: толщина t = 0,5 мм";
+}
+
+function buildSkTrioSwitch() {
+  const box = $("skTrioSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [[0, "1"], [1, "2"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.setAttribute("aria-checked", String(state.skTrio === v));
+    b.addEventListener("click", () => {
+      state.skTrio = v;
+      buildSkTrioSwitch();
+      calc();
+    });
+    box.appendChild(b);
   }
 }
 
@@ -5828,6 +7034,14 @@ function readParams() {
       ZG: num("dmZG"), OT: num("dmOT"),
     };
   }
+  if (state.typeId === "skatulka") {
+    return {
+      A: num("skA"), B: num("skB"), H: num("skH"),
+      OTSP: num("skOTSP"),
+      RT: num("skRT"), RB: num("skRB"),
+      TRIO: state.skTrio, MAT: state.skMat,
+    };
+  }
   if (state.typeId === "penal") {
     const penal = state.pnKind === "penal";
     return {
@@ -6023,7 +7237,7 @@ function calc() {
   // Ноль — законное значение для перечислений и для KL / Zp (отступ и усиление
   // замков бывают нулевыми). Остальные размеры должны быть больше нуля.
   const ZERO_OK = new Set(["MODE", "PARTS", "FRAME", "MAT", "HD_V", "HD_N", "KL", "Zp", "TYPD", "TYPK", "TAIL_D", "SKRUGDK", "KDR", "LOCK", "LOCKDOU", "CLAPL", "CLAPP", "ZT",
-                         "SHUB", "LENTA", "LENTA_MID", "TYPBIGPERF", "HOLES", "EXTRA_HOLE"]);   // флаги пенала: ноль — законное значение
+                         "SHUB", "LENTA", "LENTA_MID", "TYPBIGPERF", "HOLES", "EXTRA_HOLE", "TRIO"]);   // флаги пенала: ноль — законное значение
   const bad = Object.entries(params)
     .filter(([k, v]) => {
       if (!Number.isFinite(v)) return true;
@@ -6055,13 +7269,15 @@ function calc() {
       return;
     }
 
-    d = new Drawing(parsed.grid, parsed.lines, parsed.circles, useParams, parsed.checks);
+    d = new Drawing(parsed.grid, parsed.lines, parsed.circles, useParams, parsed.checks, parsed.dims);
   } catch (e) {
     showError(e && e.message ? e.message : String(e));
     return;
   }
 
   state.result = d;
+  // появились [РАЗМЕРЫ] — показываем их сразу, пока пользователь сам не выключил кнопку
+  if (d.dims && d.dims.length && !state.dimsTouched) state.showDims = true;
   renderPreview(d);
   renderMetrics(d, useParams);
   renderWarnings(report);
@@ -6072,6 +7288,11 @@ function calc() {
 }
 
 function fileName(p) {
+  if (state.typeId === "skatulka") {
+    const mat = p.MAT ? "gofra" : "karton";
+    const trio = p.TRIO ? "_2zamka" : "_1zamok";
+    return `skatulka_${p.A}x${p.B}x${p.H}_${mat}${trio}.svg`;
+  }
   if (state.typeId === "krysha") {
     return state.kMode === "dno"
       ? `dno_${p.A}_${p.B}_${p.HD}.svg`
@@ -6110,18 +7331,17 @@ function fileName(p) {
 /* ---------------------------------------------------------- отрисовка */
 
 function renderPreview(d) {
-  const m = state.showDims || state.showIds ? 30 : 10;
-  let svg = d.svg({ margin: m, showGuides: false });
-  let errs = [];
-  if (state.showDims) {
-    svg = svg.replace("</svg>", dimsMarkup(d, m) + "</svg>");
-    const key = dimKey();
-    if (key) {
-      const r = pairsMarkup(d, m, key);
-      svg = svg.replace("</svg>", r.svg + "</svg>");
-      errs = r.errs;
-    }
+  let m = state.showIds ? 30 : 10;
+  let lay = null;
+  if (state.showDims && d.dims && d.dims.length) {
+    lay = d.dimsLayout();
+    const bw = d.bbox;                       // насколько размеры вылезли за габарит — на столько и окно
+    const need = Math.max(bw[0] - lay.extent[0], lay.extent[2] - bw[2],
+                          bw[1] - lay.extent[1], lay.extent[3] - bw[3]);
+    m = Math.max(m, Math.ceil(need) + 6);
   }
+  let svg = d.svg({ margin: m, showGuides: false });
+  if (lay) svg = svg.replace("</svg>", dimsOverlaySvg(d, m, lay) + "</svg>");
   if (state.showIds) svg = svg.replace("</svg>", idsMarkup(d, m) + "</svg>");
   $("previewStage").innerHTML = svg;
   state.previewMargin = m;
@@ -6129,8 +7349,11 @@ function renderPreview(d) {
   measureStageAspect();
   applyDepHighlight();      // после пересчёта SVG новый — вернуть красные линии
   const note = $("dimNote");
-  note.hidden = !errs.length;
-  note.textContent = errs.length ? "Не измерено: " + errs.join("; ") : "";
+  const hasDims = !!(d.dims && d.dims.length);
+  note.hidden = !(state.showDims && !hasDims);
+  note.textContent = state.showDims && !hasDims
+    ? "В модели нет секции [РАЗМЕРЫ] — проставлять нечего. Формат: S1 | размер | X1 | Y1 | X2 | Y2"
+    : "";
   applyZoom();
   updateDimToggle();
   if (state.autoFit) fitToView();   // пересчёт и смена параметров — чертёж снова в окне
@@ -6454,7 +7677,7 @@ function diffDrawings(base, probe) {
 /* Построить чертёж с подменёнными параметрами — не трогая то, что на экране. */
 function buildProbe(modelSrc, params) {
   const parsed = parseSrc(modelSrc);
-  return new Drawing(parsed.grid, parsed.lines, parsed.circles, params, parsed.checks);
+  return new Drawing(parsed.grid, parsed.lines, parsed.circles, params, parsed.checks, parsed.dims);
 }
 
 function modelSourceForCurrentType() {
@@ -6588,150 +7811,37 @@ function idsMarkup(d, m) {
 
 /* Размеры только для просмотра: в превью их нет в экспорте SVG/DXF.
    Габарит — снаружи листа, диаметр каждого круглого отверстия — над ним. */
-function dimsMarkup(d, m) {
+/* ------------------------------------------------------------ размеры из модели
+   Секция [РАЗМЕРЫ] задаёт, ЧТО мерить: строки оттуда не становятся отрезками, поэтому не
+   входят в длину реза и биговки, не расширяют габарит и не попадают ни в SVG, ни в PDF/EPS,
+   ни в DXF. dimsLayout() уводит размерные линии за контур и поднимает подпись на следующий
+   уровень, если числа налезают друг на друга. */
+function dimsOverlaySvg(d, m, lay) {
   const [x0, , , y1] = d.bbox;
-  const tx = (x, y) => [x - x0 + m, y1 - y + m];
-  const W = d.w, H = d.h;
-  const top = m - 12, left = m - 12;
-  const t = (x) => fmt1(x);
-  let s = '<g class="dims" fill="#1e293b" stroke="#1e293b" stroke-width="0.3" font-family="sans-serif">';
-  s += `<line x1="${m}" y1="${top}" x2="${m + W}" y2="${top}"/>`;
-  s += `<line x1="${m}" y1="${top - 2}" x2="${m}" y2="${m - 1}"/>`;
-  s += `<line x1="${m + W}" y1="${top - 2}" x2="${m + W}" y2="${m - 1}"/>`;
-  s += `<text x="${m + W / 2}" y="${top - 2}" font-size="8" text-anchor="middle" stroke="none">${t(W)} мм</text>`;
-  s += `<line x1="${left}" y1="${m}" x2="${left}" y2="${m + H}"/>`;
-  s += `<line x1="${left - 2}" y1="${m}" x2="${m - 1}" y2="${m}"/>`;
-  s += `<line x1="${left - 2}" y1="${m + H}" x2="${m - 1}" y2="${m + H}"/>`;
-  s += `<text transform="translate(${left - 2},${m + H / 2}) rotate(-90)" font-size="8" text-anchor="middle" stroke="none">${t(H)} мм</text>`;
-  for (const sg of d.segments) {
-    if (sg.kind !== "arc" || !sg.full) continue;
-    const c = tx(sg.c[0], sg.c[1]);
-    s += `<text x="${c[0]}" y="${c[1] - sg.r - 1.5}" font-size="6" text-anchor="middle" stroke="none">Ø${t(2 * sg.r)}</text>`;
-  }
-  return s + "</g>";
-}
-
-const DIM_PAIRS = {
-  packet: ["L5-L7", "L4-L1", "L7-L8", "L5-X0"],
-  pachkaA: ["L32-L33", "L33-L47", "L102-L111", "L34-L8"],
-  pachkaB: ["L34-L8", "L32-L33", "L33-L47", "L105-L105Y"],
-  krysha: ["L1-1#X", "L3-3#Y", "L17-L18"],
-  penal: ["L27-27#X", "L28-28#Y", "L25-L24", "L23-L24"],
-  obech: ["L91-L92", "L92-L93", "L87-L85", "L89-L95"],
-  shub: ["L91-L92", "L92-L93", "L87-L204", "L199-L204", "L89-L200"]
-};
-
-function dimKey() {
-  if (state.typeId === "packet") return "packet";
-  if (state.typeId === "pachka") return state.pachkaType === "B" ? "pachkaB" : "pachkaA";
-  if (state.typeId === "krysha") return "krysha";
-  if (state.typeId === "penal") return state.pnKind === "obech" ? (state.pnShub === 1 ? "shub" : "obech") : "penal";
-  return null;
-}
-
-function segGeom(d, id) {
-  const sg = d.segments.find((s) => String(s.id) === id);
-  if (!sg || sg.kind !== "line") return null;
-  if (Math.abs(sg.a[1] - sg.b[1]) < 1e-6) return { o: "h", v: sg.a[1], sg };
-  if (Math.abs(sg.a[0] - sg.b[0]) < 1e-6) return { o: "v", v: sg.a[0], sg };
-  return { o: "x", sg };
-}
-
-function pairsMarkup(d, m, key) {
-  const [x0, , , y1] = d.bbox;
-  const tx = (x, y) => [x - x0 + m, y1 - y + m];
-  const f = (p) => p.toFixed(2);
-  const errs = [];
-  const placed = [];
-  const GAP = 8, STEP = 6, MAX = 20;
-  const lineM = (x1, y1_, x2, y2_) => {
-    const a = tx(x1, y1_), b = tx(x2, y2_);
-    return `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}"/>`;
-  };
-  const textM = (x, y, label, rot) => {
-    const p = tx(x, y);
-    const tr = rot ? ` transform="rotate(${rot} ${f(p[0])} ${f(p[1])})"` : "";
-    return `<text x="${f(p[0])}" y="${f(p[1])}" font-size="7" font-weight="700" text-anchor="middle" stroke="none"${tr}>${label}</text>`;
-  };
-  const textBox = (x, y, label, rot) => {
-    const L = label.length * 4.2;
-    if (!rot) return [x - L / 2, y - 0.5, x + L / 2, y + 6];
-    return rot < 0 ? [x - 6.5, y - L / 2, x + 0.5, y + L / 2] : [x - 0.5, y - L / 2, x + 6.5, y + L / 2];
-  };
-  const union = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])];
-  const place = (makers) => {
-    for (const mk of makers) {
-      for (let k = 0; k < MAX; k++) {
-        const it = mk(GAP + k * STEP);
-        if (!placed.some((q) => it.box[0] < q[2] && it.box[2] > q[0] && it.box[1] < q[3] && it.box[3] > q[1])) {
-          placed.push(it.box);
-          return it.svg;
-        }
-      }
-    }
-    const it = makers[0](GAP + (MAX - 1) * STEP);
-    placed.push(it.box);
-    return it.svg;
-  };
-  const vDim = (anchors, ticks, label) => place([1, -1].map((dir) => (off) => {
-    const ext = (a) => (dir > 0 ? a.top : a.bot);
-    const base = dir > 0 ? Math.max(...anchors.map(ext)) : Math.min(...anchors.map(ext));
-    const yd = base + dir * off;
-    const xs = [...anchors.map((a) => a.x), ...ticks];
-    const x1 = Math.min(...xs), x2 = Math.max(...xs), cx = (x1 + x2) / 2;
-    const ty = dir > 0 ? yd + 1.5 : yd - 7.5;
-    let svg = lineM(x1, yd, x2, yd);
-    for (const a of anchors) svg += lineM(a.x, ext(a), a.x, yd + dir);
-    for (const t of ticks) svg += lineM(t, yd - 1, t, yd + 1);
-    svg += textM(cx, ty, label, 0);
-    const lo = Math.min(yd, ...anchors.map(ext)), hi = Math.max(yd, ...anchors.map(ext));
-    return { svg, box: union([x1, lo, x2, hi], textBox(cx, ty, label, 0)) };
-  }));
-  const hDim = (anchors, label) => place([-1, 1].map((dir) => (off) => {
-    const ext = (a) => (dir < 0 ? a.left : a.right);
-    const base = dir < 0 ? Math.min(...anchors.map(ext)) : Math.max(...anchors.map(ext));
-    const xd = base + dir * off;
-    const ys = anchors.map((a) => a.y), y1_ = Math.min(...ys), y2_ = Math.max(...ys), cy = (y1_ + y2_) / 2;
-    const tx0 = xd + dir * 2, rot = dir < 0 ? -90 : 90;
-    let svg = lineM(xd, y1_, xd, y2_);
-    for (const a of anchors) svg += lineM(ext(a), a.y, xd + dir, a.y);
-    svg += textM(tx0, cy, label, rot);
-    const xl = Math.min(xd, ...anchors.map(ext)), xh = Math.max(xd, ...anchors.map(ext));
-    return { svg, box: union([xl, y1_, xh, y2_], textBox(tx0, cy, label, rot)) };
-  }));
-  const mnx = (g) => Math.min(g.sg.a[0], g.sg.b[0]), mxx = (g) => Math.max(g.sg.a[0], g.sg.b[0]);
-  const mny = (g) => Math.min(g.sg.a[1], g.sg.b[1]), mxy = (g) => Math.max(g.sg.a[1], g.sg.b[1]);
-  let s = "";
-  for (const spec of DIM_PAIRS[key]) {
-    const parts = spec.split("-");
-    if (parts.length !== 2) { errs.push(spec + ": одиночный размер пока не реализован"); continue; }
-    const pa = parts[0].trim().replace(/^L/, ""), pb = parts[1].trim().replace(/^L/, "");
-    const A = segGeom(d, pa);
-    if (!A) { errs.push(spec + ": нет линии " + pa); continue; }
-    if (pb === "X0") {
-      if (A.o !== "v") { errs.push(spec + ": линия не вертикальная"); continue; }
-      const xa = A.v, xb = d.var("X0");
-      s += vDim([{ x: xa, top: mxy(A), bot: mny(A) }], [xb], Math.abs(xa - xb).toFixed(1) + " мм");
-      continue;
-    }
-    const B = segGeom(d, pb);
-    if (!B) { errs.push(spec + ": нет линии " + pb); continue; }
-    if (A.o === "h" && B.o === "h") {
-      const va = A.v, vb = B.v;
-      s += hDim([{ y: va, left: mnx(A), right: mxx(A) }, { y: vb, left: mnx(B), right: mxx(B) }], Math.abs(va - vb).toFixed(1) + " мм");
-    } else if (A.o === "v" && B.o === "v") {
-      const xa = A.v, xb = B.v;
-      s += vDim([{ x: xa, top: mxy(A), bot: mny(A) }, { x: xb, top: mxy(B), bot: mny(B) }], [], Math.abs(xa - xb).toFixed(1) + " мм");
+  const T = (p) => [p[0] - x0 + m, y1 - p[1] + m];
+  const f = (v) => v.toFixed(2);
+  const el = [];
+  for (const pr of lay.prims) {
+    if (pr.k === "line") {
+      const a = T(pr.a), b = T(pr.b);
+      el.push(`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#0f172a" stroke-width="0.25" fill="none"/>`);
     } else {
-      errs.push(spec + ": линии не параллельны осям X или Y");
+      const p = T(pr.p);
+      const rot = pr.rot ? ` transform="rotate(${f(-pr.rot)} ${f(p[0])} ${f(p[1])})"` : "";
+      el.push(`<text x="${f(p[0])}" y="${f(p[1])}" font-family="sans-serif" font-size="3.6" font-weight="600" `
+        + `text-anchor="middle" dominant-baseline="middle" fill="#0f172a" stroke="#fff" stroke-width="0.8" `
+        + `paint-order="stroke"${rot}>${esc(pr.text)}</text>`);
     }
   }
-  return { svg: '<g class="pairdims" fill="#1e293b" stroke="#1e293b" stroke-width="0.3" font-family="sans-serif">' + s + "</g>", errs, boxes: placed };
+  return `<g id="modelDims" data-role="dimensions">${el.join("")}</g>`;
 }
 
 function updateDimToggle() {
   const b = $("dimToggle");
-  b.disabled = !state.result;
+  b.disabled = !state.result || !(state.result.dims && state.result.dims.length);
+  b.title = b.disabled && state.result
+    ? "В модели нет секции [РАЗМЕРЫ]"
+    : "Показать размеры из секции [РАЗМЕРЫ]";
   b.textContent = state.showDims ? "Скрыть размеры" : "Размеры";
   b.setAttribute("aria-pressed", String(!!state.showDims));
   b.classList.toggle("on", !!state.showDims);
@@ -6860,10 +7970,35 @@ function renderMetricsPenal(d) {
   show("metricsCard");
 }
 
+/* Шкатулка: свои показатели — в модели нет рамки вырубки, а люверы
+   и шаг отверстий к ней не относятся. */
+function renderMetricsSkatulka(d) {
+  const creaseLen = d.total("crease"), cutLen = d.total("cut");
+  const perfLen = d.total("perfo") + d.total("perf");
+  const knives = creaseLen + cutLen + perfLen;
+  const area = (d.w * d.h) / 1e6;
+  const cells = [
+    { k: "Габарит в развороте", v: `${fmt1(d.w)} \u00d7 ${fmt1(d.h)}`, u: "мм", hl: true, n: "ширина \u00d7 высота листа" },
+    { k: "Длина биговки", v: fmt0(creaseLen), u: "мм", n: `${d.count("crease")} линий` },
+    { k: "Длина реза", v: fmt0(cutLen), u: "мм", n: `${d.count("cut")} линий` },
+    { k: "Общая длина ножей", v: fmt0(knives), u: "мм", hl: true, n: "биговка + рез + перфорация" },
+    { k: "Площадь заготовки", v: area.toFixed(3), u: "м²", n: "по габариту заготовки" },
+  ];
+  state.metricsCells = cells;
+  $("metrics").innerHTML = cells.map((c) => `
+    <div class="metric${c.hl ? " hl" : ""}">
+      <div class="k">${esc(c.k)}</div>
+      <div class="v"><span>${esc(c.v)}</span>${c.u ? `<small>${esc(c.u)}</small>` : ""}</div>
+      ${c.n ? `<div class="n">${esc(c.n)}</div>` : ""}
+    </div>`).join("");
+  show("metricsCard");
+}
+
 function renderMetrics(d, p) {
   if (state.typeId === "krysha") return renderMetricsKrysha(d);
   if (state.typeId === "penal") return renderMetricsPenal(d);
   if (state.typeId === "domik") return renderMetricsPenal(d);
+  if (state.typeId === "skatulka") return renderMetricsSkatulka(d);
   // Пачка-ЛХ и Пачка-пачка считаются одинаково (биговки, резы, площадь)
   const creaseLen = d.total("crease");
   const creaseCount = d.count("crease");
@@ -7311,6 +8446,7 @@ const EXPORT_BOX = {
   krysha: "kryshaFields",
   penal: "penalFields",
   domik: "domikFields",
+  skatulka: "skatulkaFields",
 };
 
 function exportFlags() {
@@ -7322,6 +8458,7 @@ function exportFlags() {
                               clapl: state.p3Clapl, clapp: state.p3Clapp };
     case "krysha":   return { kind: state.kMode };
     case "domik":    return { kind: state.dmKind };
+    case "skatulka": return { mat: state.skMat, trio: state.skTrio };
     case "penal":    return { kind: state.pnKind, bigperf: state.pnBP, shub: state.pnShub,
                               holes: state.pnHoles, extra: state.pnExtra,
                               lenta: state.pnLenta, lentamid: state.pnMid };
@@ -7471,6 +8608,11 @@ function applyParamsCode(text, opts) {
       onWord("kind", (v) => { if (DOMIK_BLOCKS[v]) state.dmKind = v; });
       buildDmKindSwitch();
       syncDomikFields();
+    } else if (state.typeId === "skatulka") {
+      onFlag("mat", (v) => { state.skMat = v ? 1 : 0; });
+      onFlag("trio", (v) => { state.skTrio = v ? 1 : 0; });
+      buildSkMatSwitch();
+      buildSkTrioSwitch();
     }
 
     // числовые поля — по id из ALL_INPUTS, регистр ключа не важен
@@ -7657,6 +8799,8 @@ buildPartsSwitch();
 buildKbSwitch();
 buildPenalSwitches();
 buildDmKindSwitch();
+buildSkMatSwitch();
+buildSkTrioSwitch();
 buildFrameSwitch();
 buildModeSelect();
 buildPachkaTypeSwitch();
@@ -7682,6 +8826,7 @@ $("dlPdf").addEventListener("click", downloadPdf);
 $("dlEps").addEventListener("click", downloadEps);
 $("dimToggle").addEventListener("click", () => {
   state.showDims = !state.showDims;
+  state.dimsTouched = true;
   if (state.result) renderPreview(state.result);
   updateDimToggle();
 });
@@ -7822,6 +8967,12 @@ const LIMITS = {
   pZp: 0,    // усиление замков — ноль допустим
   pHDV: 1,
   pHDN: 1,
+  skA: 40,   // шкатулка: длина
+  skB: 40,   // шкатулка: ширина
+  skH: 10,   // шкатулка: высота дна
+  skOTSP: 1, // отступ внутреннего клапана крышки
+  skRT: 1.5, // скругление клапана крышки
+  skRB: 1.5, // скругление замка крышки
 };
 
 /* Подтянуть одно поле к минимуму. true — если значение изменилось. */
@@ -7852,7 +9003,8 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "p3A", "p3D", "p3B", "p3E", "p3H", "p3Z", "p3ZT", "p3KL", "p3ZF",
                     "p3HDV", "p3WL", "p3ZL", "p3RWZ",
                     "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF",
-                    "dmA", "dmB", "dmH", "dmD", "dmT1", "dmT2", "dmZG", "dmOT"];
+                    "dmA", "dmB", "dmH", "dmD", "dmT1", "dmT2", "dmZG", "dmOT",
+                    "skA", "skB", "skH", "skOTSP", "skRT", "skRB"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
 function hasEmptyField() {
