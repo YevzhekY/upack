@@ -29,7 +29,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Готовальня V60 — SYNTX</title>
+<title>Готовальня V61 — SYNTX</title>
 <meta name="theme-color" content="#dfdedb">
 <meta name="color-scheme" content="light">
 <!-- шрифты: Mona Sans + Geist Mono (пара из tasteskill). Без сети работает фолбэк system-ui -->
@@ -790,7 +790,7 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
   <div class="brand">
     <svg class="logo" viewBox="0 0 510 510" role="img" aria-label="Логотип"><circle cx="254.5" cy="254.5" r="237.5" fill="#fff"/><path fill="#2556D6" fill-rule="evenodd" d="M470.7 140.3 L457.2 146.2 L397.2 181.2 L397.0 336.0 L389.5 341.8 L262.2 415.2 L263.2 498.8 L280.6 497.6 L314.5 491.5 L341.1 483.2 L372.4 468.7 L390.8 457.5 L419.4 435.0 L441.3 412.3 L464.6 379.5 L477.2 355.5 L487.4 328.8 L495.6 295.0 L498.8 264.2 L497.7 229.1 L493.6 203.5 L482.6 166.5 Z M247.5 112.2 L142.2 172.2 L127.2 182.2 L128.0 319.2 L247.5 250.5 Z"/><path fill="#2B2A28" fill-rule="evenodd" d="M51.2 130.2 L47.2 136.2 L45.2 141.8 L110.5 179 L113 181.8 L113.2 336.5 L247.8 414.2 L248 492 L246.8 493.2 L241 493.5 L268.8 493.5 L263 493.2 L261.8 492 L262 415.2 L269.2 410 L396.5 336.5 L396.8 181.8 L401.2 178 L462.8 142.8 L465.5 143.2 L459.5 131.2 L457.5 130 L389.8 169 L256 92 L251.2 93.2 L120 169 Z M254.8 262.8 L375.5 332.5 L373.5 334.8 L255 403 L134.2 332.8 Z M247.5 112 L247.8 250.5 L245.5 252.8 L129.5 319.8 L127.2 319.8 L127 181.2 L214.2 130 Z M262.5 111.2 L380.5 179 L382.8 181.2 L382.2 320.5 L262 251.5 Z"/><circle cx="254.5" cy="254.5" r="246.0" fill="none" stroke="#2B2A28" stroke-width="17.0"/></svg>
     <div>
-      <h1>Готовальня <span class="ver">V60</span></h1>
+      <h1>Готовальня <span class="ver">V61</span></h1>
     </div>
   </div>
   <div class="topbar-right">
@@ -1470,6 +1470,50 @@ input[type="number"]:disabled { background: var(--card-2); color: var(--ink-3); 
       </div>
 
       <p class="hint">A и B — внутренние размеры дна; толщину материала модель добавляет сама (t = 0,5 картон / 1,5 гофра).</p>
+
+    </div>
+
+
+    <!-- ================= ГОФРОКОРОБ ================= -->
+    <div id="gofrokorobFields" hidden>
+
+      <div class="field">
+        <label class="lbl">Сборка</label>
+        <div class="segmented row" id="gkKindSwitch" role="radiogroup"></div>
+        <p class="hint" id="gkKindHint"></p>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="gkA">Длина <span class="unit">A, мм</span></label>
+          <input id="gkA" type="number" inputmode="decimal" min="100" step="1" value="300">
+        </div>
+        <div class="field">
+          <label class="lbl" for="gkB">Ширина <span class="unit">B, мм</span></label>
+          <input id="gkB" type="number" inputmode="decimal" min="60" step="1" value="200">
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="gkH">Высота <span class="unit">H, мм</span></label>
+          <input id="gkH" type="number" inputmode="decimal" min="100" step="1" value="200">
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" for="gkEZHIK">Расстояние между ёжиками <span class="unit">EZHIK, мм</span></label>
+          <input id="gkEZHIK" type="number" inputmode="decimal" min="15" max="40" step="1" value="20">
+        </div>
+        <div class="field">
+          <label class="lbl" for="gkEZHIK_S">Длина ёжика <span class="unit">EZHIK_S, мм</span></label>
+          <input id="gkEZHIK_S" type="number" inputmode="decimal" min="20" max="40" step="1" value="30">
+        </div>
+      </div>
+      <p class="hint">Ёжики — перфорация на клапане склейки: расстояние 15–40 мм, длина 20–40 мм.</p>
 
     </div>
 
@@ -6673,6 +6717,346 @@ R8 — скругление L49 × R5 при R = RB | FK3_B*FK3_B-FK3_C | R = RB
 R53 — скругление L492 × R51 при R = RB | FK5_B*FK5_B-FK5_C | R = RB не помещается при этих размерах — уменьшите радиус
 R55 — скругление L492 × R51 при R = RBV | FK7_B*FK7_B-FK7_C | R = RBV не помещается при этих размерах — уменьшите радиус`;
 
+/* ============================================================
+   ГОФРОКОРОБ — гофрокороб с клапаном сверху, одна или две части в ряд.
+   Импорт из «Лекала» как есть: блок %%PACKMODEL — описание интерфейса (движок его пропускает),
+   ниже — DSL ровно как его считает движок. Внешние: A, B, H, EZHIK, EZHIK_S.
+   Блоки модели: ОДНА ЧАСТЬ / ДВЕ ЧАСТИ — выбираются переключателем «Сборка».
+   ============================================================ */
+const MODEL_GOFROKOROB = `# ============================================================
+#  ЭКСПОРТ ИЗ «ЛЕКАЛА» — для внедрения в «Готовальню»
+#  Коробка: Гофрокороб   (id: gofrokorob)
+#  Выгружено: 2026-12-23 13:00:49
+# ============================================================
+#
+#  Блок %%PACKMODEL … %%END — описание интерфейса: название,
+#  переключатели, подписи полей, пределы, авто-правила (JSON).
+#  Ниже — сама модель в DSL, ровно как её видит движок.
+#
+%%PACKMODEL 1
+{
+  "format": "packmodel/1",
+  "name": "Гофрокороб",
+  "id": "gofrokorob",
+  "note": "",
+  "exported": "2026-12-23 13:00:49",
+  "blocks": [
+    "ОДНА ЧАСТЬ",
+    "ДВЕ ЧАСТИ"
+  ],
+  "readouts": [
+    "EZHIK_HH",
+    "EZHIK_HN",
+    "EZHIK_RAZ",
+    "EZHIK_MAX"
+  ],
+  "buttons": [],
+  "params": {
+    "A": {
+      "label": "длина",
+      "min": 100,
+      "step": 1
+    },
+    "B": {
+      "label": "ширина",
+      "min": 60,
+      "step": 1
+    },
+    "H": {
+      "label": "Высота",
+      "min": 100,
+      "step": 1
+    },
+    "EZHIK": {
+      "label": "растояние",
+      "min": 15,
+      "step": 1
+    },
+    "EZHIK_S": {
+      "label": "длина ежика",
+      "min": 20,
+      "step": 1
+    }
+  },
+  "limits": [
+    {
+      "key": "EZHIK_S",
+      "min": 20,
+      "max": 40
+    },
+    {
+      "key": "EZHIK",
+      "min": 15,
+      "max": 40
+    }
+  ],
+  "auto": [],
+  "values": {
+    "A": 300,
+    "B": 200,
+    "H": 200,
+    "EZHIK": 20,
+    "EZHIK_S": 30
+  }
+}
+%%END
+
+# ============================================================
+#  ШАБЛОН — простая коробка с клапаном сверху
+# ============================================================
+#
+#  Как читать модель:
+#    A = ?      # =120 ; длина
+#      «?»     — значение приходит из поля на странице
+#      «=120»  — что подставить по умолчанию
+#      «; …»   — подпись поля
+#      «; Текст @EXPR» — кнопка-подсказка: подставит EXPR
+#
+#  Секции: [СЕТКА] — переменные, [ЛИНИИ], [ОКРУЖНОСТИ], [ПРОВЕРКИ].
+#  Линия:  L1 | рез | X1 | Y1 | X2 | Y2 | [условие] | [не зеркалить] | [цикл]
+#  Дуга:   R1 | рез | Xc | Yc | R  | угол1 | угол2 | [условие] | [не зеркалить] | [цикл]
+#  Цикл — последнее i (копии i = 0…N): 5 → 6 копий, пусто или 0 → одна линия.
+#  В клетках координат и условия строки с циклом можно писать i — у каждой строки свой i.
+#  Потолок — 500 копий на строку; через @ на строку с циклом ссылаться нельзя.
+#  Типы:   рез | биговка | ёжик | перфорация | направляющая
+#
+#  Размеры (необязательная секция, на чертёж и в счёт не идут):
+#    [РАЗМЕРЫ]
+#    S1 | размер | X1 | Y1 | X2 | Y2 | [условие]
+#    значение = расстояние между точками; подпись ставится СНАРУЖИ контура,
+#    а если числа налезают — поднимается на следующий уровень. В DXF/SVG/PDF/EPS не выгружается.
+#
+#  Условия в выражениях (v7):
+#    FKR = IF(X2 > X1, 1, 0)     1 если X2 больше X1, иначе 0
+#    FKR = X2 > X1               то же самое короче
+#    сравнения:  >  <  >=  <=  =  <>  ==  !=
+#    связки:     IF(X2 > X1 AND H > 10, 100, 20)   AND / OR
+#    ветвь, которую не выбрали, не считается: IF(Y2 > Y1, Y2-Y1, 1) не делит на ноль
+#
+#  Ссылки на чужие точки и размеры (@ — обязателен):
+#    @L1.S / @L1.E          начало и конец линии — целиком, в клетку пары (вторая клетка пустая)
+#    @L1.S.x / @L1.S.y      та же точка по отдельности — для формул
+#    @R5.C / @R5.S / @R5.E  центр, начало и конец дуги
+#    @R5.C.x / @R5.C.y      центр дуги по отдельности — для формул
+#    @R5.R                  радиус дуги
+#    к точке можно прибавить смещение: @R5.C+(10,0)
+#
+#  Кнопка «Экспорт» в шапке выгружает этот файл целиком:
+#  описание коробки + текст модели — его и отправляй мне.
+# ============================================================
+
+[СЕТКА]
+A   = ?   # =300 ; длина
+B   = ?   # =200  ; ширина
+H   = ?   # =200  ; высота
+EZHIK    = ?       # =10  ; Минимальное 10
+EZHIK_S    = ?       # =30  ; Минимальное 10
+
+t=3
+
+X0 = 0
+X1 =30
+X2 = X1+A+t
+X3 = X2+B+t
+X4 = X3+A+t
+X5=X4+B
+
+X11=X1+t
+
+Y0 = 0
+Y1 = (B+t)/2
+Y2=Y1+H+t
+Y3 = Y2+(B+t)/2
+Y11=Y1+15
+Y12=Y2-15
+# --- усеч L40: конец E → ближайшее пересечение (R = L14) ---
+TR1_AX = X1
+TR1_AY = Y1
+TR1_BX = X1
+TR1_BY = Y2
+TR1_L = DIST(TR1_AX,TR1_AY,TR1_BX,TR1_BY)
+TR1_UX = (TR1_BX-TR1_AX)/TR1_L
+TR1_UY = (TR1_BY-TR1_AY)/TR1_L
+#    вариант 1: L14 (линия), 1.36 мм от конца
+TR1_K1_CX = X0
+TR1_K1_CY = Y12
+TR1_K1_DX = X11
+TR1_K1_DY = Y2
+TR1_K1_VX = TR1_K1_DX-TR1_K1_CX
+TR1_K1_VY = TR1_K1_DY-TR1_K1_CY
+TR1_K1_DN = TR1_UX*TR1_K1_VY-TR1_UY*TR1_K1_VX
+TR1_K1_T = IF(ABS(TR1_K1_DN)>0.000001,((TR1_K1_CX-TR1_AX)*TR1_K1_VY-(TR1_K1_CY-TR1_AY)*TR1_K1_VX)/TR1_K1_DN,(0-1000000))
+#    вариант 2: L12 (линия), 101.64 мм от конца
+TR1_K2_CX = X0
+TR1_K2_CY = Y11
+TR1_K2_DX = X11
+TR1_K2_DY = Y1
+TR1_K2_VX = TR1_K2_DX-TR1_K2_CX
+TR1_K2_VY = TR1_K2_DY-TR1_K2_CY
+TR1_K2_DN = TR1_UX*TR1_K2_VY-TR1_UY*TR1_K2_VX
+TR1_K2_T = IF(ABS(TR1_K2_DN)>0.000001,((TR1_K2_CX-TR1_AX)*TR1_K2_VY-(TR1_K2_CY-TR1_AY)*TR1_K2_VX)/TR1_K2_DN,(0-1000000))
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR1_TM = MAX(TR1_K1_T,TR1_K2_T)
+TR1_X = IF(TR1_TM<0,TR1_BX,TR1_AX+TR1_TM*TR1_UX)
+TR1_Y = IF(TR1_TM<0,TR1_BY,TR1_AY+TR1_TM*TR1_UY)
+# --- усеч L40: конец S → ближайшее пересечение (R = L12) ---
+TR2_AX = X1
+TR2_AY = Y1
+TR2_BX = TR1_X
+TR2_BY = TR1_Y
+TR2_L = DIST(TR2_AX,TR2_AY,TR2_BX,TR2_BY)
+TR2_UX = (TR2_BX-TR2_AX)/TR2_L
+TR2_UY = (TR2_BY-TR2_AY)/TR2_L
+#    вариант 1: L12 (линия), 1.36 мм от конца
+TR2_K1_CX = X0
+TR2_K1_CY = Y11
+TR2_K1_DX = X11
+TR2_K1_DY = Y1
+TR2_K1_VX = TR2_K1_DX-TR2_K1_CX
+TR2_K1_VY = TR2_K1_DY-TR2_K1_CY
+TR2_K1_DN = TR2_UX*TR2_K1_VY-TR2_UY*TR2_K1_VX
+TR2_K1_T = IF(ABS(TR2_K1_DN)>0.000001,((TR2_K1_CX-TR2_AX)*TR2_K1_VY-(TR2_K1_CY-TR2_AY)*TR2_K1_VX)/TR2_K1_DN,1000000)
+#    ближе к концу — значит режет оно; если объектов несколько, побеждает ближайший
+TR2_TM = TR2_K1_T
+TR2_X = IF(TR2_TM>TR2_L,TR2_AX,TR2_AX+TR2_TM*TR2_UX)
+TR2_Y = IF(TR2_TM>TR2_L,TR2_AY,TR2_AY+TR2_TM*TR2_UY)
+
+EZHIK_HH=SQRT((EZHIK_S*EZHIK_S)-18*18)
+EZHIK_HN=EZHIK_S*(EZHIK/18)
+EZHIK_RAZ = ROUND((H-30-EZHIK_HH)/EZHIK_HN)
+EZHIK_MAX=IF(EZHIK_HN*EZHIK_RAZ>H-30-EZHIK_HH,(EZHIK_RAZ-1), (EZHIK_RAZ) )
+
+[ЛИНИИ]
+L1000 | ежик| X1-6 | Y2-11-((H-30-EZHIK_HH)/EZHIK_MAX)*I | X1-24 | Y2-11-EZHIK_HH-((H-30-EZHIK_HH)/EZHIK_MAX)*I | EZHIK_MAX>0 |1| EZHIK_MAX
+#@ОДНА ЧАСТЬ
+L1 | рез     | X1+T | Y0 | X2-T | Y0
+L2 | рез     | X1+T | Y3 | X2-T | Y3
+L3 | рез     | X2+T | Y0 | X3-T | Y0
+L4 | рез     | X2+T | Y3 | X3-T | Y3
+
+
+
+
+L11 | рез     | X11 | Y0 | X11 | Y1
+L15 | рез     | X11 | Y3 | X11 | Y2
+L13 | рез     | X0 | Y11 | X0| Y12
+L12 | рез     | X0 | Y11 | X11 | Y1
+L14 | рез     | X0 | Y12 | X11 | Y2
+
+L16 | рез     | X2-t | Y3 | X2-t | Y2
+L17 | рез     | X2-t | Y0 | X2-t | Y1
+L18 | рез     | X2+t | Y3 | X2+t | Y2
+L19 | рез     | X2+t | Y0 | X2+t | Y1
+
+L20 | рез     | X3-t | Y3 | X3-t | Y0
+
+
+
+
+L31 | БИГОВКА | X1+T | Y1 | X2-T | Y1
+L32 | БИГОВКА | X1+T | Y2 | X2-T | Y2
+L33 | БИГОВКА | X2+T | Y1 | X3-T | Y1
+L34 | БИГОВКА | X2+T | Y2 | X3-T | Y2
+
+
+L40 | БИГОВКА | TR2_X | TR2_Y | TR1_X | TR1_Y 
+L41 | БИГОВКА | X2 | Y1+t | X2 | Y2-t
+
+#@/ОДНА ЧАСТЬ
+
+#@ДВЕ ЧАСТИ
+L1 | рез     | X1+T | Y0 | X2-T | Y0
+L2 | рез     | X1+T | Y3 | X2-T | Y3
+L3 | рез     | X2+T | Y0 | X3-T | Y0
+L4 | рез     | X2+T | Y3 | X3-T | Y3
+L5 | рез     | X3+T | Y0 | X4-T | Y0
+L6 | рез     | X3+T | Y3 | X4-T | Y3
+L7 | рез     | X4+T | Y0 | X5 | Y0
+L8 | рез     | X4+T | Y3 | X5 | Y3
+
+L10 | рез     | X5 | Y0 | X5 | Y3
+
+L11 | рез     | X11 | Y0 | X11 | Y1
+L15 | рез     | X11 | Y3 | X11 | Y2
+L13 | рез     | X0 | Y11 | X0| Y12
+L12 | рез     | X0 | Y11 | X11 | Y1
+L14 | рез     | X0 | Y12 | X11 | Y2
+
+L16 | рез     | X2-t | Y3 | X2-t | Y2
+L17 | рез     | X2-t | Y0 | X2-t | Y1
+L18 | рез     | X2+t | Y3 | X2+t | Y2
+L19 | рез     | X2+t | Y0 | X2+t | Y1
+
+L20 | рез     | X3-t | Y3 | X3-t | Y2
+L21 | рез     | X3-t | Y0 | X3-t | Y1
+L22 | рез     | X3+t | Y3 | X3+t | Y2
+L23 | рез     | X3+t | Y0 | X3+t | Y1
+
+L24 | рез     | X4-t | Y3 | X4-t | Y2
+L25 | рез     | X4-t | Y0 | X4-t | Y1
+L26 | рез     | X4+t | Y3 | X4+t | Y2
+L27 | рез     | X4+t | Y0 | X4+t | Y1
+
+L31 | БИГОВКА | X1+T | Y1 | X2-T | Y1
+L32 | БИГОВКА | X1+T | Y2 | X2-T | Y2
+L33 | БИГОВКА | X2+T | Y1 | X3-T | Y1
+L34 | БИГОВКА | X2+T | Y2 | X3-T | Y2
+L35 | БИГОВКА | X3+T | Y1 | X4-T | Y1
+L36 | БИГОВКА | X3+T | Y2 | X4-T | Y2
+L37 | БИГОВКА | X4+T | Y1 | X5 | Y1
+L38 | БИГОВКА | X4+T | Y2 | X5 | Y2
+
+L40 | БИГОВКА | TR2_X | TR2_Y | TR1_X | TR1_Y 
+L41 | БИГОВКА | X2 | Y1+t | X2 | Y2-t
+L42 | БИГОВКА | X3 | Y1+t | X3 | Y2-t
+L43 | БИГОВКА | X4 | Y1+t | X4 | Y2-t
+
+#@/ДВЕ ЧАСТИ
+
+[ОКРУЖНОСТИ]
+
+#@ОДНА ЧАСТЬ
+R0 | рез | X2|Y1|t|0|180
+R1 | рез | X2|Y2|t|180|0
+
+
+#@/ОДНА ЧАСТЬ
+
+#@ДВЕ ЧАСТИ
+R0 | рез | X2|Y1|t|0|180
+R1 | рез | X2|Y2|t|180|0
+R2 | рез | X3|Y1|t|0|180
+R3 | рез | X3|Y2|t|180|0
+R4 | рез | X4|Y1|t|0|180
+R5 | рез | X4|Y2|t|180|0
+
+#@/ДВЕ ЧАСТИ
+
+[РАЗМЕРЫ]
+#@ОДНА ЧАСТЬ
+ S0 | размер | X0 | Y3 | X1 | Y3 |
+ S1 | размер | X1 | Y3 | X2 | Y3 |
+ S2 | размер | X2 | Y3 | X3-t | Y3 |
+S3 | размер | X0 | Y3 | X3-t | Y3 |
+S4 | размер | X0 | Y3 | X0 | Y2 |
+S5 | размер | X0 | Y1 | X0 | Y2 |
+S6 | размер | X0 | Y0 | X0 | Y3 |
+#@/ОДНА ЧАСТЬ
+
+#@ДВЕ ЧАСТИ
+ S0 | размер | X0 | Y3 | X1 | Y3 |
+ S1 | размер | X1 | Y3 | X2 | Y3 |
+ S2 | размер | X2 | Y3 | X3 | Y3 |
+S3 | размер | X0 | Y3 | X5 | Y3 |
+S4 | размер | X0 | Y3 | X0 | Y2 |
+S5 | размер | X0 | Y1 | X0 | Y2 |
+S6 | размер | X0 | Y0 | X0 | Y3 |
+#@/ДВЕ ЧАСТИ
+
+
+[ПРОВЕРКИ]
+Длина больше нуля | A-1 | A должна быть больше 1 мм | 1`;
+
 const PACKAGE_TYPES = [
   { id: "packet", name: "Пакет",            model: MODEL_PACKET, ready: true  },
   { id: "pachka", name: "Пачка-пачка",      model: MODEL_PACHKA, ready: true  },
@@ -6682,6 +7066,7 @@ const PACKAGE_TYPES = [
   { id: "penal",  name: "Пенал",                model: MODEL_PENAL,  ready: true  },
   { id: "domik",  name: "Календарь-домик",      model: MODEL_DOMIK,  ready: true  },
   { id: "skatulka", name: "Шкатулка",          model: MODEL_SKATULKA, ready: true },
+  { id: "gofrokorob", name: "Гофрокороб",      model: MODEL_GOFROKOROB, ready: true },
 ];
 
 /* Виды ручки внутри пакета */
@@ -6698,7 +7083,7 @@ const HANDLE_MODES = [
    Модель берётся из models.js, движок — из engine.js.
    ============================================================ */
 
-const BUILD = "V60 · 21122026";   // подставляется сборщиком
+const BUILD = "V61 · 23122026";   // подставляется сборщиком
 
 /* ---------- авторство ------------------------------------------------------
    Made by Yauheni Padloukin @evgenpdl & Claude Haiku 5.5
@@ -6740,6 +7125,7 @@ const state = {
   p3Clapp: 0,             // Пачка-3Т: CLAPP — 1 перфорация, 0 нож
   skMat: 1,               // шкатулка: 0 картон / 1 гофра
   skTrio: 0,              // шкатулка: замков дна — 0 один, 1 два
+  gkKind: "one",          // гофрокороб: one — ОДНА ЧАСТЬ, two — ДВЕ ЧАСТИ
   mat: 0,                 // 0 картон / 1 гофра
   lastSvg: null,
   showDims: false,
@@ -6796,9 +7182,11 @@ function syncTypeFields() {
   $("penalFields").hidden = state.typeId !== "penal";
   $("domikFields").hidden = state.typeId !== "domik";
   $("skatulkaFields").hidden = state.typeId !== "skatulka";
+  $("gofrokorobFields").hidden = state.typeId !== "gofrokorob";
   syncKryshaFields();
   syncPenalFields();
   syncDomikFields();
+  if (typeof syncGkFields === "function") syncGkFields();
   if (typeof syncPachkaFields === "function") syncPachkaFields();
   if (typeof syncP3Fields === "function") syncP3Fields();
   // наборы линий у разных моделей свои — старая подсветка после смены типа неверна
@@ -6983,6 +7371,36 @@ function syncDomikFields() {
   document.querySelectorAll("#domikFields [data-dm-tv]").forEach((el) => { el.hidden = kind !== "tv"; });
   const hint = $("dmKindHint");
   if (hint) hint.textContent = DOMIK_HINTS[kind] || "";
+}
+
+/* ================= гофрокороб =================
+   «Сборка» выбирает блок модели: ОДНА ЧАСТЬ или ДВЕ ЧАСТИ. Поля одни и те же. */
+function buildGkKindSwitch() {
+  const box = $("gkKindSwitch");
+  if (!box) return;
+  box.innerHTML = "";
+  for (const [v, label] of [["one", "Одна часть"], ["two", "Две части"]]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.role = "radio";
+    b.textContent = label;
+    b.title = GK_BLOCKS[v];
+    b.setAttribute("aria-checked", String(state.gkKind === v));
+    b.addEventListener("click", () => {
+      state.gkKind = v;
+      buildGkKindSwitch();
+      syncGkFields();
+      calc();
+    });
+    box.appendChild(b);
+  }
+  syncGkFields();
+}
+
+function syncGkFields() {
+  const kind = GK_BLOCKS[state.gkKind] ? state.gkKind : "one";
+  const hint = $("gkKindHint");
+  if (hint) hint.textContent = GK_HINTS[kind] || "";
 }
 
 /* Минимумы взяты из описания модели, две связи добавлены по геометрии:
@@ -7665,6 +8083,12 @@ function readParams() {
       ZG: num("dmZG"), OT: num("dmOT"),
     };
   }
+  if (state.typeId === "gofrokorob") {
+    return {
+      A: num("gkA"), B: num("gkB"), H: num("gkH"),
+      EZHIK: num("gkEZHIK"), EZHIK_S: num("gkEZHIK_S"),
+    };
+  }
   if (state.typeId === "skatulka") {
     return {
       A: num("skA"), B: num("skB"), H: num("skH"),
@@ -7805,6 +8229,12 @@ function applyPenalBlock(src, kind) {
 
 /* Сборки календаря-домика: ключ в состоянии — имя блока в модели. */
 const DOMIK_BLOCKS = { pruzhina: "ПРУЖИНА", skleyka: "СКЛЕЙКА", tv: "ТВ ПЕРЕПЛЕТ" };
+/* Гофрокороб: ключ в состоянии — имя блока модели (#@ОДНА ЧАСТЬ / #@ДВЕ ЧАСТИ). */
+const GK_BLOCKS = { one: "ОДНА ЧАСТЬ", two: "ДВЕ ЧАСТИ" };
+const GK_HINTS = {
+  one: "одна часть: A + B",
+  two: "две части в ряд: A + B + A + B",
+};
 const DOMIK_HINTS = {
   pruzhina: "Лист с тремя биговками: лицо, кровля по центру и обратная сторона.",
   skleyka: "Дно с клапаном и скосами по углам, четыре биговки.",
@@ -7931,6 +8361,9 @@ function calc() {
     if (state.typeId === "domik") {
       src = applyBlock(src, DOMIK_BLOCKS[state.dmKind] || DOMIK_BLOCKS.pruzhina);
     }
+    if (state.typeId === "gofrokorob") {
+      src = applyBlock(src, GK_BLOCKS[state.gkKind] || GK_BLOCKS.one);
+    }
     parsed = parseSrc(src);
     report = lint(src, useParams);
 
@@ -7971,6 +8404,9 @@ function fileName(p) {
   }
   if (state.typeId === "domik") {
     return `domik_${p.A}x${p.B}x${p.H}_${state.dmKind}.svg`;
+  }
+  if (state.typeId === "gofrokorob") {
+    return `gofrokorob_${p.A}x${p.B}x${p.H}_${state.gkKind === "two" ? "2ch" : "1ch"}.svg`;
   }
   if (state.typeId === "penal") {
     if (state.pnKind === "obech") return `obech_${p.A}x${p.B}x${p.H}${p.SHUB ? "_shub" : ""}${p.HOLES ? `_rot${p.ROT}` : ""}${p.EXTRA_HOLE ? "_extra" : ""}.svg`;
@@ -8359,6 +8795,7 @@ function modelSourceForCurrentType() {
   if (state.typeId === "pachka3t") src = applyPachka3tMirror(src);
   if (state.typeId === "penal") src = applyPenalBlock(src, state.pnKind);
   if (state.typeId === "domik") src = applyBlock(src, DOMIK_BLOCKS[state.dmKind] || DOMIK_BLOCKS.pruzhina);
+  if (state.typeId === "gofrokorob") src = applyBlock(src, GK_BLOCKS[state.gkKind] || GK_BLOCKS.one);
   return src;
 }
 
@@ -8676,6 +9113,7 @@ function renderMetrics(d, p) {
   if (state.typeId === "krysha") return renderMetricsKrysha(d);
   if (state.typeId === "penal") return renderMetricsPenal(d);
   if (state.typeId === "domik") return renderMetricsPenal(d);
+  if (state.typeId === "gofrokorob") return renderMetricsPenal(d);
   if (state.typeId === "skatulka") return renderMetricsSkatulka(d);
   // Пачка-ЛХ и Пачка-пачка считаются одинаково (биговки, резы, площадь)
   const creaseLen = d.total("crease");
@@ -9125,6 +9563,7 @@ const EXPORT_BOX = {
   penal: "penalFields",
   domik: "domikFields",
   skatulka: "skatulkaFields",
+  gofrokorob: "gofrokorobFields",
 };
 
 function exportFlags() {
@@ -9137,6 +9576,7 @@ function exportFlags() {
     case "krysha":   return { kind: state.kMode };
     case "domik":    return { kind: state.dmKind };
     case "skatulka": return { mat: state.skMat, trio: state.skTrio };
+    case "gofrokorob": return { kind: state.gkKind };
     case "penal":    return { kind: state.pnKind, bigperf: state.pnBP, shub: state.pnShub,
                               holes: state.pnHoles, extra: state.pnExtra,
                               lenta: state.pnLenta, lentamid: state.pnMid };
@@ -9291,6 +9731,10 @@ function applyParamsCode(text, opts) {
       onFlag("trio", (v) => { state.skTrio = v ? 1 : 0; });
       buildSkMatSwitch();
       buildSkTrioSwitch();
+    } else if (state.typeId === "gofrokorob") {
+      onWord("kind", (v) => { if (GK_BLOCKS[v]) state.gkKind = v; });
+      buildGkKindSwitch();
+      syncGkFields();
     }
 
     // числовые поля — по id из ALL_INPUTS, регистр ключа не важен
@@ -9479,6 +9923,7 @@ buildPenalSwitches();
 buildDmKindSwitch();
 buildSkMatSwitch();
 buildSkTrioSwitch();
+buildGkKindSwitch();
 buildFrameSwitch();
 buildModeSelect();
 buildPachkaTypeSwitch();
@@ -9657,11 +10102,14 @@ const LIMITS = {
   skOTSP: 1, // отступ внутреннего клапана крышки
   skRT: 1.5, // скругление клапана крышки
   skRB: 1.5, // скругление замка крышки
+  gkA: 100, gkB: 60, gkH: 100,  // гофрокороб: длина / ширина / высота — минимумы из модели
+  gkEZHIK: 15, gkEZHIK_S: 20,   // гофрокороб: ёжики — минимумы из модели
 };
 
 /* Подтянуть одно поле к минимуму. true — если значение изменилось. */
 /* Верхние пределы полей (нижние — в LIMITS). Нужны только там, где в модели есть потолок. */
-const LIMITS_MAX = { pEZHIK: 50, pEZHIK_S: 20, lhEZHIK: 20, lhEZHIK_S: 40, p3EZHIK: 40, p3EZHIK_S: 40 };
+const LIMITS_MAX = { pEZHIK: 50, pEZHIK_S: 20, lhEZHIK: 20, lhEZHIK_S: 40, p3EZHIK: 40, p3EZHIK_S: 40,
+                     gkEZHIK: 40, gkEZHIK_S: 40 };
 
 function clampField(id) {
   const el = $(id);
@@ -9692,7 +10140,8 @@ const ALL_INPUTS = ["kA", "kB", "kHD", "kHK", "kED", "kEK", "kRD", "kRK",
                     "p3HDV", "p3WL", "p3ZL", "p3RWZ", "p3EZHIK", "p3EZHIK_S",
                     "pnA", "pnB", "pnH", "pnE", "pnWLenta", "pnRot", "pnRF",
                     "dmA", "dmB", "dmH", "dmD", "dmT1", "dmT2", "dmZG", "dmOT",
-                    "skA", "skB", "skH", "skOTSP", "skRT", "skRB"];
+                    "skA", "skB", "skH", "skOTSP", "skRT", "skRB",
+                    "gkA", "gkB", "gkH", "gkEZHIK", "gkEZHIK_S"];
 
 /* Пустое поле в видимом блоке — не считаем, оставляем прошлый чертёж. */
 function hasEmptyField() {
